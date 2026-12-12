@@ -29,7 +29,7 @@ export async function generateMetadata({
     openGraph: {
       title: post.title,
       description: post.description,
-      url: `https://crownscience.edu/blog/${slug}`,
+      url: `https://www.crowneducation.co.uk/blog/${slug}`,
       siteName: "Crown Science Education",
       images: [{ url: post.image, width: 1200, height: 630 }],
       locale: "en_GB",
@@ -72,7 +72,7 @@ export default async function BlogPostPage({
     publisher: {
       "@type": "Organization",
       name: "Crown Science Education",
-      url: "https://crownscience.edu",
+      url: "https://www.crowneducation.co.uk",
     },
   };
 
@@ -144,8 +144,9 @@ export default async function BlogPostPage({
             </Reveal>
             <Reveal>
               <p className="lead mx-auto mt-3 max-w-xl">
-                Book a free consultation to discuss your child&apos;s science
-                learning goals and how Crown can help.
+                Book a free 25-minute consultation call, followed by a paid
+                diagnostic assessment, to plan your child&apos;s next steps in
+                Science and Maths.
               </p>
             </Reveal>
             <Reveal>

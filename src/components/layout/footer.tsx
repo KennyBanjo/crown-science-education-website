@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Instagram } from "lucide-react";
+import { crown } from "@/lib/constants";
 
 const footerNavigation = {
   explore: [
@@ -30,15 +32,31 @@ export function Footer() {
           <div className="space-y-4">
             <p className="font-display text-xl">Crown Science Education</p>
             <p className="text-sm text-muted-foreground">
-              A specialist UK science academy for Year 7 to GCSE students, grounded in
-              clarity, discipline and structured academic progress.
+              Specialist Science and Maths tuition for Year 7 to GCSE and IGCSE
+              students. All sessions are taught live online, so students can join
+              from anywhere in the UK.
             </p>
             <div className="text-sm text-muted-foreground space-y-1">
               <p>71-75 Shelton Street, Covent Garden</p>
               <p>London, WC2H 9JQ</p>
-              <p>+44 7737 571541</p>
-              <p>taiwoteaching@gmail.com</p>
+              <p>
+                <a href={crown.phoneHref} className="link-underline hover:text-foreground">
+                  {crown.phone}
+                </a>
+              </p>
+              <p>
+                <a href={`mailto:${crown.email}`} className="link-underline hover:text-foreground">
+                  {crown.email}
+                </a>
+              </p>
             </div>
+            <a
+              href={crown.instagramUrl}
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+            >
+              <Instagram className="h-4 w-4" aria-hidden="true" />
+              <span className="link-underline">Follow us on Instagram</span>
+            </a>
           </div>
 
           <div>

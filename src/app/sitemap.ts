@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 
-const BASE_URL = "https://crownscience.edu";
+const BASE_URL = "https://www.crowneducation.co.uk";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();

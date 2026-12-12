@@ -22,18 +22,21 @@ const outfit = Outfit({
   display: "swap",
 });
 
+const SITE_TITLE = "Crown Science Education | GCSE Science and Maths Tuition";
+const SITE_DESCRIPTION =
+  "Diagnostic-led GCSE and IGCSE Science and Maths tuition. Small groups and one-to-one, online across the UK, with an experienced qualified teacher.";
+
 export const metadata: Metadata = {
-  title: "Crown Science Education | Premium UK Science Tutoring",
-  description:
-    "A premium UK science tutoring practice led by a single tutor for Year 7 to GCSE. Calm, structured teaching that builds confidence, depth, and exam readiness.",
+  metadataBase: new URL("https://www.crowneducation.co.uk"),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   keywords:
-    "science tutoring, GCSE science, Year 7 science, Year 8 science, Year 9 science, UK tutors, private tutoring",
+    "science tutoring, GCSE science, IGCSE science, Year 7 science, Year 8 science, Year 9 science, GCSE Maths tuition, IGCSE Maths, GCSE Maths tutor online, UK tutors, private tutoring",
   authors: [{ name: "Crown Science Education" }],
   openGraph: {
-    title: "Crown Science Education | Premium UK Science Tutoring",
-    description:
-      "Structured, academic science tutoring for Year 7 to GCSE, led by a single tutor and delivered with clarity and care.",
-    url: "https://crownscience.edu",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "https://www.crowneducation.co.uk",
     siteName: "Crown Science Education",
     images: [
       {
@@ -47,9 +50,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Crown Science Education",
-    description:
-      "Premium UK science tutoring for Year 7 to GCSE with calm, structured teaching led by a single tutor.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: ["/twitter-image.png"],
   },
   icons: {

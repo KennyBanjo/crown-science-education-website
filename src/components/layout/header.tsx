@@ -64,7 +64,7 @@ export function Header() {
       <nav className="page-container">
         <div className="flex h-20 items-center justify-between">
           <div className="flex items-center">
-            <Link href="/" className="flex items-center">
+            <Link href="/" className="flex items-center gap-3">
               <Image
                 src="/images/Website%20logo.png"
                 alt="Crown Science Education"
@@ -73,6 +73,9 @@ export function Header() {
                 className="h-12 w-auto"
                 priority
               />
+              <span className="hidden border-l border-border pl-3 text-xs font-medium tracking-wide text-muted-foreground sm:inline lg:hidden xl:inline">
+                GCSE Science &amp; Maths
+              </span>
             </Link>
           </div>
 

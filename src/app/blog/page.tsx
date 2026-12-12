@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: "Blog | Crown Science Education",
     description:
       "Study tips, exam strategies, and science education insights from Crown Science Education.",
-    url: "https://crownscience.edu/blog",
+    url: "https://www.crowneducation.co.uk/blog",
     siteName: "Crown Science Education",
     locale: "en_GB",
     type: "website",
