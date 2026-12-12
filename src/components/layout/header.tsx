@@ -6,15 +6,15 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { crown } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 const navigation = [
-  { name: "Approach", href: "/#method" },
-  { name: "Stages", href: "/#journey" },
-  { name: "Progress", href: "/#progress" },
-  { name: "Tutor", href: "/#tutor" },
-  { name: "Testimonials", href: "/#testimonials" },
-  { name: "Pricing", href: "/#pricing" },
+  { name: "How it works", href: "/#how-it-works" },
+  { name: "Programmes", href: "/#programmes" },
+  { name: "Courses", href: "/#courses" },
+  { name: "About Taiwo", href: "/#about-taiwo" },
+  { name: "Reviews", href: "/#reviews" },
   { name: "Blog", href: "/blog" },
 ];
 
@@ -23,138 +23,141 @@ export function Header() {
   const [scrolled, setScrolled] = React.useState(false);
   const reduceMotion = useReducedMotion();
 
-  const menuMotion = {
-    initial: { opacity: 0, y: reduceMotion ? 0 : 8 },
-    animate: { opacity: 1, y: 0 },
-    exit: { opacity: 0, y: reduceMotion ? 0 : 6 },
-  };
-
   React.useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 16);
-    };
-
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 48);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   React.useEffect(() => {
-    if (!mobileMenuOpen) {
-      document.body.style.overflow = "";
-      return;
-    }
-
+    if (!mobileMenuOpen) return;
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
     return () => {
       document.body.style.overflow = originalOverflow;
     };
   }, [mobileMenuOpen]);
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 z-50 w-full transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        scrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-foreground/[0.06] shadow-[0_1px_3px_rgba(120,80,40,0.04)]"
-          : "bg-transparent"
-      )}
-    >
-      <nav className="page-container">
-        <div className="flex h-20 items-center justify-between">
-          <div className="flex items-center">
-            <Link href="/" className="flex items-center gap-3">
+    <>
+      <div className="bg-petrol-soft px-4 py-2.5 text-center text-[15px] leading-6 text-white">
+        Science and Maths: next places open February half term 2027. Places
+        are limited, so{" "}
+        <Link
+          href="/consultation"
+          className="font-semibold text-[#FFDDB2] underline underline-offset-4 transition-colors hover:text-marigold"
+        >
+          join the waiting list
+        </Link>
+        .
+      </div>
+
+      <header
+        className={cn(
+          "sticky top-0 z-50 w-full bg-cream/95 backdrop-blur-sm transition-shadow duration-200",
+          scrolled && "shadow-[0_1px_0_rgba(28,27,29,0.08)]"
+        )}
+      >
+        <nav aria-label="Primary" className="page-container">
+          <div className="flex h-20 items-center justify-between gap-4">
+            <Link href="/" className="flex shrink-0 items-center gap-3">
               <Image
-                src="/images/Website%20logo.png"
+                src="/images/crown-logo.png"
                 alt="Crown Science Education"
-                width={220}
-                height={132}
-                className="h-12 w-auto"
+                width={1660}
+                height={1000}
+                className="h-11 w-auto"
                 priority
               />
-              <span className="hidden border-l border-border pl-3 text-xs font-medium tracking-wide text-muted-foreground sm:inline lg:hidden xl:inline">
+              <span className="hidden border-l border-line pl-3 text-[13px] font-medium leading-[18px] text-ink-muted sm:inline">
                 GCSE Science &amp; Maths
               </span>
             </Link>
-          </div>
 
-          <div className="hidden md:flex md:items-center md:space-x-8">
-            {navigation.map((item) => (
+            <div className="hidden items-center gap-7 lg:flex">
+              {navigation.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className="text-[15px] text-ink-muted transition-colors duration-200 hover:text-petrol"
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </div>
+
+            <div className="hidden shrink-0 items-center gap-4 md:flex">
               <Link
-                key={item.name}
-                href={item.href}
-                className="link-underline text-sm text-muted-foreground transition-colors hover:text-foreground"
+                href={crown.portalUrl}
+                className="text-[15px] text-ink-muted transition-colors duration-200 hover:text-petrol"
               >
-                {item.name}
+                Portal login
               </Link>
-            ))}
-          </div>
+              <Button asChild>
+                <Link href="/consultation">Book a consultation</Link>
+              </Button>
+            </div>
 
-          <div className="hidden md:flex md:items-center md:space-x-6">
-            <Button size="sm" variant="outline" asChild>
-              <Link href="/consultation">Book a consultation</Link>
-            </Button>
-            <Link
-              href="https://app.togeverapp.com/login?t=family"
-              className="link-underline text-sm text-muted-foreground hover:text-foreground"
-            >
-              Portal login
-            </Link>
-          </div>
-
-          <div className="flex md:hidden">
             <button
               type="button"
-              className="inline-flex items-center justify-center rounded-md p-2 text-foreground hover:bg-foreground/5 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-ring"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink lg:hidden"
+              onClick={() => setMobileMenuOpen((open) => !open)}
             >
-              <span className="sr-only">Open main menu</span>
+              <span className="sr-only">
+                {mobileMenuOpen ? "Close menu" : "Open menu"}
+              </span>
               {mobileMenuOpen ? (
-                <X className="h-6 w-6" aria-hidden="true" />
+                <X className="h-5 w-5" aria-hidden="true" />
               ) : (
-                <Menu className="h-6 w-6" aria-hidden="true" />
+                <Menu className="h-5 w-5" aria-hidden="true" />
               )}
             </button>
           </div>
-        </div>
+        </nav>
 
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
-              className="md:hidden fixed inset-x-0 top-20 bottom-0 z-40 border-t border-border bg-background shadow-sm"
-              initial={menuMotion.initial}
-              animate={menuMotion.animate}
-              exit={menuMotion.exit}
+              id="mobile-menu"
+              className="border-t border-line bg-cream lg:hidden"
+              initial={{ opacity: 0, y: reduceMotion ? 0 : -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: reduceMotion ? 0 : -6 }}
               transition={{ duration: reduceMotion ? 0.01 : 0.2, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="page-container h-full space-y-2 overflow-y-auto py-6">
-                {navigation.map((item) => (
+              <div className="page-container max-h-[calc(100dvh-5rem)] space-y-4 overflow-y-auto py-6">
+                <div className="flex flex-col gap-1">
+                  {navigation.map((item) => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      className="py-2 text-[17px] text-ink-muted hover:text-petrol"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
                   <Link
-                    key={item.name}
-                    href={item.href}
-                    className="link-underline block px-1 py-2 text-base text-muted-foreground hover:text-foreground"
+                    href={crown.portalUrl}
+                    className="py-2 text-[17px] text-ink-muted hover:text-petrol"
                     onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-                <div className="mt-4 space-y-2">
-                  <Button className="w-full" variant="outline" asChild>
-                    <Link href="/consultation">Book a consultation</Link>
-                  </Button>
-                  <Link
-                    href="https://app.togeverapp.com/login?t=family"
-                    className="link-underline block text-center text-sm text-muted-foreground hover:text-foreground"
                   >
                     Portal login
                   </Link>
                 </div>
+                <Button className="w-full" size="lg" asChild>
+                  <Link href="/consultation" onClick={() => setMobileMenuOpen(false)}>
+                    Book a consultation
+                  </Link>
+                </Button>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-      </nav>
-    </header>
+      </header>
+    </>
   );
 }

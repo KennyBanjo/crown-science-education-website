@@ -90,7 +90,7 @@ export default function RootLayout({
         <CookieConsentProvider>
           <GoogleAnalytics />
           <Header />
-          <main id="main-content" className="pt-24">{children}</main>
+          <main id="main-content">{children}</main>
           <Footer />
           <CookieConsentBanner />
         </CookieConsentProvider>
