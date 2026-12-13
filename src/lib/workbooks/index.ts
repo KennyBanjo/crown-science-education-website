@@ -28,10 +28,10 @@ export const WORKBOOK_DETAILS = [
   "Exam-style questions with full answers",
 ];
 
-/** Product images supplied so far (1600 × 2000 PNG). Others fall back to a drawn cover. */
+/** Product covers supplied so far (1600 × 820 PNG: the dark top band of the workbook cover). Others fall back to a drawn cover. */
 const COURSE_IMAGES: Record<string, string> = {
-  "aqa-gcse-biology": "/images/workbooks/aqa-gcse-biology.png",
-  "edexcel-gcse-chemistry": "/images/workbooks/edexcel-gcse-chemistry.png",
+  "aqa-gcse-biology": "/images/workbooks/aqa-gcse-biology-cover.png",
+  "edexcel-gcse-chemistry": "/images/workbooks/edexcel-gcse-chemistry-cover.png",
 };
 
 export function courseImage(slug: string): string | null {

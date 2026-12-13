@@ -60,7 +60,7 @@ export default async function WorkbookCoursePage({ params }: Params) {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <Stagger className="space-y-4 lg:col-span-7">
               <h1 id="course-title" className="text-ink">
                 {course.name}
@@ -81,9 +81,9 @@ export default async function WorkbookCoursePage({ params }: Params) {
             </Stagger>
 
             <Reveal className="lg:col-span-5">
-              <div className="flex gap-5 rounded-2xl border border-line bg-white p-4">
-                <WorkbookCover course={course} sizes="160px" priority className="w-32 shrink-0 rounded-xl sm:w-36" />
-                <dl className="grid flex-1 grid-cols-1 content-center gap-3 sm:grid-cols-2">
+              <div className="space-y-4 rounded-2xl border border-line bg-white p-4">
+                <WorkbookCover course={course} sizes="(max-width: 1024px) 100vw, 460px" priority className="rounded-xl" />
+                <dl className="grid grid-cols-2 gap-x-4 gap-y-3 px-1 pb-1">
                   {facts.map((fact) => (
                     <div key={fact.label}>
                       <dt className="text-[12px] font-medium uppercase tracking-wider text-ink-muted">{fact.label}</dt>
