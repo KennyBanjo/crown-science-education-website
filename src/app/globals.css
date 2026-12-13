@@ -4,25 +4,26 @@
 
 @layer base {
   :root {
-    --background: 35 33% 97%;
-    --foreground: 24 18% 12%;
-    --muted: 35 21% 92%;
-    --muted-foreground: 24 12% 38%;
-    --popover: 35 33% 97%;
-    --popover-foreground: 24 18% 12%;
-    --card: 35 33% 97%;
-    --card-foreground: 24 18% 12%;
-    --border: 30 14% 84%;
-    --input: 30 14% 84%;
-    --primary: 33 87% 55%;
-    --primary-foreground: 24 18% 12%;
-    --secondary: 24 12% 20%;
-    --secondary-foreground: 35 33% 97%;
-    --accent: 35 24% 93%;
-    --accent-foreground: 24 18% 12%;
-    --destructive: 0 70% 45%;
-    --destructive-foreground: 35 33% 97%;
-    --ring: 33 87% 55%;
+    /* Stitch "Homepage Redesign": warm cream canvas, ink text, petrol teal, marigold */
+    --background: 38 56% 96%;
+    --foreground: 270 4% 11%;
+    --muted: 180 24% 92%;
+    --muted-foreground: 188 6% 27%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 4% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 270 4% 11%;
+    --border: 186 8% 77%;
+    --input: 186 8% 77%;
+    --primary: 36 99% 70%;
+    --primary-foreground: 270 4% 11%;
+    --secondary: 270 2% 19%;
+    --secondary-foreground: 38 56% 96%;
+    --accent: 180 24% 92%;
+    --accent-foreground: 270 4% 11%;
+    --destructive: 0 75% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: 184 63% 19%;
     --radius: 0.5rem;
     --page-gutter: clamp(1.5rem, 5vw, 4rem);
     --section-space: clamp(3rem, 8vw, 6.5rem);
@@ -78,20 +79,19 @@
   }
 
   h1 {
-    @apply font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05];
-    letter-spacing: -0.035em;
+    @apply font-display text-[2.5rem] leading-[1.1] md:text-[3.875rem] md:leading-[1.1];
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
   h2 {
-    @apply font-display text-3xl sm:text-4xl leading-tight;
-    letter-spacing: -0.025em;
+    @apply font-display text-[1.75rem] leading-[1.2] md:text-[2.375rem] md:leading-[1.2];
+    letter-spacing: -0.005em;
     text-wrap: balance;
   }
 
   h3 {
     @apply font-display text-2xl leading-snug;
-    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
@@ -108,8 +108,14 @@
 @layer components {
   .page-container {
     margin-inline: auto;
-    max-width: 72rem;
-    padding-inline: var(--page-gutter);
+    max-width: 1180px;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .page-container {
+      padding-inline: 2rem;
+    }
   }
 
   .section {
@@ -125,11 +131,11 @@
   }
 
   .eyebrow {
-    @apply text-xs tracking-[0.1em] text-muted-foreground font-medium;
+    @apply text-sm font-semibold uppercase tracking-[0.08em] text-petrol;
   }
 
   .lead {
-    @apply text-lg text-muted-foreground;
+    @apply text-lg leading-[1.6] text-muted-foreground md:text-xl;
   }
 
   .link-underline {

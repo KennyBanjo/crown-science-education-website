@@ -1,13 +1,16 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
+import { crown } from "@/lib/constants";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us | Crown Science Education",
   description:
-    "Get in touch with Crown Science Education. Visit our office in Covent Garden, London, call us, or send an email.",
-};
+    "Get in touch with Crown Science Education about GCSE and IGCSE Science and Maths tuition. Call us or send an email.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
@@ -23,9 +26,10 @@ export default function ContactPage() {
           </Reveal>
           <Reveal>
             <p className="mt-4 lead max-w-3xl">
-              Have a question about our science tutoring services? We&apos;d
-              love to hear from you. Reach out by phone, email, or visit our
-              London office.
+              Have a question about our Science and Maths tuition? We&apos;d
+              love to hear from you. Reach out by phone or email. All sessions
+              are taught live online, so students can join from anywhere in the
+              UK.
             </p>
           </Reveal>
         </div>
@@ -61,10 +65,10 @@ export default function ContactPage() {
                     Email
                   </p>
                   <a
-                    href="mailto:taiwoteaching@gmail.com"
-                    className="link-underline text-lg font-medium text-foreground"
+                    href={`mailto:${crown.email}`}
+                    className="link-underline text-lg font-medium text-foreground break-all"
                   >
-                    taiwoteaching@gmail.com
+                    {crown.email}
                   </a>
                   <p className="text-sm text-muted-foreground">
                     We aim to respond within 48 hours
@@ -99,12 +103,12 @@ export default function ContactPage() {
             <Reveal>
               <div className="mt-12 rounded-md border-2 border-primary/20 bg-primary/5 p-8 text-center space-y-4">
                 <h2 className="text-xl sm:text-2xl">
-                  Ready to discuss your child&apos;s science education?
+                  Ready to discuss your child&apos;s Science and Maths?
                 </h2>
                 <p className="text-muted-foreground max-w-xl mx-auto">
-                  Book a free 25-minute discovery call to learn how Crown
-                  Science Education can support your child&apos;s academic
-                  goals.
+                  Book a free 25-minute consultation call, followed by a paid
+                  diagnostic assessment, to find the right programme for your
+                  child.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                   <Button asChild>

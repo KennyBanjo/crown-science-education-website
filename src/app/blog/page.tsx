@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { Reveal } from "@/components/motion/reveal";
 import { getAllPosts } from "@/lib/blog";
@@ -6,20 +7,12 @@ import { BlogCard } from "@/components/blog/blog-card";
 import { CategoryFilter } from "@/components/blog/category-filter";
 import type { BlogCategory } from "@/types";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blog | Crown Science Education",
   description:
     "Study tips, exam strategies, and science education insights from Crown Science Education. Helping GCSE and secondary students excel in science.",
-  openGraph: {
-    title: "Blog | Crown Science Education",
-    description:
-      "Study tips, exam strategies, and science education insights from Crown Science Education.",
-    url: "https://crownscience.edu/blog",
-    siteName: "Crown Science Education",
-    locale: "en_GB",
-    type: "website",
-  },
-};
+  path: "/blog",
+});
 
 export default async function BlogPage({
   searchParams,
