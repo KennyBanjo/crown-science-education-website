@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import { CheckCircle2 } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { panelMotion } from "@/components/motion/motion-kit";
 import { cn } from "@/lib/utils";
 
 interface StageGroup {
@@ -104,11 +106,18 @@ export function StageExplorer() {
                 onClick={() => setActive(index)}
                 onKeyDown={(event) => onKeyDown(event, index)}
                 className={cn(
-                  "min-h-10 rounded-full px-4 py-2 text-[13px] font-semibold leading-[18px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                  selected ? "bg-petrol text-white" : "text-ink-muted hover:text-petrol"
+                  "relative min-h-10 rounded-full px-4 py-2 text-[13px] font-semibold leading-[18px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                  selected ? "text-white" : "text-ink-muted hover:text-petrol"
                 )}
               >
-                {item.label}
+                {selected && (
+                  <motion.span
+                    layoutId={`${baseId}-pill`}
+                    className="absolute inset-0 rounded-full bg-petrol"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                )}
+                <span className="relative">{item.label}</span>
               </button>
             );
           })}
@@ -119,8 +128,10 @@ export function StageExplorer() {
         id={`${baseId}-panel`}
         role="tabpanel"
         aria-labelledby={`${baseId}-tab-${active}`}
-        className="space-y-8 rounded-3xl border border-line/70 bg-white p-7 shadow-sm md:p-10"
+        className="overflow-hidden rounded-3xl border border-line/70 bg-white p-7 shadow-sm md:p-10"
       >
+        <AnimatePresence mode="wait" initial={false}>
+        <motion.div key={active} className="space-y-8" {...panelMotion}>
         <div className="flex flex-col justify-between gap-3 border-b border-line/50 pb-5 sm:flex-row sm:items-center">
           <h3 className="font-sans text-[22px] font-semibold leading-[30px] text-ink">{stage.heading}</h3>
           <span className="self-start rounded-full bg-mist px-3.5 py-1 text-[13px] font-semibold leading-[18px] text-petrol sm:self-auto">
@@ -149,6 +160,8 @@ export function StageExplorer() {
           ))}
         </div>
         <p className="text-[15px] leading-6 text-ink-muted">All taught live online across the UK.</p>
+        </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );

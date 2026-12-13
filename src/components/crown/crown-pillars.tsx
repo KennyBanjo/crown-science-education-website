@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { panelMotion } from "@/components/motion/motion-kit";
 import { cn } from "@/lib/utils";
 import { CROWN_DOTS, CROWN_PATH } from "./crown-mark";
 
@@ -100,13 +102,22 @@ export function CrownPillars({ children }: { children?: React.ReactNode }) {
                   onClick={() => setActive(index)}
                   onKeyDown={(event) => onKeyDown(event, index)}
                   className={cn(
-                    "min-h-11 rounded-full px-4 py-2 text-[13px] font-semibold leading-[18px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold focus-visible:ring-offset-2 focus-visible:ring-offset-ink-soft",
+                    "relative min-h-11 rounded-full border px-4 py-2 text-[13px] font-semibold leading-[18px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold focus-visible:ring-offset-2 focus-visible:ring-offset-ink-soft",
                     selected
-                      ? "bg-marigold text-[#291800]"
-                      : "border border-line/30 bg-ink-soft text-[#F4EFF2] hover:bg-ink"
+                      ? "border-transparent text-[#291800]"
+                      : "border-line/30 bg-ink-soft text-[#F4EFF2] hover:bg-ink"
                   )}
                 >
-                  {index + 1}. {item.label}
+                  {selected && (
+                    <motion.span
+                      layoutId={`${baseId}-pill`}
+                      className="absolute inset-[-1px] rounded-full bg-marigold"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative">
+                    {index + 1}. {item.label}
+                  </span>
                 </button>
               );
             })}
@@ -117,10 +128,14 @@ export function CrownPillars({ children }: { children?: React.ReactNode }) {
         id={`${baseId}-panel`}
         role="tabpanel"
         aria-labelledby={`${baseId}-tab-${active}`}
-        className="space-y-2 rounded-2xl border border-line/20 bg-ink-soft p-6"
+        className="min-h-[156px] overflow-hidden rounded-2xl border border-line/20 bg-ink-soft p-6"
       >
-        <p className="text-[19px] font-semibold leading-[26px] text-marigold">{pillar.title}</p>
-        <p className="text-[15px] leading-6 text-ink-faint">{pillar.body}</p>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={active} className="space-y-2" {...panelMotion}>
+            <p className="text-[19px] font-semibold leading-[26px] text-marigold">{pillar.title}</p>
+            <p className="text-[15px] leading-6 text-ink-faint">{pillar.body}</p>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {children && <div className="border-t border-line/20 pt-5">{children}</div>}

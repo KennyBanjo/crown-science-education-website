@@ -1,8 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { Check, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { CrownDots } from "@/components/crown/crown-mark";
+import { AnimatedNumber, DrawnCheck, EASE, messageMotion } from "@/components/motion/motion-kit";
 import { submitWorkbookOrder } from "@/app/workbooks/actions";
 import { BUNDLE_PRICES, workbookTotal, type WorkbookCourse } from "@/lib/workbooks";
 import { cn } from "@/lib/utils";
@@ -18,11 +20,14 @@ const inputClass =
 const shortNumber = (n: string) => n.replace(/^[A-Za-z]+\s+/, "");
 
 function FieldError({ id, message }: { id: string; message?: string }) {
-  if (!message) return null;
   return (
-    <p id={id} className="text-[13px] font-medium text-destructive">
-      {message}
-    </p>
+    <AnimatePresence initial={false}>
+      {message && (
+        <motion.p key={message} id={id} className="text-[13px] font-medium text-destructive" {...messageMotion}>
+          {message}
+        </motion.p>
+      )}
+    </AnimatePresence>
   );
 }
 
@@ -124,16 +129,28 @@ export function WorkbookOrderForm({ course, groups }: Props) {
 
   if (done) {
     return (
-      <div ref={doneRef} className="mx-auto max-w-2xl space-y-4 rounded-3xl bg-mist p-8 md:p-10" role="status">
-        <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-petrol text-white">
-          <Check className="h-5 w-5" aria-hidden="true" />
-        </span>
+      <motion.div
+        ref={doneRef}
+        className="mx-auto max-w-2xl space-y-4 rounded-3xl bg-mist p-8 md:p-10"
+        role="status"
+        initial={{ opacity: 0, scale: 0.96, y: 8 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: EASE }}
+      >
+        <motion.span
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-petrol text-white"
+          initial={{ scale: 0.6 }}
+          animate={{ scale: 1 }}
+          transition={{ type: "spring", stiffness: 380, damping: 18, delay: 0.1 }}
+        >
+          <DrawnCheck className="h-5 w-5" />
+        </motion.span>
         <h2 className="text-[1.75rem] leading-9 text-ink md:text-[1.75rem] md:leading-9">Thank you, your order request is in.</h2>
         <p className="text-[17px] leading-[27px] text-ink-muted">
           We&rsquo;ll be in touch shortly to confirm your workbooks
           {delivery === "post" ? ", the postage cost" : ""} and how to pay. Nothing has been charged yet.
         </p>
-      </div>
+      </motion.div>
     );
   }
 
@@ -186,7 +203,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                       <li key={topic.id}>
                         <label
                           className={cn(
-                            "flex cursor-pointer items-start gap-4 rounded-2xl border p-5 transition-colors",
+                            "flex cursor-pointer items-start gap-4 rounded-2xl border p-5 transition-[border-color,background-color,box-shadow] duration-200 active:scale-[0.995] motion-reduce:active:scale-100",
                             checked ? "border-petrol bg-mist/40" : "border-line bg-white hover:border-petrol/60"
                           )}
                         >
@@ -249,20 +266,45 @@ export function WorkbookOrderForm({ course, groups }: Props) {
               <p className="text-[15px] text-ink-faint">
                 {count === 0 ? "No workbooks chosen yet" : `${count} ${count === 1 ? "workbook" : "workbooks"} selected`}
               </p>
-              <p className="font-display text-[38px] font-bold leading-[46px] text-marigold tabular-nums">£{total}</p>
+              <p className="font-display text-[38px] font-bold leading-[46px] text-marigold">
+                <AnimatedNumber value={total} prefix="£" />
+              </p>
             </div>
             <p className="text-[12px] text-ink-faint">
               £18 each · 2 for £34 · 3 for £48 · 4 for £60
-              {saving > 0 && <span className="ml-1.5 font-semibold text-marigold">· you save £{saving}</span>}
+              <AnimatePresence initial={false}>
+                {saving > 0 && (
+                  <motion.span
+                    key={saving}
+                    className="ml-1.5 inline-block font-semibold text-marigold"
+                    initial={{ opacity: 0, scale: 0.85 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ type: "spring", stiffness: 420, damping: 22 }}
+                  >
+                    · you save £{saving}
+                  </motion.span>
+                )}
+              </AnimatePresence>
             </p>
             {chosen.length > 0 && (
               <ul className="flex flex-wrap gap-1.5 pt-1" aria-label="Chosen topics">
-                {chosen.map((topic) => (
-                  <li key={topic.id} className="rounded-full bg-white/10 px-2.5 py-0.5 text-[12px]">
-                    {multiSubject ? `${topic.subject} ` : ""}
-                    {shortNumber(topic.number)} {topic.name}
-                  </li>
-                ))}
+                <AnimatePresence initial={false} mode="popLayout">
+                  {chosen.map((topic) => (
+                    <motion.li
+                      key={topic.id}
+                      layout
+                      className="rounded-full bg-white/10 px-2.5 py-0.5 text-[12px]"
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.8 }}
+                      transition={{ duration: 0.2, ease: EASE }}
+                    >
+                      {multiSubject ? `${topic.subject} ` : ""}
+                      {shortNumber(topic.number)} {topic.name}
+                    </motion.li>
+                  ))}
+                </AnimatePresence>
               </ul>
             )}
           </div>
@@ -278,7 +320,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
               <label
                 key={option.value}
                 className={cn(
-                  "flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5",
+                  "flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 transition-colors duration-200",
                   delivery === option.value ? "border-petrol bg-mist/40" : "border-line bg-cream/40"
                 )}
               >
@@ -296,7 +338,16 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                 </span>
               </label>
             ))}
+            <AnimatePresence initial={false}>
             {delivery === "post" && (
+              <motion.div
+                key="address"
+                className="overflow-hidden"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.25, ease: EASE }}
+              >
               <div className="space-y-1 pt-1">
                 <label htmlFor="address" className="block text-[13px] font-semibold text-ink">
                   Postal address
@@ -312,7 +363,9 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                 />
                 <FieldError id="address-error" message={errors.address} />
               </div>
+              </motion.div>
             )}
+            </AnimatePresence>
           </fieldset>
 
           <div className="space-y-3.5">
@@ -326,11 +379,19 @@ export function WorkbookOrderForm({ course, groups }: Props) {
             </div>
           </div>
 
-          {formError && (
-            <p id="order-form-error" role="alert" className="rounded-2xl bg-destructive/10 px-4 py-3.5 text-[15px] font-medium text-destructive">
-              {formError}
-            </p>
-          )}
+          <AnimatePresence initial={false}>
+            {formError && (
+              <motion.p
+                key={formError}
+                id="order-form-error"
+                role="alert"
+                className="rounded-2xl bg-destructive/10 px-4 py-3.5 text-[15px] font-medium text-destructive"
+                {...messageMotion}
+              >
+                {formError}
+              </motion.p>
+            )}
+          </AnimatePresence>
 
           <div className="space-y-3 pt-1">
             <button

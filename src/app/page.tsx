@@ -9,7 +9,9 @@ import { CrownPillars } from "@/components/crown/crown-pillars";
 import { StageExplorer } from "@/components/crown/stage-explorer";
 import { WaveDivider } from "@/components/crown/wave-divider";
 import { BUNDLE_PRICES, MAX_BUNDLE, SINGLE_PRICE } from "@/lib/workbooks";
+import { ImageReveal, RevealGroup, RevealItem } from "@/components/motion/motion-kit";
 import { crown } from "@/lib/constants";
+import { cardHover } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const methodNotes = [
@@ -194,14 +196,16 @@ export default function Home() {
           </Stagger>
           <Reveal className="space-y-4 lg:col-span-5">
             <div className="relative aspect-[4/4.3] overflow-hidden rounded-3xl border border-line/70 bg-[#F1EDEF] shadow-lg">
-              <Image
-                src="/images/lead-tutor.png"
-                alt="Taiwo Adeyemi, founder and Director of Learning at Crown Science Education"
-                fill
-                className="object-cover object-top"
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                priority
-              />
+              <ImageReveal className="relative">
+                <Image
+                  src="/images/lead-tutor.png"
+                  alt="Taiwo Adeyemi, founder and Director of Learning at Crown Science Education"
+                  fill
+                  className="object-cover object-top"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  priority
+                />
+              </ImageReveal>
             </div>
             <dl className="grid grid-cols-3 gap-3 rounded-2xl border border-line/70 bg-white p-4 text-center">
               {rhythm.map((item, index) => (
@@ -237,14 +241,14 @@ export default function Home() {
           </div>
           <div className="lg:col-span-7">
             <CrownPillars>
-              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <RevealGroup as="ul" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {methodNotes.map((note) => (
-                  <li key={note.title} className="space-y-1">
+                  <RevealItem as="li" key={note.title} className="space-y-1">
                     <p className="text-[13px] font-semibold leading-[18px] text-[#F4EFF2]">{note.title}</p>
                     <p className="text-[13px] leading-5 text-ink-faint">{note.body}</p>
-                  </li>
+                  </RevealItem>
                 ))}
-              </ul>
+              </RevealGroup>
             </CrownPillars>
           </div>
         </Reveal>
@@ -275,18 +279,18 @@ export default function Home() {
               </Link>
             </Button>
           </div>
-          <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <RevealGroup as="ol" className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {enrolmentSteps.map((step, index) => (
-              <li key={step.title} className="space-y-2.5 rounded-2xl border border-line/70 bg-white p-6">
+              <RevealItem as="li" lift key={step.title} className={cn("space-y-2.5 rounded-2xl border border-line/70 bg-white p-6 hover:border-petrol/40", cardHover)}>
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-petrol text-[13px] font-semibold text-white">
                   {index + 1}
                 </span>
                 <h3 className="font-sans text-[19px] font-semibold leading-[26px] text-ink">{step.title}</h3>
                 {step.note && <p className="text-[13px] font-semibold leading-[18px] text-petrol">{step.note}</p>}
                 <p className="text-[15px] leading-6 text-ink-muted">{step.body}</p>
-              </li>
+              </RevealItem>
             ))}
-          </ol>
+          </RevealGroup>
         </Reveal>
       </section>
 
@@ -304,13 +308,15 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+          <RevealGroup className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
             {programmes.map((programme) => (
-              <div
+              <RevealItem
+                lift
                 key={programme.name}
                 className={cn(
                   "flex flex-col justify-between gap-8 rounded-3xl p-8",
-                  programme.featured ? "bg-ink-soft text-[#F4EFF2] shadow-md" : "border border-line/80 bg-cream"
+                  cardHover,
+                  programme.featured ? "bg-ink-soft text-[#F4EFF2] shadow-md" : "border border-line/80 bg-cream hover:border-petrol/40"
                 )}
               >
                 <div className="space-y-4">
@@ -362,9 +368,9 @@ export default function Home() {
                 <Button variant={programme.featured ? "default" : "outline"} asChild>
                   <Link href="/consultation">{programme.cta}</Link>
                 </Button>
-              </div>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
 
           <p className="text-[15px] font-semibold leading-6 text-ink">
             Places are confirmed after the diagnostic assessment. Maths groups
@@ -398,16 +404,21 @@ export default function Home() {
             id="booklets"
             className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-marigold-dim/60 bg-butter/70 p-7 md:p-9 lg:grid-cols-12"
           >
-            <div className="overflow-hidden rounded-2xl border border-line/50 lg:col-span-4">
+            <Link
+              href={crown.bookletsOrderUrl}
+              tabIndex={-1}
+              aria-hidden="true"
+              className="group overflow-hidden rounded-2xl border border-line/50 lg:col-span-4"
+            >
               <Image
                 src="/images/workbooks/aqa-gcse-biology-cover.png"
-                alt="Cover of a Crown AQA GCSE Biology topic workbook"
+                alt=""
                 width={1600}
                 height={820}
-                className="h-auto w-full"
+                className="h-auto w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transform-none"
                 sizes="(max-width: 1024px) 100vw, 360px"
               />
-            </div>
+            </Link>
             <div className="space-y-2 lg:col-span-5">
               <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#624000]">Study resources</p>
               <h3 id="booklets-title" className="font-sans text-[22px] font-semibold leading-[30px] text-ink">
@@ -456,17 +467,19 @@ export default function Home() {
               Read more parent reviews on Facebook &rarr;
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7 lg:pt-14">
+          <RevealGroup className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7 lg:pt-14">
             {otherTestimonials.map((testimonial) => (
-              <figure
+              <RevealItem
+                as="figure"
+                lift
                 key={testimonial.quote}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-line/70 bg-white p-6"
+                className={cn("flex flex-col justify-between gap-4 rounded-2xl border border-line/70 bg-white p-6 hover:border-petrol/40", cardHover)}
               >
                 <blockquote className="text-[15px] leading-6 text-ink">&ldquo;{testimonial.quote}&rdquo;</blockquote>
                 <figcaption className="text-[13px] font-medium leading-[18px] text-ink-muted">— {testimonial.who}</figcaption>
-              </figure>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </Reveal>
       </section>
 
@@ -524,9 +537,9 @@ export default function Home() {
                   Start with a free 25-minute call.
                 </h3>
               </div>
-              <ol className="space-y-4">
+              <RevealGroup as="ol" className="space-y-4">
                 {enrolmentSteps.slice(0, 3).map((step, index) => (
-                  <li key={step.title} className="flex gap-3.5">
+                  <RevealItem as="li" key={step.title} className="flex gap-3.5">
                     <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mist text-[13px] font-semibold text-petrol">
                       {index + 1}
                     </span>
@@ -537,9 +550,9 @@ export default function Home() {
                       </p>
                       <p className="text-[15px] leading-6 text-ink-muted">{step.body}</p>
                     </div>
-                  </li>
+                  </RevealItem>
                 ))}
-              </ol>
+              </RevealGroup>
               <p className="flex items-center gap-2.5 rounded-xl bg-mist px-4 py-3 text-[15px] leading-6 text-petrol">
                 <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
                 There is no obligation. Places are limited.

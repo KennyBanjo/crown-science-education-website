@@ -85,8 +85,14 @@ function NavDropdown({ item }: { item: { name: string; children: NavLink[] } }) 
           aria-hidden="true"
         />
       </button>
-      <div id={id} hidden={!open} className="absolute -left-3.5 top-full z-50 w-48 pt-1">
-        <ul className="space-y-0.5 rounded-2xl border border-line bg-white p-2 shadow-lg">
+      <div
+        id={id}
+        className={cn(
+          "absolute -left-3.5 top-full z-50 w-48 pt-1 transition-[opacity,transform,visibility] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none",
+          open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
+        )}
+      >
+        <ul className="origin-top space-y-0.5 rounded-2xl border border-line bg-white p-2 shadow-lg">
           {item.children.map((link) => (
             <li key={link.href}>
               <Link

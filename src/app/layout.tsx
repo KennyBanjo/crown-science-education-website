@@ -7,6 +7,7 @@ import { CookieConsentBanner } from "@/components/consent/cookie-consent-banner"
 import { GoogleAnalytics } from "@/components/consent/google-analytics";
 import { WhatsAppWidget } from "@/components/whatsapp-widget";
 import "./globals.css";
+import { MotionProvider } from "@/components/motion/motion-kit";
 
 const libreBaskerville = Libre_Baskerville({
   subsets: ["latin"],
@@ -87,6 +88,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <MotionProvider>
         <CookieConsentProvider>
           <GoogleAnalytics />
           <Header />
@@ -94,6 +96,7 @@ export default function RootLayout({
           <Footer />
           <CookieConsentBanner />
         </CookieConsentProvider>
+        </MotionProvider>
         <WhatsAppWidget />
       </body>
     </html>
