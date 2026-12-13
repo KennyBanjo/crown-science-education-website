@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { WaveDivider } from "@/components/crown/wave-divider";
 import { Reveal } from "@/components/motion/reveal";
 import { Stagger } from "@/components/motion/stagger";
 import { CrownMark } from "@/components/crown/crown-mark";
@@ -12,6 +16,12 @@ export const metadata: Metadata = {
   description:
     "Teacher-written GCSE and IGCSE Science and Maths topic workbooks. 40 pages, full-colour A4, exam-style questions with full answers. £18 each, or 4 for £60.",
 };
+
+const helpFacts = [
+  { title: "40-page A4", body: "Full-colour printed workbooks" },
+  { title: "Full answers", body: "Exam-style questions, all answered" },
+  { title: "Free collection", body: "In Leeds, or post at cost" },
+];
 
 const prices = [1, 2, 3, 4].map((n) => ({
   n,
@@ -88,24 +98,58 @@ export default function WorkbooksPage() {
 
       <WorkbookCatalogue courses={workbookCourses.map(catalogueCourse)} />
 
-      <section className="page-container pb-20 md:pb-24">
-        <Reveal className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-butter p-8 md:flex-row md:items-center md:p-12">
-          <div className="max-w-2xl space-y-2">
-            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#624000]">Need help choosing?</p>
-            <h2 className="text-[1.75rem] leading-9 text-ink md:text-[1.75rem] md:leading-9">
-              Not sure which course your child is on?
-            </h2>
-            <p className="text-[17px] leading-[27px] text-ink-muted">
-              Open any course and tell us your child&rsquo;s school and what they
-              are struggling with. We&rsquo;ll check the exam board and units for you.
-            </p>
+      <WaveDivider className="mt-4" />
+      <section className="bg-ink-soft pb-16 pt-8 text-[#F4EFF2] md:pb-20 md:pt-12" aria-labelledby="help-title">
+        <Reveal className="page-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-3xl border border-line/20 shadow-xl">
+              <Image
+                src="/images/workbooks/edexcel-gcse-chemistry-cover.png"
+                alt="Cover of a Crown Pearson Edexcel GCSE Chemistry topic workbook"
+                width={1600}
+                height={820}
+                className="h-auto w-full"
+                sizes="(max-width: 1024px) 100vw, 460px"
+              />
+            </div>
           </div>
-          <Link
-            href={`/workbooks/${workbookCourses[0].slug}#not-sure`}
-            className="inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-ink px-7 text-[15px] font-semibold text-cream transition-colors hover:bg-ink-soft"
-          >
-            Ask us to check
-          </Link>
+          <div className="space-y-6 lg:col-span-7">
+            <div className="space-y-3">
+              <p className="text-sm font-semibold uppercase tracking-[0.08em] text-marigold">Need help choosing?</p>
+              <h2 id="help-title" className="text-balance text-[#F4EFF2]">
+                Not sure which course your child is on?
+              </h2>
+              <p className="max-w-xl text-[17px] leading-[27px] text-ink-faint">
+                Open any course and tell us your child&rsquo;s school and what they
+                are struggling with. We&rsquo;ll check the exam board and units for
+                you before anything is printed or posted.
+              </p>
+            </div>
+            <ul className="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-3">
+              {helpFacts.map((fact) => (
+                <li key={fact.title} className="space-y-1 rounded-2xl border border-line/20 bg-ink/40 p-4">
+                  <p className="text-[13px] font-semibold leading-[18px] text-marigold">{fact.title}</p>
+                  <p className="text-[13px] leading-5 text-ink-faint">{fact.body}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <Button size="lg" className="gap-2" asChild>
+                <Link href={`/workbooks/${workbookCourses[0].slug}#not-sure`}>
+                  Ask us to check
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-line/40 text-[#F4EFF2] hover:bg-ink hover:text-[#F4EFF2]"
+                asChild
+              >
+                <Link href="/consultation">Book a consultation</Link>
+              </Button>
+            </div>
+          </div>
         </Reveal>
       </section>
     </div>

@@ -22,7 +22,8 @@ const pillars = [
   },
 ];
 
-export function CrownPillars() {
+/** The Crown method panel for the charcoal band. `children` renders under a divider. */
+export function CrownPillars({ children }: { children?: React.ReactNode }) {
   const [active, setActive] = React.useState(0);
   const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
   const baseId = React.useId();
@@ -42,15 +43,15 @@ export function CrownPillars() {
   const pillar = pillars[active];
 
   return (
-    <div className="mb-8 rounded-3xl border border-line bg-white p-6 md:p-8">
-      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-        <div className="flex flex-col items-center gap-3 lg:col-span-4 lg:items-start">
+    <div className="space-y-6 rounded-3xl border border-line/20 bg-ink/40 p-6 md:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
           <svg
             aria-hidden="true"
             viewBox="0 0 64 48"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="h-16 w-20 text-[#EEB45B]"
+            className="h-9 w-12 shrink-0 text-marigold"
           >
             <path
               d={CROWN_PATH}
@@ -71,17 +72,16 @@ export function CrownPillars() {
                 cx={dot.cx}
                 cy={dot.cy}
                 r={index === active ? 4 : 3.2}
-                fill={index === active ? "#EEB45B" : "#D5D0C5"}
+                fill={index === active ? "#FEC167" : "#E6E1E4"}
                 className="transition-all duration-300 motion-reduce:transition-none"
               />
             ))}
           </svg>
-          <p className="text-center text-[13px] font-medium leading-[18px] text-ink-muted lg:text-left">
+          <p className="text-[13px] font-medium leading-[18px] text-ink-faint">
             Three points of the Crown method
           </p>
         </div>
 
-        <div className="space-y-4 lg:col-span-8">
           <div role="tablist" aria-label="Three points of the Crown method" className="flex flex-wrap gap-2">
             {pillars.map((item, index) => {
               const selected = index === active;
@@ -100,10 +100,10 @@ export function CrownPillars() {
                   onClick={() => setActive(index)}
                   onKeyDown={(event) => onKeyDown(event, index)}
                   className={cn(
-                    "min-h-11 rounded-full px-4 py-2 text-[13px] font-semibold leading-[18px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                    "min-h-11 rounded-full px-4 py-2 text-[13px] font-semibold leading-[18px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold focus-visible:ring-offset-2 focus-visible:ring-offset-ink-soft",
                     selected
                       ? "bg-marigold text-[#291800]"
-                      : "border border-line bg-cream text-ink-muted hover:text-ink"
+                      : "border border-line/30 bg-ink-soft text-[#F4EFF2] hover:bg-ink"
                   )}
                 >
                   {index + 1}. {item.label}
@@ -111,17 +111,19 @@ export function CrownPillars() {
               );
             })}
           </div>
-          <div
-            id={`${baseId}-panel`}
-            role="tabpanel"
-            aria-labelledby={`${baseId}-tab-${active}`}
-            className="rounded-2xl border border-line bg-cream p-5"
-          >
-            <p className="mb-1 text-[19px] font-semibold leading-[26px] text-ink">{pillar.title}</p>
-            <p className="text-[15px] leading-6 text-ink-muted">{pillar.body}</p>
-          </div>
-        </div>
       </div>
+
+      <div
+        id={`${baseId}-panel`}
+        role="tabpanel"
+        aria-labelledby={`${baseId}-tab-${active}`}
+        className="space-y-2 rounded-2xl border border-line/20 bg-ink-soft p-6"
+      >
+        <p className="text-[19px] font-semibold leading-[26px] text-marigold">{pillar.title}</p>
+        <p className="text-[15px] leading-6 text-ink-faint">{pillar.body}</p>
+      </div>
+
+      {children && <div className="border-t border-line/20 pt-5">{children}</div>}
     </div>
   );
 }

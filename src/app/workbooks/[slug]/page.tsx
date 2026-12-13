@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { WaveDivider } from "@/components/crown/wave-divider";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/motion/reveal";
 import { Stagger } from "@/components/motion/stagger";
@@ -99,6 +102,39 @@ export default async function WorkbookCoursePage({ params }: Params) {
 
       <section id="order" className="page-container scroll-mt-28 pb-20 md:pb-24" aria-label="Order workbooks">
         <WorkbookOrderForm course={course} groups={topicsBySubject(course)} />
+      </section>
+
+      <WaveDivider />
+      <section className="bg-ink-soft pb-16 pt-8 text-[#F4EFF2] md:pb-20 md:pt-12" aria-labelledby="tuition-title">
+        <Reveal className="page-container flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-marigold">Need teaching too?</p>
+            <h2 id="tuition-title" className="text-balance text-[#F4EFF2]">
+              Pair your workbooks with live online tuition.
+            </h2>
+            <p className="text-[17px] leading-[27px] text-ink-faint">
+              Start with a free 25-minute consultation with Taiwo Adeyemi to see
+              whether one-to-one, small-group or independent support fits your
+              child best.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-3.5">
+            <Button size="lg" className="gap-2" asChild>
+              <Link href="/consultation">
+                Book a consultation
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-line/40 text-[#F4EFF2] hover:bg-ink hover:text-[#F4EFF2]"
+              asChild
+            >
+              <Link href="/workbooks">All workbooks</Link>
+            </Button>
+          </div>
+        </Reveal>
       </section>
     </div>
   );
