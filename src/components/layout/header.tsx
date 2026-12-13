@@ -5,20 +5,104 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { crown } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-const navigation = [
-  { name: "How it works", href: "/#how-it-works" },
-  { name: "Programmes", href: "/#programmes" },
-  { name: "Courses", href: "/#courses" },
-  { name: "About Taiwo", href: "/#about-taiwo" },
-  { name: "Reviews", href: "/#reviews" },
+type NavLink = { name: string; href: string };
+type NavItem = NavLink | { name: string; children: NavLink[] };
+
+const navigation: NavItem[] = [
+  {
+    name: "Tuition",
+    children: [
+      { name: "How it works", href: "/#how-it-works" },
+      { name: "Programmes", href: "/#programmes" },
+      { name: "Courses", href: "/#courses" },
+    ],
+  },
   { name: "Workbooks", href: "/workbooks" },
-  { name: "Blog", href: "/blog" },
+  {
+    name: "About",
+    children: [
+      { name: "About Taiwo", href: "/#about-taiwo" },
+      { name: "Parent reviews", href: "/#reviews" },
+    ],
+  },
 ];
+
+/** Flat list for the mobile menu. */
+const mobileLinks: NavLink[] = navigation.flatMap((item) => ("children" in item ? item.children : [item]));
+
+const linkClass =
+  "inline-flex min-h-11 items-center gap-1 whitespace-nowrap text-[15px] leading-6 transition-colors duration-200 hover:text-petrol";
+
+function NavDropdown({ item }: { item: { name: string; children: NavLink[] } }) {
+  const [open, setOpen] = React.useState(false);
+  const id = React.useId();
+  const ref = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        ref.current?.querySelector("button")?.focus();
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClick);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={ref}
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={(e) => setOpen((v) => (e.detail === 0 ? !v : true))}
+        className={cn(linkClass, open ? "text-petrol" : "text-ink-muted")}
+      >
+        {item.name}
+        <ChevronDown
+          className={cn("h-4 w-4 transition-transform duration-200 motion-reduce:transition-none", open && "rotate-180")}
+          aria-hidden="true"
+        />
+      </button>
+      <div id={id} hidden={!open} className="absolute -left-3.5 top-full z-50 w-48 pt-1">
+        <ul className="space-y-0.5 rounded-2xl border border-line bg-white p-2 shadow-lg">
+          {item.children.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="block rounded-xl px-3.5 py-2 text-[15px] leading-6 text-ink-muted transition-colors hover:bg-cream hover:text-petrol"
+              >
+                {link.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
@@ -60,13 +144,13 @@ export function Header() {
 
       <header
         className={cn(
-          "sticky top-0 z-50 w-full bg-cream/95 backdrop-blur-sm transition-shadow duration-200",
+          "sticky top-0 z-50 w-full border-b border-line/40 bg-cream/95 backdrop-blur-sm transition-shadow duration-200",
           scrolled && "shadow-[0_1px_0_rgba(28,27,29,0.08)]"
         )}
       >
         <nav aria-label="Primary" className="page-container">
-          <div className="flex h-20 items-center justify-between gap-4">
-            <Link href="/" className="flex shrink-0 items-center gap-3">
+          <div className="flex h-20 items-center justify-between gap-6">
+            <Link href="/" className="flex shrink-0 items-center">
               <Image
                 src="/images/crown-logo.png"
                 alt="Crown Science Education"
@@ -75,13 +159,11 @@ export function Header() {
                 className="h-11 w-auto"
                 priority
               />
-              <span className="hidden border-l border-line pl-3 text-[13px] font-medium leading-[18px] text-ink-muted sm:inline lg:hidden xl:inline">
-                GCSE Science &amp; Maths
-              </span>
             </Link>
 
-            <div className="hidden items-center gap-5 lg:flex xl:gap-6">
+            <div className="hidden items-center gap-8 lg:flex">
               {navigation.map((item) => {
+                if ("children" in item) return <NavDropdown key={item.name} item={item} />;
                 const active = isActive(item.href);
                 return (
                   <Link
@@ -89,7 +171,7 @@ export function Header() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "whitespace-nowrap text-[15px] transition-colors duration-200 hover:text-petrol",
+                      linkClass,
                       active
                         ? "font-semibold text-petrol underline decoration-[#EEB45B] decoration-2 underline-offset-8"
                         : "text-ink-muted"
@@ -144,11 +226,15 @@ export function Header() {
             >
               <div className="page-container max-h-[calc(100dvh-5rem)] space-y-4 overflow-y-auto py-6">
                 <div className="flex flex-col gap-1">
-                  {navigation.map((item) => (
+                  {mobileLinks.map((item) => (
                     <Link
                       key={item.name}
                       href={item.href}
-                      className="py-2 text-[17px] text-ink-muted hover:text-petrol"
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      className={cn(
+                        "py-2 text-[17px] hover:text-petrol",
+                        isActive(item.href) ? "font-semibold text-petrol" : "text-ink-muted"
+                      )}
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       {item.name}
