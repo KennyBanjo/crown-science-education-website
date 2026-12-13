@@ -15,7 +15,7 @@ export const workbookOrderSchema = z
     delivery: z.enum(["collection", "post"], { message: "Please choose collection or post" }),
     address: z.string().trim().max(500).optional().default(""),
     /** Honeypot: real visitors never see or fill this. */
-    company: z.string().max(0).optional().default(""),
+    company: z.string().max(200).optional().default(""),
   })
   .refine((data) => data.topicIds.length > 0 || data.notSure.length > 0, {
     message: "Choose at least one topic, or tell us what your child is struggling with",
