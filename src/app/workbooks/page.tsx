@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -11,11 +12,12 @@ import { WorkbookCatalogue } from "@/components/workbooks/workbook-catalogue";
 import { BUNDLE_PRICES, WORKBOOK_DETAILS, catalogueCourse, workbookCourses } from "@/lib/workbooks";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Crown Topic Workbooks | Crown Science Education",
   description:
     "Teacher-written GCSE and IGCSE Science and Maths topic workbooks. 40 pages, full-colour A4, exam-style questions with full answers. £18 each, or 4 for £60.",
-};
+  path: "/workbooks",
+});
 
 const helpFacts = [
   { title: "40-page A4", body: "Full-colour printed workbooks" },

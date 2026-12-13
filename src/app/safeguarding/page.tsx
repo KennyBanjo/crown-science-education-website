@@ -1,11 +1,14 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Safeguarding Policy | Crown Science Education",
-  description: "Safeguarding Policy for Crown Science Education - Our commitment to the safety, welfare, and protection of all students.",
-};
+  description:
+    "Safeguarding Policy for Crown Science Education - Our commitment to the safety, welfare, and protection of all students.",
+  path: "/safeguarding",
+});
 
 export default function SafeguardingPage() {
   return (

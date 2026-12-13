@@ -1,10 +1,13 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Reveal } from "@/components/motion/reveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy | Crown Science Education",
-  description: "Privacy Policy for Crown Science Education - How we collect, use, and protect your personal data in compliance with UK GDPR.",
-};
+  description:
+    "Privacy Policy for Crown Science Education - How we collect, use, and protect your personal data in compliance with UK GDPR.",
+  path: "/privacy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

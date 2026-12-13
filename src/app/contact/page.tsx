@@ -1,14 +1,16 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { crown } from "@/lib/constants";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us | Crown Science Education",
   description:
     "Get in touch with Crown Science Education about GCSE and IGCSE Science and Maths tuition. Call us or send an email.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from "@/lib/seo";
 import Link from 'next/link';
 import { CheckCircle2 } from 'lucide-react';
 import { Reveal } from '@/components/motion/reveal';
@@ -9,11 +10,12 @@ import { TogeverBookingWidget } from '@/components/forms/togever-booking-widget'
 import { crown } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 
-export const metadata: Metadata = {
-  title: 'Book a consultation | Crown Science Education',
+export const metadata: Metadata = pageMetadata({
+  title: "Book a consultation | Crown Science Education",
   description:
-    'Start with a free 25-minute call about your child’s progress and goals, followed by a diagnostic assessment in Science, Maths or both.',
-};
+    "Start with a free 25-minute call about your child’s progress and goals, followed by a diagnostic assessment in Science, Maths or both.",
+  path: "/consultation",
+});
 
 const diagnosticPackages = [
   {

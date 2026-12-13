@@ -9,7 +9,9 @@ import { Stagger } from "@/components/motion/stagger";
 import { CrownMark } from "@/components/crown/crown-mark";
 import { WorkbookCover } from "@/components/workbooks/workbook-cover";
 import { WorkbookOrderForm } from "@/components/workbooks/workbook-order-form";
-import { WORKBOOK_DETAILS, getCourse, topicsBySubject, workbookCourses } from "@/lib/workbooks";
+import { SINGLE_PRICE, WORKBOOK_DETAILS, courseImage, getCourse, topicsBySubject, workbookCourses } from "@/lib/workbooks";
+import { crown } from "@/lib/constants";
+import { SITE_NAME, jsonLdScript, pageMetadata } from "@/lib/seo";
 
 interface Params {
   params: Promise<{ slug: string }>;
@@ -25,10 +27,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const course = getCourse(slug);
   if (!course) return {};
-  return {
+  return pageMetadata({
     title: `${course.name} Workbooks | Crown Science Education`,
     description: `${course.topics.length} teacher-written topic workbooks for ${course.name} (${course.specCode}). 40 pages, full-colour A4, exam-style questions with full answers. £18 each, or 4 for £60.`,
-  };
+    path: `/workbooks/${course.slug}`,
+  });
 }
 
 export default async function WorkbookCoursePage({ params }: Params) {
@@ -43,8 +46,27 @@ export default async function WorkbookCoursePage({ params }: Params) {
     { label: "Workbooks", value: `${course.topics.length} topics` },
   ];
 
+  const url = `${crown.siteUrl}/workbooks/${course.slug}`;
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `${course.name} topic workbooks`,
+    description: `Teacher-written topic workbooks for ${course.examBoard} ${course.qualification} ${course.specCode}: 40 pages, full-colour A4, exam-style questions with full answers.`,
+    image: `${crown.siteUrl}${courseImage(course.slug) ?? "/opengraph-image"}`,
+    brand: { "@type": "Brand", name: SITE_NAME },
+    url,
+    offers: {
+      "@type": "Offer",
+      price: SINGLE_PRICE,
+      priceCurrency: "GBP",
+      url,
+      seller: { "@id": `${crown.siteUrl}/#organization` },
+    },
+  };
+
   return (
     <div className="bg-cream">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(productJsonLd)} />
       <section className="page-container pb-10 pt-10 md:pb-12 md:pt-14" aria-labelledby="course-title">
         <div className="space-y-6">
           <div className="flex flex-wrap items-center gap-3">

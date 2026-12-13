@@ -13,6 +13,15 @@ import { ImageReveal, RevealGroup, RevealItem } from "@/components/motion/motion
 import { crown } from "@/lib/constants";
 import { cardHover } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { jsonLdScript, organizationJsonLd, pageMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = pageMetadata({
+  title: "GCSE & IGCSE Science and Maths Tuition Online | Crown Science Education",
+  description:
+    "Diagnostic-led GCSE and IGCSE Science and Maths tuition for Years 7–11. Small groups and one-to-one, taught live online across the UK by an experienced qualified teacher.",
+  path: "/",
+});
 
 const methodNotes = [
   {
@@ -158,6 +167,7 @@ export default function Home() {
 
   return (
     <div className="bg-cream">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(organizationJsonLd)} />
       {/* Hero */}
       <section className="page-container pb-16 pt-10 md:pb-20 md:pt-14" aria-labelledby="intro-title">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">

@@ -23,9 +23,9 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const SITE_TITLE = "Crown Science Education | GCSE Science and Maths Tuition";
+const SITE_TITLE = "GCSE & IGCSE Science and Maths Tuition Online | Crown Science Education";
 const SITE_DESCRIPTION =
-  "Diagnostic-led GCSE and IGCSE Science and Maths tuition. Small groups and one-to-one, online across the UK, with an experienced qualified teacher.";
+  "Diagnostic-led GCSE and IGCSE Science and Maths tuition for Years 7–11. Small groups and one-to-one, taught live online across the UK by an experienced qualified teacher.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.crowneducation.co.uk"),
@@ -37,15 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: "https://www.crowneducation.co.uk",
     siteName: "Crown Science Education",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-      },
-    ],
     locale: "en_GB",
     type: "website",
   },
@@ -53,7 +45,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/twitter-image.png"],
   },
   icons: {
     icon: "/images/favicon.png",

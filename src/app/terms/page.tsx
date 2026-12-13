@@ -1,11 +1,14 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions | Crown Science Education",
-  description: "Terms and Conditions for Crown Science Education - The terms governing our tutoring services, fees, policies, and your responsibilities.",
-};
+  description:
+    "Terms and Conditions for Crown Science Education - The terms governing our tutoring services, fees, policies, and your responsibilities.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -23,26 +24,14 @@ export async function generateMetadata({
   const post = getPostBySlug(slug);
   if (!post) return {};
 
-  return {
+  // Post images are SVG, which social sites don't show, so shares use the site card image.
+  const base = pageMetadata({
     title: `${post.title} | Crown Science Education`,
     description: post.description,
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      url: `https://www.crowneducation.co.uk/blog/${slug}`,
-      siteName: "Crown Science Education",
-      images: [{ url: post.image, width: 1200, height: 630 }],
-      locale: "en_GB",
-      type: "article",
-      publishedTime: post.date,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.description,
-      images: [post.image],
-    },
-  };
+    path: `/blog/${slug}`,
+    type: "article",
+  });
+  return { ...base, openGraph: { ...base.openGraph, type: "article", publishedTime: post.date } };
 }
 
 export default async function BlogPostPage({
