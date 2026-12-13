@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
+import { workbookCourses } from "@/lib/workbooks";
 
 const BASE_URL = "https://www.crowneducation.co.uk";
 
@@ -12,6 +13,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority: 0.7,
   }));
+
+  const workbookEntries: MetadataRoute.Sitemap = [
+    { url: `${BASE_URL}/workbooks`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    ...workbookCourses.map((course) => ({
+      url: `${BASE_URL}/workbooks/${course.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
 
   const staticPages: MetadataRoute.Sitemap = [
     {
@@ -52,5 +63,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [...staticPages, ...blogEntries];
+  return [...staticPages, ...workbookEntries, ...blogEntries];
 }

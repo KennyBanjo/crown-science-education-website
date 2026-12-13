@@ -1,0 +1,63 @@
+import { workbookCourses } from "./catalogue";
+import type { WorkbookCourse } from "./types";
+
+export type { WorkbookCourse, WorkbookTopic } from "./types";
+export { workbookCourses };
+
+/** Bundle prices in pounds, from the "Prices and details" tab. */
+export const BUNDLE_PRICES: Record<number, number> = { 1: 18, 2: 34, 3: 48, 4: 60 };
+export const SINGLE_PRICE = BUNDLE_PRICES[1];
+export const MAX_BUNDLE = 4;
+
+/**
+ * Total for any mix of topics. Up to 4 uses the bundle table; above 4,
+ * every full set of 4 is charged at the 4-for price and the remainder at
+ * its bundle price (e.g. 6 = £60 + £34).
+ */
+export function workbookTotal(count: number): number {
+  if (count <= 0) return 0;
+  const fullSets = Math.floor(count / MAX_BUNDLE);
+  const remainder = count % MAX_BUNDLE;
+  return fullSets * BUNDLE_PRICES[MAX_BUNDLE] + (remainder ? BUNDLE_PRICES[remainder] : 0);
+}
+
+export const WORKBOOK_DETAILS = [
+  "Teacher-written",
+  "40 pages",
+  "Full-colour A4",
+  "Exam-style questions with full answers",
+];
+
+/** Product images supplied so far (1600 × 2000 PNG). Others fall back to a drawn cover. */
+const COURSE_IMAGES: Record<string, string> = {
+  "aqa-gcse-biology": "/images/workbooks/aqa-gcse-biology.png",
+  "edexcel-gcse-chemistry": "/images/workbooks/edexcel-gcse-chemistry.png",
+};
+
+export function courseImage(slug: string): string | null {
+  return COURSE_IMAGES[slug] ?? null;
+}
+
+export function getCourse(slug: string): WorkbookCourse | undefined {
+  return workbookCourses.find((course) => course.slug === slug);
+}
+
+/** Topic range label for covers, e.g. "4.1–4.7" or "Topics 1–9". */
+export function topicRange(course: WorkbookCourse): string {
+  const first = course.topics[0]?.number ?? "";
+  const last = course.topics[course.topics.length - 1]?.number ?? "";
+  const strip = (n: string) => n.replace(/^(Topic|Unit)\s+/i, "");
+  const prefix = /^Unit/i.test(first) ? "Units " : /^Topic/i.test(first) ? "Topics " : "";
+  return `${prefix}${strip(first)}–${strip(last)}`;
+}
+
+/** Topics grouped by subject (Combined Science spans three). */
+export function topicsBySubject(course: WorkbookCourse) {
+  const groups = new Map<string, WorkbookCourse["topics"]>();
+  for (const topic of course.topics) {
+    const list = groups.get(topic.subject) ?? [];
+    list.push(topic);
+    groups.set(topic.subject, list);
+  }
+  return Array.from(groups, ([subject, topics]) => ({ subject, topics }));
+}

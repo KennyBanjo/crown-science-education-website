@@ -15,6 +15,7 @@ const navigation = [
   { name: "Courses", href: "/#courses" },
   { name: "About Taiwo", href: "/#about-taiwo" },
   { name: "Reviews", href: "/#reviews" },
+  { name: "Workbooks", href: "/workbooks" },
   { name: "Blog", href: "/blog" },
 ];
 
@@ -70,17 +71,17 @@ export function Header() {
                 className="h-11 w-auto"
                 priority
               />
-              <span className="hidden border-l border-line pl-3 text-[13px] font-medium leading-[18px] text-ink-muted sm:inline">
+              <span className="hidden border-l border-line pl-3 text-[13px] font-medium leading-[18px] text-ink-muted sm:inline lg:hidden xl:inline">
                 GCSE Science &amp; Maths
               </span>
             </Link>
 
-            <div className="hidden items-center gap-7 lg:flex">
+            <div className="hidden items-center gap-5 lg:flex xl:gap-6">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="text-[15px] text-ink-muted transition-colors duration-200 hover:text-petrol"
+                  className="whitespace-nowrap text-[15px] text-ink-muted transition-colors duration-200 hover:text-petrol"
                 >
                   {item.name}
                 </Link>
@@ -90,7 +91,7 @@ export function Header() {
             <div className="hidden shrink-0 items-center gap-4 md:flex">
               <Link
                 href={crown.portalUrl}
-                className="text-[15px] text-ink-muted transition-colors duration-200 hover:text-petrol"
+                className="whitespace-nowrap text-[15px] text-ink-muted transition-colors duration-200 hover:text-petrol"
               >
                 Portal login
               </Link>

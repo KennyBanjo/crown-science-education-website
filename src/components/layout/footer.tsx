@@ -18,6 +18,7 @@ const footerNavigation = [
     title: "Resources",
     links: [
       { name: "Book a consultation", href: "/consultation" },
+      { name: "Workbooks", href: "/workbooks" },
       { name: "Portal login", href: crown.portalUrl },
       { name: "Blog", href: "/blog" },
       { name: "Contact", href: "/contact" },
