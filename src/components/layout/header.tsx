@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -23,6 +24,9 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
   const reduceMotion = useReducedMotion();
+  const pathname = usePathname();
+  const isActive = (href: string) =>
+    !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
 
   React.useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 48);
@@ -77,15 +81,24 @@ export function Header() {
             </Link>
 
             <div className="hidden items-center gap-5 lg:flex xl:gap-6">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="whitespace-nowrap text-[15px] text-ink-muted transition-colors duration-200 hover:text-petrol"
-                >
-                  {item.name}
-                </Link>
-              ))}
+              {navigation.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "whitespace-nowrap text-[15px] transition-colors duration-200 hover:text-petrol",
+                      active
+                        ? "font-semibold text-petrol underline decoration-[#EEB45B] decoration-2 underline-offset-8"
+                        : "text-ink-muted"
+                    )}
+                  >
+                    {item.name}
+                  </Link>
+                );
+              })}
             </div>
 
             <div className="hidden shrink-0 items-center gap-4 md:flex">

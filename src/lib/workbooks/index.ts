@@ -46,9 +46,9 @@ export function getCourse(slug: string): WorkbookCourse | undefined {
 export function topicRange(course: WorkbookCourse): string {
   const first = course.topics[0]?.number ?? "";
   const last = course.topics[course.topics.length - 1]?.number ?? "";
-  const strip = (n: string) => n.replace(/^(Topic|Unit)\s+/i, "");
-  const prefix = /^Unit/i.test(first) ? "Units " : /^Topic/i.test(first) ? "Topics " : "";
-  return `${prefix}${strip(first)}–${strip(last)}`;
+  const word = first.match(/^([A-Za-z]+)\s+/)?.[1];
+  const strip = (n: string) => n.replace(/^[A-Za-z]+\s+/, "");
+  return `${word ? `${word}s ` : ""}${strip(first)}–${strip(last)}`;
 }
 
 /** Topics grouped by subject (Combined Science spans three). */
@@ -60,4 +60,33 @@ export function topicsBySubject(course: WorkbookCourse) {
     groups.set(topic.subject, list);
   }
   return Array.from(groups, ([subject, topics]) => ({ subject, topics }));
+}
+
+/** Short board name for cards, e.g. "Edexcel" rather than "Pearson Edexcel". */
+function shortBoard(board: string): string {
+  return board.replace(/^Pearson\s+/, "");
+}
+
+/** Text for a course's small coloured cover panel. */
+export function coursePanel(course: WorkbookCourse) {
+  const multiSubject = new Set(course.topics.map((t) => t.subject)).size > 1;
+  const tier = course.tier === "Foundation & Higher" ? "" : ` · ${course.tier}`;
+  return {
+    eyebrow: `${course.group === "Maths" ? shortBoard(course.examBoard) : course.examBoard} · ${course.specCode}${tier}`,
+    title: course.qualification.replace(/^International GCSE/, "IGCSE").replace(/:\s*/, " "),
+    count: `${course.topics.length} topic workbooks${multiSubject ? "" : ` · ${topicRange(course)}`}`,
+  };
+}
+
+/** Everything a course card needs, without the topic list. */
+export function catalogueCourse(course: WorkbookCourse) {
+  return {
+    slug: course.slug,
+    name: course.name,
+    board: course.examBoard,
+    boardLine: `${course.examBoard} · ${course.specCode}`,
+    group: course.group,
+    summary: `${course.topics.length} topic workbooks · ${course.tier}`,
+    panel: coursePanel(course),
+  };
 }
