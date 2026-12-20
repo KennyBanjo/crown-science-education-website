@@ -143,7 +143,7 @@
     @apply flex items-center gap-2.5 font-semibold text-ink;
   }
 
-  .eyebrow::before {
+  .eyebrow:not(:has(svg))::before {
     content: "";
     @apply w-7 border-t-[3px] border-marigold;
   }

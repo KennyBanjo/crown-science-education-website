@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/crown/arrow";
 import { BookingLink } from "@/components/crown/booking-link";
+import { CrownMark } from "@/components/crown/crown-mark";
+import { CrownPillars } from "@/components/crown/crown-pillars";
 import { DiagnosticExample } from "@/components/crown/diagnostic-example";
 import { StageExplorer } from "@/components/crown/stage-explorer";
 import { WorkbookDisplay } from "@/components/workbooks/workbook-display";
@@ -113,7 +115,10 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(organizationJsonLd)} />
       <section aria-labelledby="intro-title" className="page-container grid max-[850px]:max-w-[620px] items-center justify-between gap-y-8 pb-8 pt-9 min-[851px]:grid-cols-[49%_47%] min-[851px]:py-[clamp(3.25rem,5vw,5rem)]">
         <div>
-          <p className="eyebrow text-[15px] lg:text-lg">GCSE &amp; IGCSE Science and Maths</p>
+          <p className="eyebrow text-[15px] lg:text-lg">
+            <CrownMark className="w-6 text-marigold" strokeWidth={4} dotRadius={3.5} />
+            GCSE &amp; IGCSE Science and Maths
+          </p>
           <h1 id="intro-title" className="-ml-[.04em] mb-[.38em] mt-[.34em] text-[clamp(2.125rem,11.7vw,5rem)] min-[851px]:text-[clamp(2.875rem,5.65vw,5rem)]">
             Where did the<br />marks go?
           </h1>
@@ -139,20 +144,16 @@ export default function Home() {
         <DiagnosticExample />
       </section>
 
-      <section className="page-container chapter" id="method">
-        <h2>What I’d teach next</h2>
-        <div className="space-y-4 text-lg md:text-xl">
-          <p>The first two lines tell me this pupil knows the equation and where the numbers go.
-            I’d ask them to read the second line aloud. “Two lots of what make twelve?”</p>
-          <p>If they can answer that, we can put the division back into symbols. Then I’d try a different equation to see whether they can do it on their own.</p>
-        </div>
-      </section>
+      <CrownPillars />
 
-      <section id="about-taiwo" className="page-container chapter items-center">
+      <section id="about-taiwo" className="page-container chapter items-center border-t-0">
         <Image src={editorialImages.portrait.src} alt={editorialImages.portrait.alt} width={800} height={800} sizes="(min-width: 1024px) 34vw, 90vw"
           className="aspect-[5/4] w-full object-cover object-[50%_25%] lg:aspect-square" />
         <div className="space-y-5 text-lg">
-          <p className="eyebrow text-base">Meet your teacher</p>
+          <p className="eyebrow text-base">
+            <CrownMark className="w-6 text-marigold" strokeWidth={4} dotRadius={3.5} />
+            Meet your teacher
+          </p>
           <h2>Taiwo Adeyemi</h2>
           <blockquote className="max-w-[29em] border-l-[3px] border-marigold pl-5 font-display text-xl leading-relaxed md:text-2xl">
             “Crown started at home, raising my own GCSE boys. Ability was rarely the problem. Structure was.”
@@ -232,7 +233,10 @@ export default function Home() {
         <div className="page-container">
           <div className="grid items-center justify-between gap-y-6 md:grid-cols-[56%_38%]">
             <div>
-              <h2 id="reviews-heading" className="eyebrow font-sans text-base text-marigold">In their own words</h2>
+              <h2 id="reviews-heading" className="eyebrow font-sans text-base text-marigold">
+                <CrownMark className="w-8" />
+                In their own words
+              </h2>
               <figure className="mt-6">
                 <blockquote className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.4]">“{featured.quote}”</blockquote>
                 <figcaption className="mt-5 text-base text-mist">{featured.who}</figcaption>
