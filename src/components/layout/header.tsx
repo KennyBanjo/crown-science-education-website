@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { SectionLink } from "@/components/layout/section-link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { crown } from "@/lib/constants";
@@ -53,11 +54,11 @@ export function Header() {
         </button>
         <div id="menu" className={`${open ? "grid" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-120px)] overflow-auto border-b border-ink bg-cream py-3 font-medium focus-within:[&_a]:-outline-offset-2 lg:static lg:flex lg:max-h-none lg:flex-1 lg:items-center lg:gap-7 lg:overflow-visible lg:border-0 lg:py-0 lg:pl-12 lg:pr-4 xl:gap-10 xl:pl-24`}>
           {links.map(({ href, label, mobile }) => (
-            <Link key={href} href={href}
+            <SectionLink key={href} href={href}
               aria-current={path === href ? "page" : undefined}
               className={`py-3 hover:underline aria-[current=page]:underline ${mobile ? "lg:hidden" : ""}`}>
               {label}
-            </Link>
+            </SectionLink>
           ))}
           <a className="inline-flex items-center gap-2 py-3 hover:underline lg:ml-auto" href={crown.portalUrl}>
             Family login <Arrow className="-rotate-45" />

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SectionLink } from "@/components/layout/section-link";
 import { crown } from "@/lib/constants";
 
 const footerNavigation = [
@@ -81,12 +82,12 @@ export function Footer() {
                 <ul className="text-[15px] leading-6 text-ink-muted">
                   {column.links.map((item) => (
                     <li key={item.name}>
-                      <Link
+                      <SectionLink
                         href={item.href}
                         className="inline-flex min-h-11 min-w-11 items-center hover:underline"
                       >
                         {item.name}
-                      </Link>
+                      </SectionLink>
                     </li>
                   ))}
                 </ul>

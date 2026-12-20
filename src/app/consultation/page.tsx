@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SectionLink } from "@/components/layout/section-link";
 import { pageMetadata } from "@/lib/seo";
 import { TogeverBookingWidget } from "@/components/forms/togever-booking-widget";
 import { Arrow } from "@/components/crown/arrow";
@@ -27,7 +27,7 @@ export default function ConsultationPage() {
           <h1 className="my-6 md:text-[clamp(2.7rem,4vw,3.75rem)]">Book a free 25‑minute call</h1>
           <p className="lead">Choose a time to talk about your child’s progress, the subjects they’re taking and where they need help. There’s no obligation to enrol.</p>
           <p className="mt-6">If you’d like to continue, the next step is a hand-marked assessment from £150.</p>
-          <Link href="#diagnostic" className="text-link">See assessment fees <Arrow className="rotate-90" /></Link>
+          <SectionLink href="#diagnostic" className="text-link">See assessment fees <Arrow className="rotate-90" /></SectionLink>
           <div className="mt-6 space-y-1 border-t border-line pt-5">
             <p className="font-medium">Prefer to get in touch directly?</p>
             <a href={crown.phoneHref} className="flex min-h-11 w-fit items-center hover:underline">{crown.phone}</a>
@@ -57,8 +57,8 @@ export default function ConsultationPage() {
           <p>You and your child meet with Taiwo to go through the work. She’ll explain where your child lost marks, how that connects to their schoolwork and whether a small group, one-to-one lessons or independent support would suit them best.</p>
           <p>You’ll agree a timetable around school, a three-month plan and a review date.</p>
           <div className="flex flex-wrap gap-x-8">
-            <Link href="#book" className="text-link">Choose a time <Arrow className="-rotate-90" /></Link>
-            <Link href="/#programmes" className="text-link">Tuition fees <Arrow /></Link>
+            <SectionLink href="#book" className="text-link">Choose a time <Arrow className="-rotate-90" /></SectionLink>
+            <SectionLink href="/#programmes" className="text-link">Tuition fees <Arrow /></SectionLink>
           </div>
         </div>
       </section>

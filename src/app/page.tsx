@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { SectionLink } from "@/components/layout/section-link";
 import { Arrow } from "@/components/crown/arrow";
 import { BookingLink } from "@/components/crown/booking-link";
 import { CrownMark } from "@/components/crown/crown-mark";
@@ -126,7 +127,7 @@ export default function Home() {
             Your child might know the physics and still lose marks on the maths.
             I mark their work by hand to see exactly where they got stuck.
           </p>
-          <Link href="#about-taiwo" className="group my-6 flex w-fit items-center gap-3 lg:mb-9 lg:mt-8 lg:gap-4">
+          <SectionLink href="#about-taiwo" className="group my-6 flex w-fit items-center gap-3 lg:mb-9 lg:mt-8 lg:gap-4">
             <Image src={editorialImages.portrait.src} alt="" width={132} height={150} priority
               className="h-[65px] w-14 object-cover lg:h-[75px] lg:w-[66px]" />
             <span>
@@ -135,10 +136,10 @@ export default function Home() {
                 Qualified teacher · <span className="inline-block">12+ years in UK schools</span><br />Live online tuition · Years 7–11
               </span>
             </span>
-          </Link>
+          </SectionLink>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 lg:gap-x-6">
             <BookingLink />
-            <Link className="text-link text-[15px] sm:text-base" href="#programmes">Tuition fees</Link>
+            <SectionLink className="text-link text-[15px] sm:text-base" href="#programmes">Tuition fees</SectionLink>
           </div>
         </div>
         <DiagnosticExample />
@@ -206,7 +207,7 @@ export default function Home() {
       <section id="how-it-works" className="page-container py-12 md:py-16">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2>How we start</h2>
-          <Link href="/consultation#diagnostic" className="text-link">What the assessment covers <Arrow /></Link>
+          <SectionLink href="/consultation#diagnostic" className="text-link">What the assessment covers <Arrow /></SectionLink>
         </div>
         <ol className="my-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (

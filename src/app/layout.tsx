@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Libre_Baskerville, Outfit } from "next/font/google";
+import { SectionNavigation } from "@/components/layout/section-link";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CookieConsentProvider } from "@/lib/consent/use-cookie-consent";
@@ -70,6 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
+      data-scroll-behavior="smooth"
       className={`${outfit.variable} ${libreBaskerville.variable}`}
     >
       <body className="font-sans antialiased">
@@ -80,13 +82,15 @@ export default function RootLayout({
           Skip to content
         </a>
         <MotionProvider>
-        <CookieConsentProvider>
-          <GoogleAnalytics />
-          <Header />
-          <main id="main-content">{children}</main>
-          <Footer />
-          <CookieConsentBanner />
-        </CookieConsentProvider>
+          <CookieConsentProvider>
+            <GoogleAnalytics />
+            <SectionNavigation>
+              <Header />
+              <main id="main-content">{children}</main>
+              <Footer />
+            </SectionNavigation>
+            <CookieConsentBanner />
+          </CookieConsentProvider>
         </MotionProvider>
         <WhatsAppWidget />
       </body>

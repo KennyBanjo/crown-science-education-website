@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SectionLink } from "@/components/layout/section-link";
 import { pageMetadata } from "@/lib/seo";
 import { WorkbookCatalogue } from "@/components/workbooks/workbook-catalogue";
 import { WorkbookCover } from "@/components/workbooks/workbook-cover";
@@ -32,7 +32,7 @@ export default function WorkbooksPage() {
             ))}
           </dl>
           <p>Available without tuition. Collect free in Leeds or pay postage at cost. We’ll confirm your order and payment details by email.</p>
-          <Link href="#catalogue" className="text-link">Choose a course <Arrow className="rotate-90" /></Link>
+          <SectionLink href="#catalogue" className="text-link">Choose a course <Arrow className="rotate-90" /></SectionLink>
         </div>
         <WorkbookDisplay />
       </section>
@@ -45,7 +45,7 @@ export default function WorkbooksPage() {
         <div>
           <p className="mb-5 text-lg">Tell us your child’s school and the topic they’re finding difficult. We’ll check the course and units before we print anything.</p>
           <div className="flex flex-wrap items-center gap-5">
-            <Link href={`/workbooks/${workbookCourses[0].slug}#not-sure`} className="text-link">Ask us to check <Arrow /></Link>
+            <SectionLink href={`/workbooks/${workbookCourses[0].slug}#not-sure`} className="text-link">Ask us to check <Arrow /></SectionLink>
             <BookingLink />
           </div>
         </div>
