@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Loader2 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CrownDots } from "@/components/crown/crown-mark";
+import { Arrow } from "@/components/crown/arrow";
 import { AnimatedNumber, DrawnCheck, EASE, messageMotion } from "@/components/motion/motion-kit";
 import { submitWorkbookOrder } from "@/app/workbooks/actions";
 import { BUNDLE_PRICES, workbookTotal, type WorkbookCourse } from "@/lib/workbooks";
@@ -15,7 +15,7 @@ interface Props {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-line bg-cream/40 px-4 py-2.5 text-[15px] leading-6 text-ink placeholder:text-ink-muted/60 focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/30";
+  "w-full rounded-sm border border-line bg-cream/40 px-4 py-2.5 text-[15px] leading-6 text-ink placeholder:text-ink-muted/60 focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/30";
 
 const shortNumber = (n: string) => n.replace(/^[A-Za-z]+\s+/, "");
 
@@ -28,16 +28,6 @@ function FieldError({ id, message }: { id: string; message?: string }) {
         </motion.p>
       )}
     </AnimatePresence>
-  );
-}
-
-function SectionDots() {
-  return (
-    <span aria-hidden="true" className="inline-flex items-center gap-1">
-      <span className="h-1.5 w-1.5 rounded-full bg-[#EEB45B]" />
-      <span className="h-2 w-2 -translate-y-0.5 rounded-full bg-[#EEB45B]" />
-      <span className="h-1.5 w-1.5 rounded-full bg-[#EEB45B]" />
-    </span>
   );
 }
 
@@ -131,7 +121,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
     return (
       <motion.div
         ref={doneRef}
-        className="mx-auto max-w-2xl space-y-4 rounded-3xl bg-mist p-8 md:p-10"
+        className="mx-auto max-w-2xl space-y-4 rounded-sm bg-mist p-8 md:p-10"
         role="status"
         initial={{ opacity: 0, scale: 0.96, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -165,7 +155,6 @@ export function WorkbookOrderForm({ course, groups }: Props) {
       <div className="space-y-5 lg:col-span-7">
         <div className="flex items-center justify-between gap-4">
           <h2 className="flex items-center gap-2.5 font-display text-[28px] leading-9 text-ink md:text-[28px] md:leading-9">
-            <SectionDots />
             Choose your topics
           </h2>
           <button
@@ -196,15 +185,15 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                     </button>
                   </div>
                 )}
-                <ul className="space-y-3.5">
+                <ul className="divide-y divide-line border-y border-line">
                   {group.topics.map((topic) => {
                     const checked = selected.has(topic.id);
                     return (
                       <li key={topic.id}>
                         <label
                           className={cn(
-                            "flex cursor-pointer items-start gap-4 rounded-2xl border p-5 transition-[border-color,background-color,box-shadow] duration-200 active:scale-[0.995] motion-reduce:active:scale-100",
-                            checked ? "border-petrol bg-mist/40" : "border-line bg-white hover:border-petrol/60"
+                            "flex cursor-pointer items-start gap-4 px-2 py-4 transition-colors duration-200 active:scale-[0.995] motion-reduce:active:scale-100",
+                            checked ? "bg-mist" : "hover:bg-mist/40"
                           )}
                         >
                           <input
@@ -215,12 +204,12 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                           />
                           <span className="min-w-0 flex-1 space-y-1.5">
                             <span className="flex flex-wrap items-center gap-2.5">
-                              <span className="rounded-full bg-mist px-2.5 py-0.5 text-[13px] font-semibold leading-[18px] text-petrol tabular-nums">
+                              <span className="pr-1 py-0.5 text-[13px] font-semibold leading-[18px] text-petrol tabular-nums">
                                 {shortNumber(topic.number)}
                               </span>
                               <span className="text-[19px] font-semibold leading-[26px] text-ink">{topic.name}</span>
                               {topic.separateOnly && (
-                                <span className="rounded-full bg-butter px-2.5 py-0.5 text-[12px] font-semibold text-[#624000]">
+                                <span className="rounded-sm bg-butter px-2.5 py-0.5 text-[12px] font-semibold text-[#624000]">
                                   Separate science only
                                 </span>
                               )}
@@ -238,7 +227,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
           <FieldError id="topics-error" message={errors.topicIds} />
         </fieldset>
 
-        <div id="not-sure" className="scroll-mt-28 space-y-3 rounded-2xl bg-butter p-6">
+        <div id="not-sure" className="scroll-mt-28 space-y-3 rounded-sm bg-butter p-6">
           <label htmlFor="notSure" className="block text-[19px] font-semibold leading-[26px] text-ink">
             Not sure? Tell us your child&rsquo;s school and what they are struggling with
           </label>
@@ -260,8 +249,8 @@ export function WorkbookOrderForm({ course, groups }: Props) {
 
       {/* Right: sticky order summary and details */}
       <div className="lg:sticky lg:top-28 lg:col-span-5">
-        <div className="space-y-6 rounded-3xl border border-line bg-white p-6 md:p-7">
-          <div className="space-y-2 rounded-2xl bg-ink-soft p-5 text-[#F4EFF2]" aria-live="polite">
+        <div className="space-y-6 lg:border-l lg:border-line lg:pl-8">
+          <div className="space-y-2 rounded-sm bg-ink p-5 text-[#F4EFF2]" aria-live="polite">
             <div className="flex items-baseline justify-between gap-4">
               <p className="text-[15px] text-ink-faint">
                 {count === 0 ? "No workbooks chosen yet" : `${count} ${count === 1 ? "workbook" : "workbooks"} selected`}
@@ -294,7 +283,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                     <motion.li
                       key={topic.id}
                       layout
-                      className="rounded-full bg-white/10 px-2.5 py-0.5 text-[12px]"
+                      className="rounded-sm bg-white/10 px-2.5 py-0.5 text-[12px]"
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.8 }}
@@ -320,7 +309,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
               <label
                 key={option.value}
                 className={cn(
-                  "flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 transition-colors duration-200",
+                  "flex cursor-pointer items-start gap-3 rounded-sm border p-3.5 transition-colors duration-200",
                   delivery === option.value ? "border-petrol bg-mist/40" : "border-line bg-cream/40"
                 )}
               >
@@ -385,7 +374,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                 key={formError}
                 id="order-form-error"
                 role="alert"
-                className="rounded-2xl bg-destructive/10 px-4 py-3.5 text-[15px] font-medium text-destructive"
+                className="rounded-sm bg-destructive/10 px-4 py-3.5 text-[15px] font-medium text-destructive"
                 {...messageMotion}
               >
                 {formError}
@@ -397,7 +386,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
             <button
               type="submit"
               disabled={pending}
-              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-marigold px-7 py-3.5 text-[17px] font-semibold text-[#291800] transition-colors hover:bg-marigold-dim focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-sm bg-ink px-3 py-3.5 text-base font-medium text-white transition-colors hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
             >
               {pending ? (
                 <>
@@ -406,7 +395,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
               ) : (
                 <>
                   <span>Send order request</span>
-                  <CrownDots />
+                  <Arrow />
                 </>
               )}
             </button>

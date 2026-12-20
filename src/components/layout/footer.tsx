@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Instagram } from "lucide-react";
 import { crown } from "@/lib/constants";
 
 const footerNavigation = [
@@ -37,58 +36,54 @@ const footerNavigation = [
 
 export function Footer() {
   return (
-    <footer className="bg-ink-soft text-[#F4EFF2]">
-      <div className="page-container space-y-12 py-16 md:py-20">
+    <footer className="text-ink">
+      <div className="page-container space-y-10 border-t border-ink py-12">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="space-y-5 md:col-span-5">
-            <Link href="/" className="inline-block rounded-xl bg-cream p-3">
+            <Link href="/" className="inline-block">
               <Image
                 src="/images/crown-logo.png"
                 alt="Crown Science Education"
                 width={1660}
                 height={1000}
-                className="h-11 w-auto"
+                className="h-16 w-auto"
               />
             </Link>
-            <p className="max-w-sm text-[15px] leading-6 text-ink-faint">
+            <p className="max-w-sm text-[15px] leading-6 text-ink-muted">
               Specialist Science and Maths tuition for Year 7 to GCSE and IGCSE
               students. All sessions are taught live online, so students can
               join from anywhere in the UK.
             </p>
-            <div className="space-y-1.5 text-[15px] leading-6 text-ink-faint">
+            <div className="space-y-1.5 text-[15px] leading-6 text-ink-muted">
               <p>71-75 Shelton Street, Covent Garden, London, WC2H 9JQ</p>
               <p>
-                <a href={crown.phoneHref} className="transition-colors hover:text-marigold">
+                <a href={crown.phoneHref} className="transition-colors hover:underline">
                   {crown.phone}
                 </a>
               </p>
               <p>
-                <a href={`mailto:${crown.email}`} className="transition-colors hover:text-marigold">
+                <a href={`mailto:${crown.email}`} className="transition-colors hover:underline">
                   {crown.email}
                 </a>
               </p>
-              <a
-                href={crown.instagramUrl}
-                className="inline-flex items-center gap-2 transition-colors hover:text-marigold"
-              >
-                <Instagram className="h-4 w-4" aria-hidden="true" />
-                Follow us on Instagram
-              </a>
+              {crown.instagramUrl !== "#" && (
+                <a href={crown.instagramUrl} className="text-link">Follow us on Instagram</a>
+              )}
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
             {footerNavigation.map((column) => (
               <div key={column.title} className="space-y-3">
-                <p className="text-sm font-semibold uppercase tracking-[0.08em] text-marigold">
+                <p className="text-base font-semibold text-ink">
                   {column.title}
                 </p>
-                <ul className="space-y-2.5 text-[15px] leading-6 text-ink-faint">
+                <ul className="space-y-2.5 text-[15px] leading-6 text-ink-muted">
                   {column.links.map((item) => (
                     <li key={item.name}>
                       <Link
                         href={item.href}
-                        className="transition-colors duration-200 hover:text-marigold"
+                        className="transition-colors duration-200 hover:underline"
                       >
                         {item.name}
                       </Link>
@@ -100,7 +95,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/15 pt-8 text-[13px] leading-[18px] text-ink-faint">
+        <div className="border-t border-line pt-8 text-[13px] leading-[18px] text-ink-muted">
           &copy; {new Date().getFullYear()} Crown Science Education. All rights
           reserved.
         </div>

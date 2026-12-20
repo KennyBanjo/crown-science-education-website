@@ -4,9 +4,8 @@
 
 @layer base {
   :root {
-    /* Stitch "Homepage Redesign": warm cream canvas, ink text, petrol teal, marigold */
-    --background: 38 56% 96%;
-    --foreground: 270 4% 11%;
+    --background: 50 38% 97%;
+    --foreground: 176 49% 12%;
     --muted: 180 24% 92%;
     --muted-foreground: 188 6% 27%;
     --popover: 0 0% 100%;
@@ -64,14 +63,13 @@
     font-feature-settings: "liga" 1, "kern" 1;
   }
 
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    pointer-events: none;
-    opacity: 0.025;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  :focus-visible {
+    outline: 2px solid #12716a;
+    outline-offset: 4px;
+  }
+
+  :is(section, div)[id] {
+    scroll-margin-top: 1.5rem;
   }
 
   html {
@@ -107,15 +105,29 @@
 
 @layer components {
   .page-container {
+    width: 90%;
+    max-width: 1240px;
     margin-inline: auto;
-    max-width: 1180px;
-    padding-inline: 1.25rem;
   }
 
-  @media (min-width: 768px) {
-    .page-container {
-      padding-inline: 2rem;
-    }
+  @media (min-width: 851px) {
+    .page-container { width: 88%; }
+  }
+
+  .chapter {
+    @apply grid items-start gap-6 border-t border-ink py-10 md:py-16 lg:grid-cols-[37%_58%] lg:justify-between lg:gap-0;
+  }
+
+  .chapter h2 {
+    font-size: clamp(1.875rem, 3.3vw, 2.875rem);
+  }
+
+  .text-link {
+    @apply inline-flex min-h-11 items-center gap-3 font-medium underline decoration-1 underline-offset-[6px] hover:text-petrol-soft;
+  }
+
+  .filter-link {
+    @apply min-h-11 border-b-2 border-transparent text-[15px] font-medium text-ink-muted transition-colors hover:border-line hover:text-ink aria-pressed:border-ink aria-pressed:text-ink;
   }
 
   .section {
@@ -131,7 +143,12 @@
   }
 
   .eyebrow {
-    @apply text-sm font-semibold uppercase tracking-[0.08em] text-petrol;
+    @apply flex items-center gap-2.5 font-semibold text-ink;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply w-7 border-t-[3px] border-marigold;
   }
 
   .lead {

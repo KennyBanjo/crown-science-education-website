@@ -1,20 +1,15 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, CheckCircle2, Clock } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/motion/reveal";
-import { Stagger } from "@/components/motion/stagger";
-import { CrownDots, CrownMark } from "@/components/crown/crown-mark";
-import { CrownPillars } from "@/components/crown/crown-pillars";
+import { Arrow } from "@/components/crown/arrow";
+import { Availability, BookingLink } from "@/components/crown/booking-link";
+import { DiagnosticExample } from "@/components/crown/diagnostic-example";
 import { StageExplorer } from "@/components/crown/stage-explorer";
-import { WaveDivider } from "@/components/crown/wave-divider";
-import { BUNDLE_PRICES, MAX_BUNDLE, SINGLE_PRICE } from "@/lib/workbooks";
-import { ImageReveal, RevealGroup, RevealItem } from "@/components/motion/motion-kit";
+import { WorkbookDisplay } from "@/components/workbooks/workbook-display";
+import { editorialImages } from "@/lib/editorial-images";
 import { crown } from "@/lib/constants";
-import { cardHover } from "@/lib/motion";
-import { cn } from "@/lib/utils";
+import { BUNDLE_PRICES, MAX_BUNDLE, SINGLE_PRICE } from "@/lib/workbooks";
 import { jsonLdScript, organizationJsonLd, pageMetadata } from "@/lib/seo";
-import type { Metadata } from "next";
 
 export const metadata: Metadata = pageMetadata({
   title: "GCSE & IGCSE Science and Maths Tuition Online | Crown Science Education",
@@ -22,103 +17,6 @@ export const metadata: Metadata = pageMetadata({
     "Diagnostic-led GCSE and IGCSE Science and Maths tuition for Years 7–11. Small groups and one-to-one, taught live online across the UK by an experienced qualified teacher.",
   path: "/",
 });
-
-const methodNotes = [
-  {
-    title: "We never guess.",
-    body: "A diagnostic assessment comes before any teaching.",
-  },
-  {
-    title: "We keep the pen in their hand.",
-    body: "Thinking, writing and solving, with homework every day.",
-  },
-  {
-    title: "We work with parents.",
-    body: "Honest feedback and a written report after every lesson.",
-  },
-];
-
-const heroFacts = [
-  { label: "Taiwo Adeyemi", body: "Qualified teacher, 12+ years in UK schools" },
-  { label: "Exam boards", body: "AQA, Pearson Edexcel and OCR" },
-  { label: "Diagnostic first", body: "Hand-marked assessment before teaching" },
-];
-
-const rhythm = [
-  { when: "Every lesson", what: "Written report" },
-  { when: "Half-termly", what: "Progress report" },
-  { when: "Termly", what: "Progress review" },
-];
-
-const enrolmentSteps = [
-  {
-    title: "Book a consultation",
-    body: "A free 25-minute call to talk through your child’s progress, subjects and goals.",
-  },
-  {
-    title: "Diagnostic assessment",
-    note: "From £150",
-    body: "Your child completes a paid diagnostic assessment in Science, Maths or both.",
-  },
-  {
-    title: "Results and recommendation",
-    body: "Your child’s work is marked by hand by a qualified teacher. You receive a written report and a results consultation with the programme we recommend.",
-  },
-  {
-    title: "Enrol and begin",
-    body: "Places are confirmed after the diagnostic and are limited. Your child starts one-to-one tuition, small-group tuition or independent support.",
-  },
-];
-
-const sessionSplitNote =
-  "Sessions can be split across Science and Maths, for example two Maths and one Science each week. The split is agreed after the diagnostic and reviewed at every progress review.";
-
-const programmes = [
-  {
-    name: "Momentum",
-    tag: "Small group",
-    price: "£250",
-    summary: "Best for pupils building consistency and confidence over time.",
-    features: [
-      "3 sessions weekly, 45 minutes each",
-      "Maximum 5 students per group",
-      "Taught by our founder, a qualified teacher with over 12 years’ experience",
-      "Strong recall through repetition and structure",
-    ],
-    note: sessionSplitNote,
-    cta: "Enquire about Momentum",
-    featured: false,
-  },
-  {
-    name: "Progress Accelerator",
-    tag: "One-to-one",
-    price: "£495",
-    summary: "Best for pupils needing rapid improvement or exam-focused intervention.",
-    features: [
-      "3 sessions weekly, 45 minutes each",
-      "Fully personalised one-to-one teaching",
-      "Targeted gap closure",
-      "Focused exam preparation",
-    ],
-    note: sessionSplitNote,
-    cta: "Book a consultation",
-    featured: true,
-  },
-  {
-    name: "Independent support",
-    tag: "Independent",
-    price: crown.independentSupportPrice,
-    summary: "For driven, motivated students who can work independently.",
-    features: [
-      "A personalised plan",
-      "Crown booklets and resources to follow it at home",
-      "Our guidance when needed, such as reviewing mock papers",
-    ],
-    note: null,
-    cta: "Join the waiting list",
-    featured: false,
-  },
-];
 
 const testimonials = [
   {
@@ -153,435 +51,147 @@ const testimonials = [
   },
 ];
 
-const credentials = [
-  "Qualified secondary teacher",
-  "12+ years in UK schools",
-  "Former Head of Department",
-  "NPQML and NPQSL",
-  "GCSE Science and Maths",
-  "Enhanced DBS checked",
-];
-
 export default function Home() {
   const [featured, ...otherTestimonials] = testimonials;
-
   return (
-    <div className="bg-cream">
+    <div className="page-container">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(organizationJsonLd)} />
-      {/* Hero */}
-      <section className="page-container pb-16 pt-10 md:pb-20 md:pt-14" aria-labelledby="intro-title">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <Stagger className="space-y-6 lg:col-span-7">
-            <span className="inline-flex items-center gap-2.5 rounded-full bg-mist px-4 py-1.5 text-[13px] font-semibold leading-[18px] text-petrol">
-              <CrownMark className="h-3.5 w-4 text-[#D99B38]" strokeWidth={4} dotRadius={3.5} />
-              Years 7–11 · GCSE &amp; IGCSE Science + Maths
+      <section aria-labelledby="intro-title" className="mx-auto grid max-w-[620px] items-center justify-between gap-y-8 pb-8 pt-9 min-[851px]:max-w-none min-[851px]:grid-cols-[49%_47%] min-[851px]:py-[clamp(3.25rem,5vw,5rem)]">
+        <div>
+          <p className="eyebrow text-[15px] lg:text-lg">GCSE &amp; IGCSE Science and Maths</p>
+          <h1 id="intro-title" className="-ml-[.04em] mb-[.38em] mt-[.34em] text-[clamp(2.125rem,11.7vw,5rem)] min-[851px]:text-[clamp(2.875rem,5.65vw,5rem)]">
+            Where did the<br />marks go?
+          </h1>
+          <p className="max-w-[24em] text-[clamp(1.125rem,1.5vw,1.375rem)] leading-normal">
+            Your child might know the physics and still lose marks on the maths.
+            I mark their work by hand to see exactly where they got stuck.
+          </p>
+          <Link href="#about-taiwo" className="group my-6 flex w-fit items-center gap-3 lg:mb-9 lg:mt-8 lg:gap-4">
+            <Image src={editorialImages.portrait.src} alt="" width={132} height={150} priority
+              className="h-[65px] w-14 object-cover lg:h-[75px] lg:w-[66px]" />
+            <span>
+              <strong className="text-[17px] font-semibold group-hover:underline lg:text-[19px]">Taiwo Adeyemi</strong>
+              <span className="block text-[13px] text-ink-muted lg:text-[15px]">
+                Qualified teacher · 12+ years in UK schools<br />Live online tuition · Years 7–11
+              </span>
             </span>
-            <h1 id="intro-title" className="text-balance text-ink">
-              Science and Maths, taught with <span className="italic text-petrol">calm rigour.</span>
-            </h1>
-            <p className="lead max-w-xl text-pretty">
-              Diagnostic-led programmes for GCSE and IGCSE Science and Maths,
-              with Science support from Year 7. One-to-one or small groups,
-              taught live online across the UK.
-            </p>
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <Button size="lg" className="group gap-2.5" asChild>
-                <Link href="/consultation">
-                  <span>Book a consultation</span>
-                  <CrownDots />
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <Link href="#programmes">Explore programmes</Link>
-              </Button>
-            </div>
-            <dl className="grid grid-cols-1 gap-4 border-t border-line/60 pt-5 sm:grid-cols-3">
-              {heroFacts.map((fact) => (
-                <div key={fact.label} className="space-y-0.5">
-                  <dt className="text-[13px] font-semibold leading-[18px] text-petrol">{fact.label}</dt>
-                  <dd className="text-[15px] leading-6 text-ink-muted">{fact.body}</dd>
-                </div>
-              ))}
-            </dl>
-          </Stagger>
-          <Reveal className="space-y-4 lg:col-span-5">
-            <div className="relative aspect-[4/4.3] overflow-hidden rounded-3xl border border-line/70 bg-[#F1EDEF] shadow-lg">
-              <ImageReveal className="relative">
-                <Image
-                  src="/images/lead-tutor.png"
-                  alt="Taiwo Adeyemi, founder and Director of Learning at Crown Science Education"
-                  fill
-                  className="object-cover object-top"
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  priority
-                />
-              </ImageReveal>
-            </div>
-            <dl className="grid grid-cols-3 gap-3 rounded-2xl border border-line/70 bg-white p-4 text-center">
-              {rhythm.map((item, index) => (
-                <div key={item.when} className={cn("space-y-0.5", index === 1 && "border-x border-line/60")}>
-                  <dt className="text-[13px] font-semibold leading-[18px] text-petrol">{item.when}</dt>
-                  <dd className="text-[13px] leading-[18px] text-ink-muted">{item.what}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
+          </Link>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 lg:gap-x-6">
+            <BookingLink />
+            <Link className="text-link text-[15px] sm:text-base" href="#programmes">Tuition fees</Link>
+          </div>
+          <Availability />
+        </div>
+        <DiagnosticExample />
+      </section>
+
+      <section className="chapter" id="method">
+        <h2>What I’d teach next</h2>
+        <div className="space-y-4 text-lg md:text-xl">
+          <p>The first two lines tell me this pupil knows the equation and where the numbers go.
+            I’d ask them to read the second line aloud. “Two lots of what make twelve?”</p>
+          <p>If they can answer that, we can put the division back into symbols. Then I’d try a different equation to see whether they can do it on their own.</p>
         </div>
       </section>
 
-      {/* The Crown method */}
-      <WaveDivider />
-      <section id="method" className="bg-ink-soft pb-16 pt-8 text-[#F4EFF2] md:pb-20 md:pt-12" aria-labelledby="method-title">
-        <Reveal className="page-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-4 lg:col-span-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-marigold">The Crown method</p>
-            <h2 id="method-title" className="text-balance text-[#F4EFF2]">
-              We don&rsquo;t wait for Year 11 to find the gaps.
-            </h2>
-            <p className="text-[17px] leading-[27px] text-ink-faint">
-              Some students need a plan. Some need structure at home. Some need
-              accountability. Some need support long before their GCSEs.{" "}
-              <span className="font-semibold text-marigold">We find out which, and act early.</span>
-            </p>
-            <p className="text-[17px] leading-[27px] text-ink-faint">
-              This is not casual tutoring. It is structured, exam-focused
-              Science and Maths teaching with clear standards, and formal
-              assessments every term.
-            </p>
-          </div>
-          <div className="lg:col-span-7">
-            <CrownPillars>
-              <RevealGroup as="ul" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                {methodNotes.map((note) => (
-                  <RevealItem as="li" key={note.title} className="space-y-1">
-                    <p className="text-[13px] font-semibold leading-[18px] text-[#F4EFF2]">{note.title}</p>
-                    <p className="text-[13px] leading-5 text-ink-faint">{note.body}</p>
-                  </RevealItem>
-                ))}
-              </RevealGroup>
-            </CrownPillars>
-          </div>
-        </Reveal>
-      </section>
-      <WaveDivider direction="up" />
-
-      {/* Courses by stage */}
-      <section id="courses" className="page-container py-16 md:py-20" aria-labelledby="subjects-title">
-        <Reveal>
-          <StageExplorer />
-        </Reveal>
+      <section id="about-taiwo" className="chapter items-center">
+        <Image src={editorialImages.portrait.src} alt={editorialImages.portrait.alt} width={800} height={800} sizes="(min-width: 1024px) 34vw, 90vw"
+          className="aspect-[5/4] w-full object-cover object-[50%_25%] lg:aspect-square" />
+        <div className="space-y-5 text-lg">
+          <p className="eyebrow text-base">Meet your teacher</p>
+          <h2>Taiwo Adeyemi</h2>
+          <blockquote className="max-w-[29em] border-l-[3px] border-marigold pl-5 font-display text-xl leading-relaxed md:text-2xl">
+            “Crown started at home, raising my own GCSE boys. Ability was rarely the problem. Structure was.”
+          </blockquote>
+          <p>I’m a secondary school teacher and former Head of Department. I’ve spent over 12 years teaching in UK schools. At Crown I teach Biology, Chemistry, Physics and Maths, and write the booklets my pupils use between lessons.</p>
+          <p className="text-base text-ink-muted">Founder and Director of Learning · NPQML and NPQSL · Enhanced DBS checked</p>
+        </div>
       </section>
 
-      {/* How enrolment works */}
-      <section id="how-it-works" className="page-container pb-16 md:pb-20" aria-labelledby="enrolment-title">
-        <Reveal className="space-y-10 rounded-3xl bg-mist p-7 md:p-12">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-xl space-y-3">
-              <p className="eyebrow">How enrolment works</p>
-              <h2 id="enrolment-title" className="text-ink">
-                A clear, four-step path to the right programme.
-              </h2>
-            </div>
-            <Button variant="secondary" className="shrink-0 gap-2" asChild>
-              <Link href="/consultation">
-                Book your initial consultation
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
-          </div>
-          <RevealGroup as="ol" className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {enrolmentSteps.map((step, index) => (
-              <RevealItem as="li" lift key={step.title} className={cn("space-y-2.5 rounded-2xl border border-line/70 bg-white p-6 hover:border-petrol/40", cardHover)}>
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-petrol text-[13px] font-semibold text-white">
-                  {index + 1}
-                </span>
-                <h3 className="font-sans text-[19px] font-semibold leading-[26px] text-ink">{step.title}</h3>
-                {step.note && <p className="text-[13px] font-semibold leading-[18px] text-petrol">{step.note}</p>}
-                <p className="text-[15px] leading-6 text-ink-muted">{step.body}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </Reveal>
-      </section>
-
-      {/* Programmes */}
-      <section id="programmes" className="border-y border-line/60 bg-white py-16 md:py-20" aria-labelledby="programmes-title">
-        <Reveal className="page-container space-y-10">
-          <div className="max-w-2xl space-y-3">
-            <p className="eyebrow">Programmes</p>
-            <h2 id="programmes-title" className="text-ink">
-              Three routes to progress, in Science and Maths.
-            </h2>
-            <p className="lead">
-              Both tuition programmes include full access to resources, parent
-              support and termly reviews.
-            </p>
-          </div>
-
-          <RevealGroup className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
-            {programmes.map((programme) => (
-              <RevealItem
-                lift
-                key={programme.name}
-                className={cn(
-                  "flex flex-col justify-between gap-8 rounded-3xl p-8",
-                  cardHover,
-                  programme.featured ? "bg-ink-soft text-[#F4EFF2] shadow-md" : "border border-line/80 bg-cream hover:border-petrol/40"
-                )}
-              >
-                <div className="space-y-4">
-                  <span
-                    className={cn(
-                      "inline-block rounded-full px-3 py-1 text-[13px] font-semibold",
-                      programme.featured ? "bg-marigold text-[#291800]" : "bg-mist text-petrol"
-                    )}
-                  >
-                    {programme.tag}
-                  </span>
-                  <h3 className={cn("font-sans text-[24px] font-semibold leading-[32px]", programme.featured ? "text-[#F4EFF2]" : "text-ink")}>
-                    {programme.name}
-                  </h3>
-                  <p
-                    className={cn(
-                      "font-display",
-                      programme.price.startsWith("£") ? "text-[28px] leading-9" : "text-xl leading-8",
-                      programme.featured ? "text-marigold" : "text-petrol"
-                    )}
-                  >
-                    {programme.price}
-                    {programme.price.startsWith("£") && (
-                      <span className={cn("ml-1 font-sans text-[15px]", programme.featured ? "text-ink-faint" : "text-ink-muted")}>
-                        /month
-                      </span>
-                    )}
-                  </p>
-                  <p className={cn("text-[17px] leading-[27px]", programme.featured ? "text-ink-faint" : "text-ink-muted")}>
-                    {programme.summary}
-                  </p>
-                  <ul className={cn("space-y-2.5 pt-2 text-[15px] leading-6", programme.featured ? "text-ink-faint" : "text-ink-muted")}>
-                    {programme.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5">
-                        <CheckCircle2
-                          className={cn("mt-0.5 h-[18px] w-[18px] shrink-0", programme.featured ? "text-marigold" : "text-petrol")}
-                          aria-hidden="true"
-                        />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {programme.note && (
-                    <p className={cn("text-[13px] leading-5", programme.featured ? "text-ink-faint/80" : "text-ink-muted")}>
-                      {programme.note}
-                    </p>
-                  )}
-                </div>
-                <Button variant={programme.featured ? "default" : "outline"} asChild>
-                  <Link href="/consultation">{programme.cta}</Link>
-                </Button>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-
-          <p className="text-[15px] font-semibold leading-6 text-ink">
-            Places are confirmed after the diagnostic assessment. Maths groups
-            are kept deliberately small, so places are limited.
-          </p>
-
-          <div className="grid grid-cols-1 gap-8 border-t border-line/60 pt-10 md:grid-cols-2">
-            <div className="space-y-4">
-              <p className="eyebrow">Included in both tuition programmes</p>
-              <ul className="space-y-2 text-[15px] leading-6 text-ink-muted">
-                <li>Curriculum-aligned planning</li>
-                <li>A written report after every lesson, plus half-termly progress reports</li>
-                <li>Every programme begins with a three-month plan and a set review date</li>
-                <li>Digital resources, walkthroughs and a family learning hub</li>
-                <li>Parent support Monday to Saturday</li>
-              </ul>
-            </div>
-            <div className="space-y-4">
-              <p className="eyebrow">Expected outcomes</p>
-              <ul className="space-y-2 text-[15px] leading-6 text-ink-muted">
-                <li>Strong knowledge recall</li>
-                <li>Increased exam confidence</li>
-                <li>Clear progress toward Grade 7 to Grade 9</li>
-                <li>Better independent study habits</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Workbooks strip */}
-          <div
-            id="booklets"
-            className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-marigold-dim/60 bg-butter/70 p-7 md:p-9 lg:grid-cols-12"
-          >
-            <Link
-              href={crown.bookletsOrderUrl}
-              tabIndex={-1}
-              aria-hidden="true"
-              className="group overflow-hidden rounded-2xl border border-line/50 lg:col-span-4"
-            >
-              <Image
-                src="/images/workbooks/aqa-gcse-biology-cover.png"
-                alt=""
-                width={1600}
-                height={820}
-                className="h-auto w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transform-none"
-                sizes="(max-width: 1024px) 100vw, 360px"
-              />
-            </Link>
-            <div className="space-y-2 lg:col-span-5">
-              <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#624000]">Study resources</p>
-              <h3 id="booklets-title" className="font-sans text-[22px] font-semibold leading-[30px] text-ink">
-                Crown topic workbooks
-              </h3>
-              <p className="text-[15px] leading-6 text-ink-muted">
-                Printed 40-page topic workbooks for GCSE and IGCSE Science and
-                Maths, with exam-style questions and full answers. £{SINGLE_PRICE}{" "}
-                each, or {MAX_BUNDLE} for £{BUNDLE_PRICES[MAX_BUNDLE]}. Available
-                without tuition.
-              </p>
-            </div>
-            <div className="flex lg:col-span-3 lg:justify-end">
-              <Button variant="secondary" size="lg" className="gap-2" asChild>
-                <Link href={crown.bookletsOrderUrl}>
-                  Browse workbooks
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* Reviews */}
-      <section id="reviews" className="page-container py-16 md:py-20" aria-labelledby="reviews-title">
-        <Reveal className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-6 lg:col-span-5">
-            <div className="space-y-3">
-              <p className="eyebrow">Reviews</p>
-              <h2 id="reviews-title" className="text-ink">
-                What families notice.
-              </h2>
-            </div>
-            <figure className="space-y-4 rounded-3xl bg-ink-soft p-7 md:p-8">
-              <CrownMark className="h-6 w-8 text-marigold" />
-              <blockquote className="font-display text-[1.5rem] leading-[1.35] text-[#F4EFF2]">
-                &ldquo;{featured.quote}&rdquo;
-              </blockquote>
-              <figcaption className="text-[13px] font-semibold leading-[18px] text-marigold">— {featured.who}</figcaption>
-            </figure>
-            <Link
-              href={crown.facebookReviewsUrl}
-              className="inline-flex min-h-11 items-center text-[15px] font-semibold text-petrol underline-offset-4 hover:underline"
-            >
-              Read more parent reviews on Facebook &rarr;
-            </Link>
-          </div>
-          <RevealGroup className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7 lg:pt-14">
-            {otherTestimonials.map((testimonial) => (
-              <RevealItem
-                as="figure"
-                lift
-                key={testimonial.quote}
-                className={cn("flex flex-col justify-between gap-4 rounded-2xl border border-line/70 bg-white p-6 hover:border-petrol/40", cardHover)}
-              >
-                <blockquote className="text-[15px] leading-6 text-ink">&ldquo;{testimonial.quote}&rdquo;</blockquote>
-                <figcaption className="text-[13px] font-medium leading-[18px] text-ink-muted">— {testimonial.who}</figcaption>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </Reveal>
-      </section>
-
-      {/* About Taiwo + consultation */}
-      <WaveDivider />
-      <section id="about-taiwo" className="bg-ink-soft pb-16 pt-8 text-[#F4EFF2] md:pb-24 md:pt-12" aria-labelledby="tutor-title">
-        <Reveal className="page-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-6 lg:col-span-6">
-            <div className="space-y-3">
-              <p className="text-sm font-semibold uppercase tracking-[0.08em] text-marigold">Your tutor</p>
-              <h2 id="tutor-title" className="text-[#F4EFF2]">
-                Taiwo Adeyemi
-              </h2>
-              <p className="text-[17px] font-semibold leading-[26px] text-marigold">
-                Founder and Director of Learning
-              </p>
-            </div>
-            <p className="text-[17px] leading-[27px] text-ink-faint">
-              A current secondary school teacher and middle leader with over 12
-              years in UK schools, supporting thousands of pupils in GCSE
-              Physics, Chemistry and Biology. Taiwo also teaches GCSE Maths,
-              with experience of private Maths tuition including 11+
-              preparation.
-            </p>
-            <p className="text-[17px] leading-[27px] text-ink-faint">
-              Her teaching is warm, structured and grounded in cognitive
-              science. As a former Head of Department, she writes the concise
-              revision materials and personalised booklets every Crown student
-              uses.
-            </p>
-            <figure className="space-y-2 border-l-2 border-marigold pl-5">
-              <blockquote className="font-display text-[1.375rem] leading-[1.4] text-[#F4EFF2]">
-                Crown started at home, raising my own GCSE boys. Ability was
-                rarely the problem. <span className="text-marigold">Structure was.</span>
-              </blockquote>
-              <figcaption className="text-[15px] leading-6 text-ink-faint">
-                &ldquo;Every child deserves to be taught as if they were my own.&rdquo;
-              </figcaption>
-            </figure>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2.5 border-t border-line/20 pt-5">
-              {credentials.map((credential) => (
-                <li key={credential} className="flex items-center gap-2 text-[13px] font-medium leading-[18px] text-ink-faint">
-                  <BadgeCheck className="h-4 w-4 shrink-0 text-marigold" aria-hidden="true" />
-                  {credential}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div id="consultation" className="scroll-mt-28 lg:col-span-6">
-            <div className="space-y-6 rounded-3xl bg-cream p-7 text-ink shadow-xl md:p-9">
-              <div className="space-y-3">
-                <p className="eyebrow">Book a consultation</p>
-                <h3 className="font-display text-[1.75rem] leading-9 text-ink">
-                  Start with a free 25-minute call.
-                </h3>
+      <section id="programmes" className="chapter">
+        <div>
+          <h2>Tuition &amp; fees</h2>
+          <p className="mt-5 max-w-sm text-lg">Three live, 45-minute lessons each week. We can split them between Science and Maths.</p>
+        </div>
+        <div>
+          <dl className="divide-y divide-line border-b border-line">
+            {[
+              ["Small group", "Momentum · Up to five pupils", "£250"],
+              ["One-to-one", "Progress Accelerator · Individual lessons", "£495"],
+            ].map(([name, summary, price]) => (
+              <div key={name} className="flex justify-between gap-5 py-5 text-xl font-medium first:pt-0">
+                <dt>{name}<span className="mt-1 block text-base font-normal text-ink-muted">{summary}</span></dt>
+                <dd className="shrink-0 text-right tabular-nums">{price}<span className="mt-1 block text-base font-normal text-ink-muted">per month</span></dd>
               </div>
-              <RevealGroup as="ol" className="space-y-4">
-                {enrolmentSteps.slice(0, 3).map((step, index) => (
-                  <RevealItem as="li" key={step.title} className="flex gap-3.5">
-                    <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mist text-[13px] font-semibold text-petrol">
-                      {index + 1}
-                    </span>
-                    <div>
-                      <p className="text-[15px] font-semibold leading-6 text-ink">
-                        {step.title}
-                        {step.note && <span className="ml-2 text-[13px] text-petrol">{step.note}</span>}
-                      </p>
-                      <p className="text-[15px] leading-6 text-ink-muted">{step.body}</p>
-                    </div>
-                  </RevealItem>
-                ))}
-              </RevealGroup>
-              <p className="flex items-center gap-2.5 rounded-xl bg-mist px-4 py-3 text-[15px] leading-6 text-petrol">
-                <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
-                There is no obligation. Places are limited.
-              </p>
-              <Button size="lg" className="group w-full gap-2.5" asChild>
-                <Link href="/consultation">
-                  <span>Book a free 25-minute consultation</span>
-                  <CrownDots />
-                </Link>
-              </Button>
-              <p className="text-center text-[15px] leading-6 text-ink-muted">
-                Prefer email? Write to{" "}
-                <a href={`mailto:${crown.email}`} className="font-semibold text-petrol underline-offset-4 hover:underline">
-                  {crown.email}
-                </a>
-              </p>
-            </div>
+            ))}
+          </dl>
+          <p className="mt-5 text-lg">Both programmes start with a three-month plan. You’ll receive a written report after every lesson, a half-termly progress report and a review each term.</p>
+          <p className="mt-4">Pupils have daily homework, digital resources and walkthroughs in the family portal. Parent support is available Monday to Saturday.</p>
+          <details className="mt-5 border-y border-line py-4">
+            <summary className="cursor-pointer font-medium">Independent support and waiting list</summary>
+            <p className="mt-3">For pupils who study at home, we provide a personalised plan, Crown booklets and guidance with work such as mock papers. {crown.independentSupportPrice}.</p>
+            <Link href="/consultation" className="text-link">Join the waiting list <Arrow /></Link>
+          </details>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="chapter">
+        <div>
+          <h2>How we start</h2>
+          <Link href="/consultation#diagnostic" className="text-link mt-3">What the assessment covers <Arrow /></Link>
+        </div>
+        <div className="space-y-5 text-lg">
+          <p>We start with a free 25-minute call about your child. If you decide to go ahead, a hand-marked assessment costs £150 for Science or Maths and £250 for both.</p>
+          <p>You’ll get the marked papers and a written report. We’ll discuss the results with you and your child, recommend a programme and confirm availability before you enrol.</p>
+          <BookingLink />
+        </div>
+      </section>
+
+      <section id="courses" className="chapter">
+        <h2>Subjects &amp; exam boards</h2>
+        <StageExplorer />
+      </section>
+
+      <section id="reviews" className="grid items-center gap-8 border-t border-ink py-10 md:py-16 lg:grid-cols-[53%_40%] lg:justify-between">
+        <div>
+          <h2 className="eyebrow font-sans text-base">In their own words</h2>
+          <figure className="my-6">
+            <blockquote className="font-display text-2xl leading-snug md:text-[2rem] md:leading-[1.4]">“{featured.quote}”</blockquote>
+            <figcaption className="mt-5 text-ink-muted">{featured.who}</figcaption>
+          </figure>
+          <details className="border-t border-line pt-4">
+            <summary className="cursor-pointer font-medium">More reviews from families</summary>
+            {otherTestimonials.map(({ quote, who }) => (
+              <figure key={quote} className="mt-5 border-t border-line pt-5">
+                <blockquote>“{quote}”</blockquote>
+                <figcaption className="mt-2 text-sm text-ink-muted">{who}</figcaption>
+              </figure>
+            ))}
+          </details>
+          {crown.facebookReviewsUrl !== "#" && <a className="text-link" href={crown.facebookReviewsUrl}>Reviews on Facebook <Arrow /></a>}
+        </div>
+        <Image src={editorialImages.teaching.src} alt={editorialImages.teaching.alt} width={800} height={680} className="w-full" sizes="(min-width: 1024px) 38vw, 90vw" />
+      </section>
+
+      <section id="booklets" className="grid items-center gap-8 border-t border-ink py-10 md:py-16 lg:grid-cols-[50%_43%] lg:justify-between">
+        <Link href={crown.bookletsOrderUrl} aria-label="Browse Crown workbooks"><WorkbookDisplay /></Link>
+        <div className="space-y-5">
+          <h2>Crown topic workbooks</h2>
+          <p className="text-lg">Choose the topic your child needs to practise. Each printed workbook has 40 full-colour A4 pages of exam-style questions and answers. You can order them without joining tuition.</p>
+          <p className="text-lg font-medium">£{SINGLE_PRICE} each or {MAX_BUNDLE} for £{BUNDLE_PRICES[MAX_BUNDLE]}</p>
+          <Link href={crown.bookletsOrderUrl} className="text-link">Browse workbooks <Arrow /></Link>
+        </div>
+      </section>
+
+      <section id="consultation" className="chapter items-center">
+        <h2>Talk to Taiwo</h2>
+        <div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <BookingLink />
+            <a className="text-link" href={`mailto:${crown.email}`}>{crown.email}</a>
           </div>
-        </Reveal>
+          <Availability />
+        </div>
       </section>
     </div>
   );

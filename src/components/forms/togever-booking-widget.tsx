@@ -1,49 +1,69 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from "react";
+import { crown } from "@/lib/constants";
 
-const WIDGET_URL = process.env.NEXT_PUBLIC_TOGEVER_WIDGET_URL || 'http://localhost:3000';
+const widgetUrl = process.env.NEXT_PUBLIC_TOGEVER_WIDGET_URL || "http://localhost:3000";
 
-/** Togever consultation booking widget, embedded as an auto-resizing iframe. */
 export function TogeverBookingWidget() {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [state, setState] = useState<"loading" | "ready" | "slow">("loading");
+
   useEffect(() => {
-    // Auto-resize iframe based on content
-    const handleMessage = (e: MessageEvent) => {
-      if (e.data && e.data.type === 'togever-booking-resize') {
-        const iframe = document.getElementById('togever-booking-iframe') as HTMLIFrameElement;
-        if (iframe) {
-          iframe.style.height = e.data.height + 'px';
-        }
-      }
+    const iframe = frame.current;
+    if (!iframe) return;
+    const url = new URL(`${widgetUrl}/book`);
+    url.searchParams.set("embed", "true");
+    url.searchParams.set("parentDomain", window.location.hostname);
+    const timer = window.setTimeout(() => setState("slow"), 5000);
+    const resize = (event: MessageEvent) => {
+      if (event.source !== iframe.contentWindow || event.origin !== url.origin) return;
+      if (event.data?.type !== "togever-booking-resize") return;
+      const height = Number(event.data.height);
+      if (!Number.isFinite(height) || height <= 0) return;
+      iframe.style.height = `${height}px`;
+      window.clearTimeout(timer);
+      setState("ready");
     };
-
-    // Update iframe src with parent domain
-    const iframe = document.getElementById('togever-booking-iframe') as HTMLIFrameElement;
-    if (iframe && typeof window !== 'undefined') {
-      const parentDomain = window.location.hostname;
-      const url = new URL(iframe.src);
-      url.searchParams.set('parentDomain', parentDomain);
-      iframe.src = url.toString();
-    }
-
-    window.addEventListener('message', handleMessage);
-    return () => window.removeEventListener('message', handleMessage);
-  }, []);
+    // A failed iframe also fires load. The resize message confirms the calendar is running.
+    window.addEventListener("message", resize);
+    iframe.src = url.href;
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("message", resize);
+    };
+  }, [attempt]);
 
   return (
-    <iframe
-      id="togever-booking-iframe"
-      title="Book your free consultation"
-      src={`${WIDGET_URL}/book?embed=true`}
-      width="100%"
-      frameBorder="0"
-      scrolling="no"
-      referrerPolicy="strict-origin-when-cross-origin"
-      style={{
-        border: 'none',
-        minHeight: '600px',
-        overflow: 'hidden',
-      }}
-    />
+    <div className="relative min-w-0">
+      {state === "loading" && (
+        <div role="status" className="min-h-[340px] bg-mist p-8">
+          Loading appointment times…
+          <div aria-hidden="true" className="mt-8 grid grid-cols-7 gap-3 motion-safe:animate-pulse">
+            {Array.from({ length: 28 }, (_, day) => (
+              <span key={day} className="aspect-square bg-cream" />
+            ))}
+          </div>
+        </div>
+      )}
+      {state === "slow" && (
+        <div role="status" className="space-y-4 bg-mist p-8 md:p-12">
+          <h2 className="text-2xl">Arrange a time with Taiwo</h2>
+          <p className="text-lg">The calendar hasn’t responded. Email us with a few times that work for you and we’ll arrange your free call.</p>
+          <a className="text-link" href={`mailto:${crown.email}?subject=Free%20consultation`}>{crown.email}</a>
+          <div className="flex flex-wrap gap-x-6">
+            <button type="button" className="text-link" onClick={() => {
+              setState("loading");
+              setAttempt(attempt + 1);
+            }}>Retry calendar</button>
+            <button type="button" className="text-link" onClick={() => setState("ready")}>Show calendar anyway</button>
+          </div>
+        </div>
+      )}
+      <iframe ref={frame} id="togever-booking-iframe"
+        className={`min-h-[600px] w-full border-0 ${state === "ready" ? "block" : "invisible absolute inset-0"}`}
+        title="Book your free consultation" referrerPolicy="strict-origin-when-cross-origin" />
+    </div>
   );
 }

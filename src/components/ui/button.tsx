@@ -6,11 +6,11 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-full text-sm font-semibold ring-offset-background transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none",
+  "inline-flex items-center justify-center rounded-[3px] text-center text-sm font-semibold ring-offset-background transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none",
   {
     variants: {
       variant: {
-        default: "bg-marigold text-ink hover:bg-marigold-dim",
+        default: "gap-4 bg-ink text-white hover:bg-ink-soft [&_svg]:text-marigold",
         secondary: "bg-ink text-cream hover:bg-ink-soft",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
@@ -22,7 +22,7 @@ const buttonVariants = cva(
       size: {
         default: "h-11 px-6",
         sm: "h-10 px-5",
-        lg: "h-[3.25rem] px-7 text-base",
+        lg: "min-h-[3.25rem] px-5 text-base font-medium",
         xl: "h-14 px-10 text-lg",
         icon: "h-11 w-11",
       },

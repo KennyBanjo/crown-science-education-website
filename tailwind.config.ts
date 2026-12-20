@@ -10,25 +10,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Stitch "Homepage Redesign" palette (docs/design/DESIGN.md)
-        cream: "#FBF7F0",
+        // Crown editorial palette
+        cream: "#FAF9F4",
         mist: "#E6F0F0",
         butter: "#FBEBD0",
         marigold: {
-          DEFAULT: "#FEC167",
+          DEFAULT: "#F4B449",
           dim: "#F8BC62",
         },
         ink: {
-          DEFAULT: "#1C1B1D",
-          soft: "#313032",
-          muted: "#404849",
+          DEFAULT: "#102F2D",
+          soft: "#1E504A",
+          muted: "#465C59",
           faint: "#E6E1E4",
         },
         petrol: {
           DEFAULT: "#124C50",
           soft: "#2F6468",
         },
-        line: "#BFC8C9",
+        line: "#BFCBC4",
         crown: {
           gold: {
             50: "#fef9ec",

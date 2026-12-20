@@ -25,27 +25,10 @@ export function CategoryFilter() {
   }
 
   return (
-    <div className="flex flex-wrap gap-2">
-      <button
-        onClick={() => handleClick(null)}
-        className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-          !active
-            ? "bg-crown-gold-400 text-slate-900"
-            : "bg-muted text-muted-foreground hover:bg-muted/80"
-        }`}
-      >
-        All
-      </button>
+    <div className="flex flex-wrap gap-x-6 border-y border-ink py-3" role="group" aria-label="Filter posts">
+      <button onClick={() => handleClick(null)} aria-pressed={!active} className="filter-link">All</button>
       {categories.map((cat) => (
-        <button
-          key={cat}
-          onClick={() => handleClick(cat)}
-          className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-            active === cat
-              ? "bg-crown-gold-400 text-slate-900"
-              : "bg-muted text-muted-foreground hover:bg-muted/80"
-          }`}
-        >
+        <button key={cat} onClick={() => handleClick(cat)} aria-pressed={active === cat} className="filter-link">
           {cat}
         </button>
       ))}

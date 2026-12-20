@@ -62,22 +62,6 @@ export function topicsBySubject(course: WorkbookCourse) {
   return Array.from(groups, ([subject, topics]) => ({ subject, topics }));
 }
 
-/** Short board name for cards, e.g. "Edexcel" rather than "Pearson Edexcel". */
-function shortBoard(board: string): string {
-  return board.replace(/^Pearson\s+/, "");
-}
-
-/** Text for a course's small coloured cover panel. */
-export function coursePanel(course: WorkbookCourse) {
-  const multiSubject = new Set(course.topics.map((t) => t.subject)).size > 1;
-  const tier = course.tier === "Foundation & Higher" ? "" : ` · ${course.tier}`;
-  return {
-    eyebrow: `${course.group === "Maths" ? shortBoard(course.examBoard) : course.examBoard} · ${course.specCode}${tier}`,
-    title: course.qualification.replace(/^International GCSE/, "IGCSE").replace(/:\s*/, " "),
-    count: `${course.topics.length} topic workbooks${multiSubject ? "" : ` · ${topicRange(course)}`}`,
-  };
-}
-
 /** Everything a course card needs, without the topic list. */
 export function catalogueCourse(course: WorkbookCourse) {
   return {
@@ -87,6 +71,5 @@ export function catalogueCourse(course: WorkbookCourse) {
     boardLine: `${course.examBoard} · ${course.specCode}`,
     group: course.group,
     summary: `${course.topics.length} topic workbooks · ${course.tier}`,
-    panel: coursePanel(course),
   };
 }
