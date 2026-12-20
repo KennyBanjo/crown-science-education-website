@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { WorkbookCatalogue } from "@/components/workbooks/workbook-catalogue";
 import { WorkbookCover } from "@/components/workbooks/workbook-cover";
 import { WorkbookDisplay } from "@/components/workbooks/workbook-display";
-import { BookingLink } from "@/components/crown/booking-link";
+import { WorkbookRecommendation } from "@/components/workbooks/workbook-recommendation";
 import { Arrow } from "@/components/crown/arrow";
 import { BUNDLE_PRICES, catalogueCourse, workbookCourses } from "@/lib/workbooks";
 
@@ -32,7 +32,10 @@ export default function WorkbooksPage() {
             ))}
           </dl>
           <p>Available without tuition. Collect free in Leeds or pay postage at cost. We’ll confirm your order and payment details by email.</p>
-          <SectionLink href="#catalogue" className="text-link">Choose a course <Arrow className="rotate-90" /></SectionLink>
+          <div className="flex flex-wrap gap-x-6">
+            <SectionLink href="#catalogue" className="text-link">Choose a course <Arrow className="rotate-90" /></SectionLink>
+            <SectionLink href="#not-sure" className="text-link">Request a recommendation <Arrow className="rotate-90" /></SectionLink>
+          </div>
         </div>
         <WorkbookDisplay />
       </section>
@@ -40,16 +43,7 @@ export default function WorkbooksPage() {
         ...catalogueCourse(course),
         cover: <WorkbookCover course={course} sizes="(min-width: 768px) 176px, 104px" />,
       }))} />
-      <section className="chapter">
-        <h2>Unsure of the exam board?</h2>
-        <div>
-          <p className="mb-5 text-lg">Tell us your child’s school and the topic they’re finding difficult. We’ll check the course and units before we print anything.</p>
-          <div className="flex flex-wrap items-center gap-5">
-            <SectionLink href={`/workbooks/${workbookCourses[0].slug}#not-sure`} className="text-link">Ask us to check <Arrow /></SectionLink>
-            <BookingLink />
-          </div>
-        </div>
-      </section>
+      <WorkbookRecommendation />
     </div>
   );
 }

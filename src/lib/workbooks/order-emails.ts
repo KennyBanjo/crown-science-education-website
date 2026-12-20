@@ -1,7 +1,7 @@
 import { brand } from "@/lib/brand";
 import { crown } from "@/lib/constants";
 import type { WorkbookCourse, WorkbookTopic } from "./types";
-import type { WorkbookOrder } from "./order-schema";
+import type { Recommendation, WorkbookOrder } from "./order-schema";
 
 export interface OrderEmailData {
   order: WorkbookOrder;
@@ -27,7 +27,6 @@ function topicLine(course: WorkbookCourse, topic: WorkbookTopic): string {
 }
 
 function totalLine({ order, chosen, total }: OrderEmailData): string {
-  if (!chosen.length) return "To be confirmed once we've checked which workbooks your child needs";
   const count = `${chosen.length} ${chosen.length === 1 ? "workbook" : "workbooks"}`;
   return `£${total} for ${count}${order.delivery === "post" ? ", plus postage at cost" : ""}`;
 }
@@ -43,11 +42,11 @@ export function crownOrderEmail(data: OrderEmailData): EmailContent {
     `New workbook order request: ${course.name} (${course.specCode})`,
     "",
     `Workbooks (${chosen.length}):`,
-    ...(chosen.length ? chosen.map((t) => `- ${topicLine(course, t)}`) : ["- None chosen"]),
+    ...chosen.map((t) => `- ${topicLine(course, t)}`),
     "",
     `Total: ${totalLine(data)}`,
     "",
-    ...(order.notSure ? [`Not sure / school and struggles:\n${order.notSure}`, ""] : []),
+    ...(order.note ? [`Order note:\n${order.note}`, ""] : []),
     `Delivery: ${deliveryLine(order)}`,
     "",
     `Name: ${order.fullName}`,
@@ -75,11 +74,11 @@ export function parentConfirmationEmail(data: OrderEmailData): EmailContent {
     "",
     `Thank you for your workbook order request for ${course.name}. Here's what you asked for:`,
     "",
-    ...(chosen.length ? chosen.map((t) => `- ${topicLine(course, t)}`) : ["- No topics chosen yet"]),
+    ...chosen.map((t) => `- ${topicLine(course, t)}`),
     "",
     `Total: ${totalLine(data)}`,
     `Delivery: ${deliveryLine(order)}`,
-    ...(order.notSure ? ["", `Your note: ${order.notSure}`] : []),
+    ...(order.note ? ["", `Your note: ${order.note}`] : []),
     "",
     nextStep,
     "",
@@ -93,9 +92,7 @@ export function parentConfirmationEmail(data: OrderEmailData): EmailContent {
     `<tr><td style="padding:10px 0;border-top:1px solid ${brand.faint};color:${brand.muted};font-size:14px;width:96px;vertical-align:top">${label}</td>` +
     `<td style="padding:10px 0;border-top:1px solid ${brand.faint};color:${brand.ink};font-size:15px;vertical-align:top">${value}</td></tr>`;
 
-  const topicsHtml = chosen.length
-    ? `<ul style="margin:0;padding-left:18px">${chosen.map((t) => `<li style="margin:2px 0">${escapeHtml(topicLine(course, t))}</li>`).join("")}</ul>`
-    : "No topics chosen yet";
+  const topicsHtml = `<ul style="margin:0;padding-left:18px">${chosen.map((t) => `<li style="margin:2px 0">${escapeHtml(topicLine(course, t))}</li>`).join("")}</ul>`;
 
   const html = `<!doctype html>
 <html lang="en-GB"><body style="margin:0;background:${brand.cream};font-family:Helvetica,Arial,sans-serif;color:${brand.ink}">
@@ -113,7 +110,7 @@ export function parentConfirmationEmail(data: OrderEmailData): EmailContent {
 ${row("Workbooks", topicsHtml)}
 ${row("Total", `<strong>${escapeHtml(totalLine(data))}</strong>`)}
 ${row("Delivery", nl2br(deliveryLine(order)))}
-${order.notSure ? row("Your note", nl2br(order.notSure)) : ""}
+${order.note ? row("Your note", nl2br(order.note)) : ""}
 </table>
 <p style="margin:20px 0 0;padding:14px 16px;background:${brand.mist};border-radius:12px;color:${brand.ink};font-size:15px">${escapeHtml(nextStep)}</p>
 <p style="margin:20px 0 0">Any questions? Just reply to this email, or call us on <a href="${crown.phoneHref}" style="color:${brand.ink}">${crown.phone}</a>.</p>
@@ -125,4 +122,39 @@ ${order.notSure ? row("Your note", nl2br(order.notSure)) : ""}
 </body></html>`;
 
   return { subject: `We've got your workbook order – ${course.name}`, text, html };
+}
+
+export function recommendationEmails(enquiry: Recommendation, course?: WorkbookCourse) {
+  const request = [
+    "Workbook recommendation request",
+    "",
+    `Parent or carer: ${enquiry.fullName}`,
+    `Reply to: ${enquiry.email}`,
+    ...(enquiry.school ? [`School: ${enquiry.school}`] : []),
+    ...(course ? [`Course viewed: ${course.name} (${course.specCode})`] : []),
+    "",
+    "What the pupil finds difficult",
+    enquiry.difficulty,
+    "",
+    "Reply to the parent with your recommendation. No order has been placed.",
+  ].join("\n");
+
+  // Keep the child's school and learning needs out of the acknowledgement.
+  const confirmation = [
+    "Thank you for asking us to help choose a workbook.",
+    "We’ll review your request and email you our recommendation. You haven’t placed an order.",
+    "You can reply to this email if you’d like to add anything.",
+    "Crown Science Education",
+  ].join("\n\n");
+
+  const message = (subject: string, text: string): EmailContent => ({
+    subject,
+    text,
+    html: `<div style="font-family:Arial,sans-serif;color:${brand.ink};line-height:1.6">${nl2br(text)}</div>`,
+  });
+
+  return {
+    request: message("Workbook recommendation request", request),
+    confirmation: message("We’ve received your workbook enquiry", confirmation),
+  };
 }

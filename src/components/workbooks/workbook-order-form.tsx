@@ -8,52 +8,14 @@ import { AnimatedNumber, DrawnCheck, EASE, messageMotion } from "@/components/mo
 import { submitWorkbookOrder } from "@/app/workbooks/actions";
 import { BUNDLE_PRICES, workbookTotal, type WorkbookCourse } from "@/lib/workbooks";
 import { cn } from "@/lib/utils";
+import { Field, FieldError, inputClass } from "./workbook-fields";
 
 interface Props {
   course: WorkbookCourse;
   groups: { subject: string; topics: WorkbookCourse["topics"] }[];
 }
 
-const inputClass =
-  "w-full rounded-sm border border-line bg-cream/40 px-4 py-2.5 text-base leading-6 text-ink placeholder:text-ink-muted/60 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/30";
-
 const shortNumber = (n: string) => n.replace(/^[A-Za-z]+\s+/, "");
-
-function FieldError({ id, message }: { id: string; message?: string }) {
-  return (
-    <AnimatePresence initial={false}>
-      {message && (
-        <motion.p key={message} id={id} className="text-[15px] font-medium text-destructive" {...messageMotion}>
-          {message}
-        </motion.p>
-      )}
-    </AnimatePresence>
-  );
-}
-
-function Field({
-  id,
-  label,
-  error,
-  ...input
-}: { id: string; label: string; error?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <div className="space-y-1">
-      <label htmlFor={id} className="block text-[15px] font-semibold leading-[18px] text-ink">
-        {label}
-      </label>
-      <input
-        id={id}
-        name={id}
-        className={inputClass}
-        aria-invalid={!!error}
-        aria-describedby={error ? `${id}-error` : undefined}
-        {...input}
-      />
-      <FieldError id={`${id}-error`} message={error} />
-    </div>
-  );
-}
 
 export function WorkbookOrderForm({ course, groups }: Props) {
   const [selected, setSelected] = React.useState<Set<string>>(new Set());
@@ -99,7 +61,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
       const result = await submitWorkbookOrder({
         courseSlug: course.slug,
         topicIds: Array.from(selected),
-        notSure: String(data.get("notSure") ?? ""),
+        note: String(data.get("note") ?? ""),
         fullName: String(data.get("fullName") ?? ""),
         email: String(data.get("email") ?? ""),
         phone: String(data.get("phone") ?? ""),
@@ -151,7 +113,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
       className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10"
       aria-describedby={formError ? "order-form-error" : undefined}
     >
-      {/* Left: topics and the "not sure" box */}
+      {/* Left: topic selection */}
       <div className="space-y-5 lg:col-span-7">
         <div className="flex items-center justify-between gap-4">
           <h2 className="flex items-center gap-2.5 font-display text-[28px] leading-9 text-ink md:text-[28px] md:leading-9">
@@ -226,24 +188,11 @@ export function WorkbookOrderForm({ course, groups }: Props) {
           })}
           <FieldError id="topics-error" message={errors.topicIds} />
         </fieldset>
-
-        <div id="not-sure" className="scroll-mt-28 space-y-3 rounded-sm bg-butter p-6">
-          <label htmlFor="notSure" className="block text-[19px] font-semibold leading-[26px] text-ink">
-            Not sure? Tell us your child&rsquo;s school and what they are struggling with
-          </label>
-          <p id="notSure-help" className="text-[15px] leading-6 text-ink-muted">
-            We&rsquo;ll check the exam board and units with the school&rsquo;s name and suggest the right workbooks.
-          </p>
-          <textarea
-            id="notSure"
-            name="notSure"
-            rows={3}
-            maxLength={1000}
-            className={cn(inputClass, "bg-white")}
-            aria-invalid={!!errors.notSure}
-            aria-describedby={errors.notSure ? "notSure-help notSure-error" : "notSure-help"}
-          />
-          <FieldError id="notSure-error" message={errors.notSure} />
+        <div className="space-y-1">
+          <label htmlFor="note" className="block text-[15px] font-semibold text-ink">Order note (optional)</label>
+          <textarea id="note" name="note" rows={2} maxLength={1000} className={inputClass}
+            aria-invalid={!!errors.note} aria-describedby={errors.note ? "note-error" : undefined} />
+          <FieldError id="note-error" message={errors.note} />
         </div>
       </div>
 
@@ -377,7 +326,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                 className="rounded-sm bg-destructive/10 px-4 py-3.5 text-[15px] font-medium text-destructive"
                 {...messageMotion}
               >
-                {formError}
+                {errors.topicIds ?? formError}
               </motion.p>
             )}
           </AnimatePresence>

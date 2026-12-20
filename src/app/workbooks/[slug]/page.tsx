@@ -3,6 +3,9 @@ import Link from "next/link";
 import { BookingLink } from "@/components/crown/booking-link";
 import { notFound } from "next/navigation";
 import { WorkbookCover } from "@/components/workbooks/workbook-cover";
+import { SectionLink } from "@/components/layout/section-link";
+import { Arrow } from "@/components/crown/arrow";
+import { WorkbookRecommendation } from "@/components/workbooks/workbook-recommendation";
 import { WorkbookOrderForm } from "@/components/workbooks/workbook-order-form";
 import { SINGLE_PRICE, courseImage, getCourse, topicsBySubject, workbookCourses } from "@/lib/workbooks";
 import { crown } from "@/lib/constants";
@@ -79,12 +82,14 @@ export default async function WorkbookCoursePage({ params }: Params) {
               </div>
             ))}
           </dl>
+          <SectionLink href="#not-sure" className="text-link">Request a recommendation <Arrow className="rotate-90" /></SectionLink>
         </div>
         <WorkbookCover course={course} sizes="(max-width: 1024px) 90vw, 38vw" priority />
       </section>
       <section id="order" className="border-t border-ink py-10 md:py-16" aria-label="Order workbooks">
         <WorkbookOrderForm course={course} groups={topicsBySubject(course)} />
       </section>
+      <WorkbookRecommendation courseSlug={course.slug} />
       <section className="chapter">
         <h2>Live online tuition</h2>
         <div className="space-y-5">
