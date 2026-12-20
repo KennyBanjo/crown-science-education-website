@@ -1,7 +1,6 @@
 "use server";
 
 import type { ZodError } from "zod";
-import { crown } from "@/lib/constants";
 import { getCourse, workbookTotal } from "@/lib/workbooks";
 import {
   recommendationSchema, workbookOrderSchema, type RecommendationInput, type WorkbookOrderInput,
@@ -12,7 +11,7 @@ import {
 
 type RequestResult =
   | { success: true }
-  | { success: false; error: string; fieldErrors?: Record<string, string>; emailUnavailable?: boolean };
+  | { success: false; error: string; fieldErrors?: Record<string, string> };
 
 function invalidFields(error: ZodError): RequestResult {
   const fieldErrors: Record<string, string> = {};
@@ -66,7 +65,8 @@ async function sendWorkbookEmails(
   const from = process.env.ORDER_EMAIL_FROM;
   const to = process.env.ORDER_EMAIL_TO?.split(",").map((s) => s.trim()).filter(Boolean);
   if (!apiKey || !from || !to?.length) {
-    return { success: false, emailUnavailable: true, error: `Online requests are unavailable. Please email ${crown.email}.` };
+    console.error("Workbook delivery is missing RESEND_API_KEY, ORDER_EMAIL_FROM or ORDER_EMAIL_TO.");
+    return { success: false, error: "We can’t accept requests right now. Please try again later." };
   }
 
   const send = async (recipients: string[], replyTo: string, content: EmailContent) => {
@@ -82,7 +82,7 @@ async function sendWorkbookEmails(
     await send(to, parentEmail, request);
   } catch (error) {
     console.error("Workbook request to Crown failed:", error);
-    return { success: false, error: `Your request could not be sent. Please try again or email ${crown.email}.` };
+    return { success: false, error: "We couldn’t send your request. Please try again." };
   }
 
   // A failed confirmation must not prompt the parent to submit a duplicate.

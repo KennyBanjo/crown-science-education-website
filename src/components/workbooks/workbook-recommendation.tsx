@@ -6,13 +6,12 @@ import { submitWorkbookRecommendation } from "@/app/workbooks/actions";
 import { Arrow } from "@/components/crown/arrow";
 import { CrownMark } from "@/components/crown/crown-mark";
 import { Button } from "@/components/ui/button";
-import { crown } from "@/lib/constants";
 import { Field, FieldError, inputClass } from "./workbook-fields";
 
 export function WorkbookRecommendation({ courseSlug }: { courseSlug?: string }) {
   const [pending, startTransition] = useTransition();
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [fallback, setFallback] = useState<"draft" | "retry" | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
   const confirmation = useRef<HTMLDivElement>(null);
 
@@ -23,26 +22,13 @@ export function WorkbookRecommendation({ courseSlug }: { courseSlug?: string }) 
     }
   }, [sent]);
 
-  function openEmailDraft(form: HTMLFormElement) {
-    const data = new FormData(form);
-    const body = [
-      "Please could you recommend a workbook?",
-      String(data.get("difficulty")),
-      data.get("school") && `School: ${data.get("school")}`,
-      courseSlug && `Course viewed: ${crown.siteUrl}/workbooks/${courseSlug}`,
-      `Parent or carer: ${data.get("fullName")}`,
-      `Reply to: ${data.get("email")}`,
-    ].filter(Boolean).join("\r\n\r\n");
-    window.location.href = `mailto:${crown.email}?subject=Workbook%20recommendation&body=${encodeURIComponent(body)}`;
-  }
-
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
     const value = (name: string) => String(data.get(name) ?? "");
     setErrors({});
-    setFallback(null);
+    setFormError(null);
     startTransition(async () => {
       try {
         const result = await submitWorkbookRecommendation({
@@ -60,10 +46,10 @@ export function WorkbookRecommendation({ courseSlug }: { courseSlug?: string }) 
           const first = form.elements.namedItem(Object.keys(result.fieldErrors)[0]);
           if (first instanceof HTMLElement) first.focus();
         } else {
-          setFallback(result.emailUnavailable ? "draft" : "retry");
+          setFormError(result.error);
         }
       } catch {
-        setFallback("retry");
+        setFormError("We couldn’t confirm your request. Please try again.");
       }
     });
   }
@@ -103,26 +89,15 @@ export function WorkbookRecommendation({ courseSlug }: { courseSlug?: string }) 
             <FieldError id="difficulty-error" message={errors.difficulty} />
           </div>
           <input type="text" name="company" hidden tabIndex={-1} autoComplete="off" />
-          {fallback && (
-            <div role="alert" className="break-words border-l-4 border-marigold bg-butter px-4 py-3">
-              <p>
-                {fallback === "draft" ? "One more step. " : "We couldn’t send your request online. "}
-                Open the draft in your email app and send it to {crown.email}.
-              </p>
-              <button type="button" className="text-link" onClick={(event) => {
-                const form = event.currentTarget.form;
-                if (form?.reportValidity()) openEmailDraft(form);
-              }}>
-                Open email draft <Arrow />
-              </button>
-            </div>
+          {formError && (
+            <p role="alert" className="border-l-4 border-marigold bg-butter px-4 py-3">
+              {formError}
+            </p>
           )}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            {fallback !== "draft" && (
-              <Button size="lg" type="submit" disabled={pending} className="w-full sm:w-auto">
-                {pending ? "Sending request…" : "Request a recommendation"} <Arrow />
-              </Button>
-            )}
+            <Button size="lg" type="submit" disabled={pending} className="w-full sm:w-auto">
+              {pending ? "Sending request…" : "Request a recommendation"} <Arrow />
+            </Button>
             {!courseSlug && <Link href="/consultation" className="text-link">Book a free call <Arrow /></Link>}
           </div>
         </form>
