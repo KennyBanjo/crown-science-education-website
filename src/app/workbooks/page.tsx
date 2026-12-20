@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { WorkbookCatalogue } from "@/components/workbooks/workbook-catalogue";
+import { WorkbookCover } from "@/components/workbooks/workbook-cover";
 import { WorkbookDisplay } from "@/components/workbooks/workbook-display";
 import { BookingLink } from "@/components/crown/booking-link";
 import { Arrow } from "@/components/crown/arrow";
@@ -25,17 +26,20 @@ export default function WorkbooksPage() {
           <dl className="grid grid-cols-4 border-y border-line py-4">
             {Object.entries(BUNDLE_PRICES).map(([count, price]) => (
               <div key={count}>
-                <dt className="text-xs text-ink-muted sm:text-sm">{count} {count === "1" ? "book" : "books"}</dt>
+                <dt className="text-[15px] text-ink-muted">{count} {count === "1" ? "book" : "books"}</dt>
                 <dd className="mt-1 font-display text-xl md:text-2xl">£{price}</dd>
               </div>
             ))}
           </dl>
-          <p className="text-ink-muted">Available without tuition. Collect free in Leeds or pay postage at cost. We’ll confirm your order and payment details by email.</p>
+          <p>Available without tuition. Collect free in Leeds or pay postage at cost. We’ll confirm your order and payment details by email.</p>
           <Link href="#catalogue" className="text-link">Choose a course <Arrow className="rotate-90" /></Link>
         </div>
         <WorkbookDisplay />
       </section>
-      <WorkbookCatalogue courses={workbookCourses.map(catalogueCourse)} />
+      <WorkbookCatalogue courses={workbookCourses.map((course) => ({
+        ...catalogueCourse(course),
+        cover: <WorkbookCover course={course} sizes="(min-width: 768px) 176px, 104px" />,
+      }))} />
       <section className="chapter">
         <h2>Unsure of the exam board?</h2>
         <div>

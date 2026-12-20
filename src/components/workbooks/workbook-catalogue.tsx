@@ -11,6 +11,7 @@ export interface CatalogueCourse {
   boardLine: string;
   group: string;
   summary: string;
+  cover: React.ReactNode;
 }
 
 interface Section {
@@ -62,7 +63,7 @@ export function WorkbookCatalogue({ courses }: { courses: CatalogueCourse[] }) {
             </button>
           ))}
         </div>
-        <p className="text-sm text-ink-muted" aria-live="polite">
+        <p className="text-[15px] text-ink-muted" aria-live="polite">
           Showing {visible.length} {visible.length === 1 ? "course" : "courses"}
         </p>
       </div>
@@ -71,7 +72,7 @@ export function WorkbookCatalogue({ courses }: { courses: CatalogueCourse[] }) {
         if (!inSection.length) return null;
         return (
           <section key={section.group} id={section.group.toLowerCase()}
-            className="chapter first-of-type:border-t-0" aria-labelledby={section.group + "-title"}>
+            className="chapter first-of-type:border-t-0 lg:grid-cols-[29%_67%]" aria-labelledby={section.group + "-title"}>
             <div>
               <h2 id={section.group + "-title"}>{section.title}</h2>
               <p className="mt-4 max-w-sm text-ink-muted">{section.note}</p>
@@ -80,14 +81,17 @@ export function WorkbookCatalogue({ courses }: { courses: CatalogueCourse[] }) {
               {inSection.map((course) => (
                 <li key={course.slug} className="first:-mt-5">
                   <Link href={"/workbooks/" + course.slug}
-                    className="group flex items-center justify-between gap-3 py-5">
-                    <div>
-                      <p className="text-sm font-medium text-petrol">{course.boardLine}</p>
-                      <h3 className="my-1 font-sans text-xl font-medium group-hover:underline">{course.name}</h3>
+                    className="group flex items-center gap-3 py-5 sm:gap-5">
+                    <div aria-hidden="true" className="w-[30%] max-w-[176px] shrink-0">
+                      {course.cover}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[15px] font-medium text-petrol">{course.boardLine}</p>
+                      <h3 className="my-1 font-sans text-lg sm:text-xl font-medium group-hover:underline">{course.name}</h3>
                       <p className="text-[15px] text-ink-muted">{course.summary}</p>
                     </div>
                     <span className="inline-flex shrink-0 items-center gap-3 font-medium">
-                      <span className="sr-only sm:not-sr-only">Choose topics</span>
+                      <span className="sr-only xl:not-sr-only">Choose topics</span>
                       <Arrow className="transition-transform motion-safe:group-hover:translate-x-1" />
                     </span>
                   </Link>

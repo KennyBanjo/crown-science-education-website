@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { TogeverBookingWidget } from "@/components/forms/togever-booking-widget";
-import { Availability } from "@/components/crown/booking-link";
 import { Arrow } from "@/components/crown/arrow";
 import { crown } from "@/lib/constants";
 
@@ -27,13 +26,12 @@ export default function ConsultationPage() {
           <p className="eyebrow">Consultation with Taiwo</p>
           <h1 className="my-6 md:text-[clamp(2.7rem,4vw,3.75rem)]">Book a free 25‑minute call</h1>
           <p className="lead">Choose a time to talk about your child’s progress, the subjects they’re taking and where they need help. There’s no obligation to enrol.</p>
-          <Availability />
           <p className="mt-6">If you’d like to continue, the next step is a hand-marked assessment from £150.</p>
           <Link href="#diagnostic" className="text-link">See assessment fees <Arrow className="rotate-90" /></Link>
           <div className="mt-6 space-y-1 border-t border-line pt-5">
             <p className="font-medium">Prefer to get in touch directly?</p>
-            <a href={crown.phoneHref} className="block w-fit hover:underline">{crown.phone}</a>
-            <a href={`mailto:${crown.email}`} className="block w-fit hover:underline">{crown.email}</a>
+            <a href={crown.phoneHref} className="flex min-h-11 w-fit items-center hover:underline">{crown.phone}</a>
+            <a href={`mailto:${crown.email}`} className="flex min-h-11 w-fit items-center hover:underline">{crown.email}</a>
           </div>
         </div>
         <TogeverBookingWidget />

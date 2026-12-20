@@ -13,17 +13,17 @@ export function CookieConsentBanner() {
 
   return (
     <aside aria-label="Cookie preferences" className="sticky bottom-0 z-50 border-t border-line bg-cream">
-      <div className="page-container flex flex-wrap items-center justify-between gap-2 py-3 pr-14 text-sm md:gap-4 md:py-4">
-        <p>We use optional analytics cookies to understand how you use the site.{" "}
-          <Link href="/privacy" className="underline">Privacy policy</Link>
+      <div className="page-container flex flex-wrap items-center justify-between gap-2 py-3 text-base md:gap-4 md:py-4">
+        <p className="pr-10">We use optional analytics cookies to understand how you use the site.{" "}
+          <Link href="/privacy" className="inline-flex min-h-11 items-center underline">Privacy policy</Link>
         </p>
-        <div className="flex flex-wrap items-center gap-3">
-          <Button variant="outline" size="sm" className="px-3" onClick={rejectCookies}>Reject</Button>
-          <Button size="sm" className="px-3" onClick={acceptCookies}>Accept cookies</Button>
-          <Link href="/cookie-preferences" className="underline">Manage</Link>
+        <div className="flex flex-wrap items-center gap-2 md:pr-8">
+          <Button variant="outline" size="sm" className="h-11 px-2.5 text-[15px] sm:px-3" onClick={rejectCookies}>Reject</Button>
+          <Button size="sm" className="h-11 px-2.5 text-[15px] sm:px-3" onClick={acceptCookies}>Accept cookies</Button>
+          <Link href="/cookie-preferences" className="inline-flex min-h-11 items-center underline">Manage</Link>
         </div>
         <button type="button" aria-label="Close banner" onClick={() => setVisible(false)}
-          className="absolute right-1 top-1 h-10 w-10 text-2xl md:top-3">×</button>
+          className="absolute right-1 top-1 h-11 w-11 text-2xl md:top-3">×</button>
       </div>
     </aside>
   );

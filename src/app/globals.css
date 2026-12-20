@@ -64,7 +64,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #12716a;
+    outline: 2px solid theme("colors.petrol.DEFAULT");
     outline-offset: 4px;
   }
 
@@ -127,7 +127,7 @@
   }
 
   .filter-link {
-    @apply min-h-11 border-b-2 border-transparent text-[15px] font-medium text-ink-muted transition-colors hover:border-line hover:text-ink aria-pressed:border-ink aria-pressed:text-ink;
+    @apply min-h-11 min-w-11 border-b-2 border-transparent text-[15px] font-medium text-ink-muted transition-colors hover:border-line hover:text-ink aria-pressed:border-ink aria-pressed:text-ink;
   }
 
   .section {
@@ -152,7 +152,7 @@
   }
 
   .lead {
-    @apply text-lg leading-[1.6] text-muted-foreground md:text-xl;
+    @apply text-lg leading-[1.6] text-ink md:text-xl;
   }
 
   .link-underline {
@@ -175,6 +175,22 @@
   .link-underline:hover::after,
   .link-underline:focus-visible::after {
     transform: scaleX(1);
+  }
+
+  .policy {
+    overflow-wrap: anywhere;
+  }
+
+  .policy .text-sm {
+    @apply text-base;
+  }
+
+  .policy .text-xs {
+    @apply text-[15px];
+  }
+
+  .policy :is(a, button) {
+    @apply inline-flex min-h-11 items-center;
   }
 
   .prose-crown {

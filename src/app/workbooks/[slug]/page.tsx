@@ -74,13 +74,13 @@ export default async function WorkbookCoursePage({ params }: Params) {
           <dl className="grid grid-cols-2 gap-4 border-t border-line pt-5">
             {facts.map((fact) => (
               <div key={fact.label}>
-                <dt className="text-sm text-ink-muted">{fact.label}</dt>
+                <dt className="text-[15px] text-ink-muted">{fact.label}</dt>
                 <dd className="font-medium">{fact.value}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <WorkbookCover course={course} sizes="(max-width: 1024px) 90vw, 38vw" priority className="rounded-none" />
+        <WorkbookCover course={course} sizes="(max-width: 1024px) 90vw, 38vw" priority />
       </section>
       <section id="order" className="border-t border-ink py-10 md:py-16" aria-label="Order workbooks">
         <WorkbookOrderForm course={course} groups={topicsBySubject(course)} />

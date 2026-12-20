@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function SafeguardingPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <div className="policy min-h-screen bg-background">
       {/* Hero section */}
       <section className="border-b border-border bg-gradient-to-b from-muted/30 to-background">
         <div className="page-container py-16 sm:py-20">
@@ -445,6 +445,6 @@ export default function SafeguardingPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -77,12 +77,12 @@ export default async function BlogPostPage({
           <div className="page-container max-w-3xl py-12 md:py-16">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex min-h-11 items-center gap-1.5 text-[15px] text-ink-muted hover:text-foreground transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to blog
             </Link>
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-[15px] text-ink-muted">
               <span className="font-semibold text-ink">
                 {post.category}
               </span>

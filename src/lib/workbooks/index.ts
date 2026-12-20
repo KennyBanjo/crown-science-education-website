@@ -28,7 +28,7 @@ export const WORKBOOK_DETAILS = [
   "Exam-style questions with full answers",
 ];
 
-/** Product covers supplied so far (1600 × 820 PNG: the dark top band of the workbook cover). Others fall back to a drawn cover. */
+// PLACEHOLDER: add the remaining 10 Crown title bands (1600 × 820) here when supplied.
 const COURSE_IMAGES: Record<string, string> = {
   "aqa-gcse-biology": "/images/workbooks/aqa-gcse-biology-cover.png",
   "edexcel-gcse-chemistry": "/images/workbooks/edexcel-gcse-chemistry-cover.png",

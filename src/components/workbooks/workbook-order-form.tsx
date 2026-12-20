@@ -15,7 +15,7 @@ interface Props {
 }
 
 const inputClass =
-  "w-full rounded-sm border border-line bg-cream/40 px-4 py-2.5 text-[15px] leading-6 text-ink placeholder:text-ink-muted/60 focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/30";
+  "w-full rounded-sm border border-line bg-cream/40 px-4 py-2.5 text-base leading-6 text-ink placeholder:text-ink-muted/60 focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/30";
 
 const shortNumber = (n: string) => n.replace(/^[A-Za-z]+\s+/, "");
 
@@ -23,7 +23,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   return (
     <AnimatePresence initial={false}>
       {message && (
-        <motion.p key={message} id={id} className="text-[13px] font-medium text-destructive" {...messageMotion}>
+        <motion.p key={message} id={id} className="text-[15px] font-medium text-destructive" {...messageMotion}>
           {message}
         </motion.p>
       )}
@@ -39,7 +39,7 @@ function Field({
 }: { id: string; label: string; error?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div className="space-y-1">
-      <label htmlFor={id} className="block text-[13px] font-semibold leading-[18px] text-ink">
+      <label htmlFor={id} className="block text-[15px] font-semibold leading-[18px] text-ink">
         {label}
       </label>
       <input
@@ -160,7 +160,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
           <button
             type="button"
             onClick={() => setMany(allIds, !allOn)}
-            className="min-h-11 shrink-0 rounded-full px-2 text-[13px] font-semibold text-petrol underline-offset-4 hover:underline"
+            className="min-h-11 shrink-0 rounded-full px-2 text-[15px] font-semibold text-petrol underline-offset-4 hover:underline"
           >
             {allOn ? "Clear all" : `Select all ${allIds.length}`}
           </button>
@@ -179,7 +179,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                     <button
                       type="button"
                       onClick={() => setMany(ids, !groupOn)}
-                      className="min-h-11 rounded-full px-2 text-[13px] font-semibold text-petrol underline-offset-4 hover:underline"
+                      className="min-h-11 rounded-full px-2 text-[15px] font-semibold text-petrol underline-offset-4 hover:underline"
                     >
                       {groupOn ? `Clear ${group.subject}` : `Select all ${group.subject}`}
                     </button>
@@ -204,17 +204,17 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                           />
                           <span className="min-w-0 flex-1 space-y-1.5">
                             <span className="flex flex-wrap items-center gap-2.5">
-                              <span className="pr-1 py-0.5 text-[13px] font-semibold leading-[18px] text-petrol tabular-nums">
+                              <span className="pr-1 py-0.5 text-[15px] font-semibold leading-[18px] text-petrol tabular-nums">
                                 {shortNumber(topic.number)}
                               </span>
                               <span className="text-[19px] font-semibold leading-[26px] text-ink">{topic.name}</span>
                               {topic.separateOnly && (
-                                <span className="rounded-sm bg-butter px-2.5 py-0.5 text-[12px] font-semibold text-[#624000]">
+                                <span className="rounded-sm bg-butter px-2.5 py-0.5 text-[15px] font-semibold text-[#624000]">
                                   Separate science only
                                 </span>
                               )}
                             </span>
-                            <span className="block text-[15px] leading-6 text-ink-muted">{topic.covers}</span>
+                            <span className="block text-base leading-6 text-ink">{topic.covers}</span>
                           </span>
                         </label>
                       </li>
@@ -259,7 +259,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                 <AnimatedNumber value={total} prefix="£" />
               </p>
             </div>
-            <p className="text-[12px] text-ink-faint">
+            <p className="text-[15px] text-ink-faint">
               £18 each · 2 for £34 · 3 for £48 · 4 for £60
               <AnimatePresence initial={false}>
                 {saving > 0 && (
@@ -283,7 +283,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                     <motion.li
                       key={topic.id}
                       layout
-                      className="rounded-sm bg-white/10 px-2.5 py-0.5 text-[12px]"
+                      className="rounded-sm bg-white/10 px-2.5 py-0.5 text-[15px]"
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.8 }}
@@ -299,7 +299,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
           </div>
 
           <fieldset className="space-y-2.5">
-            <legend className="mb-2.5 text-[13px] font-semibold text-ink">Delivery</legend>
+            <legend className="mb-2.5 text-[15px] font-semibold text-ink">Delivery</legend>
             {(
               [
                 { value: "collection", label: "Free collection in Leeds", note: "We'll arrange a time with you." },
@@ -323,7 +323,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                 />
                 <span>
                   <span className="block text-[15px] font-semibold text-ink">{option.label}</span>
-                  <span className="block text-[12px] text-ink-muted">{option.note}</span>
+                  <span className="block text-[15px] text-ink-muted">{option.note}</span>
                 </span>
               </label>
             ))}
@@ -338,7 +338,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                 transition={{ duration: 0.25, ease: EASE }}
               >
               <div className="space-y-1 pt-1">
-                <label htmlFor="address" className="block text-[13px] font-semibold text-ink">
+                <label htmlFor="address" className="block text-[15px] font-semibold text-ink">
                   Postal address
                 </label>
                 <textarea
@@ -399,7 +399,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                 </>
               )}
             </button>
-            <p className="text-center text-[12px] leading-5 text-ink-muted">
+            <p className="text-center text-[15px] leading-5 text-ink-muted">
               Nothing is charged now. We&rsquo;ll confirm your order{delivery === "post" ? ", postage" : ""} and how to pay by email.
             </p>
           </div>

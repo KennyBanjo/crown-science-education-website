@@ -74,7 +74,7 @@ export function DiagnosticExample() {
           </svg>
         </div>
       </div>
-      <figcaption className="mt-1 flex flex-wrap items-center justify-between gap-x-2 text-[13px] text-ink-muted md:mt-2 md:text-[15px]">
+      <figcaption className="mt-1 flex flex-wrap items-center justify-between gap-x-2 text-[15px] text-ink-muted md:mt-2">
         Sample diagnostic · Physics
         <button type="button" className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink hover:underline"
           onClick={() => setCorrected(!corrected)}>

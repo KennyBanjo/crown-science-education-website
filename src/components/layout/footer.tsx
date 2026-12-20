@@ -49,20 +49,20 @@ export function Footer() {
                 className="h-16 w-auto"
               />
             </Link>
-            <p className="max-w-sm text-[15px] leading-6 text-ink-muted">
+            <p className="max-w-sm text-base leading-relaxed">
               Specialist Science and Maths tuition for Year 7 to GCSE and IGCSE
               students. All sessions are taught live online, so students can
               join from anywhere in the UK.
             </p>
-            <div className="space-y-1.5 text-[15px] leading-6 text-ink-muted">
+            <div className="text-[15px] leading-6 text-ink-muted">
               <p>71-75 Shelton Street, Covent Garden, London, WC2H 9JQ</p>
               <p>
-                <a href={crown.phoneHref} className="transition-colors hover:underline">
+                <a href={crown.phoneHref} className="inline-flex min-h-11 min-w-11 items-center hover:underline">
                   {crown.phone}
                 </a>
               </p>
               <p>
-                <a href={`mailto:${crown.email}`} className="transition-colors hover:underline">
+                <a href={`mailto:${crown.email}`} className="inline-flex min-h-11 min-w-11 items-center hover:underline">
                   {crown.email}
                 </a>
               </p>
@@ -78,12 +78,12 @@ export function Footer() {
                 <p className="text-base font-semibold text-ink">
                   {column.title}
                 </p>
-                <ul className="space-y-2.5 text-[15px] leading-6 text-ink-muted">
+                <ul className="text-[15px] leading-6 text-ink-muted">
                   {column.links.map((item) => (
                     <li key={item.name}>
                       <Link
                         href={item.href}
-                        className="transition-colors duration-200 hover:underline"
+                        className="inline-flex min-h-11 min-w-11 items-center hover:underline"
                       >
                         {item.name}
                       </Link>
@@ -95,7 +95,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-line pt-8 text-[13px] leading-[18px] text-ink-muted">
+        <div className="border-t border-line pt-8 text-[15px] leading-6 text-ink-muted">
           &copy; {new Date().getFullYear()} Crown Science Education. All rights
           reserved.
         </div>
