@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import { crown } from "@/lib/constants";
 import type { WorkbookCourse, WorkbookTopic } from "./types";
 import type { WorkbookOrder } from "./order-schema";
@@ -89,20 +90,20 @@ export function parentConfirmationEmail(data: OrderEmailData): EmailContent {
   ].join("\n");
 
   const row = (label: string, value: string) =>
-    `<tr><td style="padding:10px 0;border-top:1px solid #E6E1E4;color:#404849;font-size:14px;width:96px;vertical-align:top">${label}</td>` +
-    `<td style="padding:10px 0;border-top:1px solid #E6E1E4;color:#1C1B1D;font-size:15px;vertical-align:top">${value}</td></tr>`;
+    `<tr><td style="padding:10px 0;border-top:1px solid ${brand.faint};color:${brand.muted};font-size:14px;width:96px;vertical-align:top">${label}</td>` +
+    `<td style="padding:10px 0;border-top:1px solid ${brand.faint};color:${brand.ink};font-size:15px;vertical-align:top">${value}</td></tr>`;
 
   const topicsHtml = chosen.length
     ? `<ul style="margin:0;padding-left:18px">${chosen.map((t) => `<li style="margin:2px 0">${escapeHtml(topicLine(course, t))}</li>`).join("")}</ul>`
     : "No topics chosen yet";
 
   const html = `<!doctype html>
-<html lang="en-GB"><body style="margin:0;background:#FBF7F0;font-family:Helvetica,Arial,sans-serif;color:#1C1B1D">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF7F0;padding:24px 12px">
+<html lang="en-GB"><body style="margin:0;background:${brand.cream};font-family:Helvetica,Arial,sans-serif;color:${brand.ink}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${brand.cream};padding:24px 12px">
 <tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #BFC8C9;border-radius:16px">
-<tr><td style="background:#1C1B1D;border-radius:16px 16px 0 0;padding:24px 28px">
-<p style="margin:0;color:#FEC167;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase">Crown Science Education</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid ${brand.line};border-radius:16px">
+<tr><td style="background:${brand.ink};border-radius:16px 16px 0 0;padding:24px 28px">
+<p style="margin:0;color:${brand.gold};font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase">Crown Science Education</p>
 <p style="margin:6px 0 0;color:#ffffff;font-family:Georgia,serif;font-size:24px;line-height:30px">We've got your workbook order</p>
 </td></tr>
 <tr><td style="padding:24px 28px 8px;font-size:16px;line-height:25px">
@@ -114,12 +115,12 @@ ${row("Total", `<strong>${escapeHtml(totalLine(data))}</strong>`)}
 ${row("Delivery", nl2br(deliveryLine(order)))}
 ${order.notSure ? row("Your note", nl2br(order.notSure)) : ""}
 </table>
-<p style="margin:20px 0 0;padding:14px 16px;background:#E6F0F0;border-radius:12px;color:#124C50;font-size:15px">${escapeHtml(nextStep)}</p>
-<p style="margin:20px 0 0">Any questions? Just reply to this email, or call us on <a href="${crown.phoneHref}" style="color:#124C50">${crown.phone}</a>.</p>
+<p style="margin:20px 0 0;padding:14px 16px;background:${brand.mist};border-radius:12px;color:${brand.ink};font-size:15px">${escapeHtml(nextStep)}</p>
+<p style="margin:20px 0 0">Any questions? Just reply to this email, or call us on <a href="${crown.phoneHref}" style="color:${brand.ink}">${crown.phone}</a>.</p>
 <p style="margin:20px 0 24px">Crown Science Education</p>
 </td></tr>
 </table>
-<p style="margin:16px 0 0;color:#404849;font-size:12px"><a href="${crown.siteUrl}" style="color:#404849">${crown.siteUrl.replace("https://", "")}</a></p>
+<p style="margin:16px 0 0;color:${brand.muted};font-size:12px"><a href="${crown.siteUrl}" style="color:${brand.muted}">${crown.siteUrl.replace("https://", "")}</a></p>
 </td></tr></table>
 </body></html>`;
 

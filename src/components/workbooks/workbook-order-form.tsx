@@ -15,7 +15,7 @@ interface Props {
 }
 
 const inputClass =
-  "w-full rounded-sm border border-line bg-cream/40 px-4 py-2.5 text-base leading-6 text-ink placeholder:text-ink-muted/60 focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/30";
+  "w-full rounded-sm border border-line bg-cream/40 px-4 py-2.5 text-base leading-6 text-ink placeholder:text-ink-muted/60 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/30";
 
 const shortNumber = (n: string) => n.replace(/^[A-Za-z]+\s+/, "");
 
@@ -128,7 +128,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
         transition={{ duration: 0.45, ease: EASE }}
       >
         <motion.span
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-petrol text-white"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white"
           initial={{ scale: 0.6 }}
           animate={{ scale: 1 }}
           transition={{ type: "spring", stiffness: 380, damping: 18, delay: 0.1 }}
@@ -160,7 +160,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
           <button
             type="button"
             onClick={() => setMany(allIds, !allOn)}
-            className="min-h-11 shrink-0 rounded-full px-2 text-[15px] font-semibold text-petrol underline-offset-4 hover:underline"
+            className="min-h-11 shrink-0 rounded-full px-2 text-[15px] font-semibold text-ink underline-offset-4 hover:underline"
           >
             {allOn ? "Clear all" : `Select all ${allIds.length}`}
           </button>
@@ -179,7 +179,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                     <button
                       type="button"
                       onClick={() => setMany(ids, !groupOn)}
-                      className="min-h-11 rounded-full px-2 text-[15px] font-semibold text-petrol underline-offset-4 hover:underline"
+                      className="min-h-11 rounded-full px-2 text-[15px] font-semibold text-ink underline-offset-4 hover:underline"
                     >
                       {groupOn ? `Clear ${group.subject}` : `Select all ${group.subject}`}
                     </button>
@@ -200,16 +200,16 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                             type="checkbox"
                             checked={checked}
                             onChange={() => toggle(topic.id)}
-                            className="mt-1 h-5 w-5 shrink-0 rounded border-line text-petrol focus:ring-petrol"
+                            className="mt-1 h-5 w-5 shrink-0 rounded border-line text-ink focus:ring-ink"
                           />
                           <span className="min-w-0 flex-1 space-y-1.5">
                             <span className="flex flex-wrap items-center gap-2.5">
-                              <span className="pr-1 py-0.5 text-[15px] font-semibold leading-[18px] text-petrol tabular-nums">
+                              <span className="pr-1 py-0.5 text-[15px] font-semibold leading-[18px] text-ink tabular-nums">
                                 {shortNumber(topic.number)}
                               </span>
                               <span className="text-[19px] font-semibold leading-[26px] text-ink">{topic.name}</span>
                               {topic.separateOnly && (
-                                <span className="rounded-sm bg-butter px-2.5 py-0.5 text-[15px] font-semibold text-[#624000]">
+                                <span className="rounded-sm bg-butter px-2.5 py-0.5 text-[15px] font-semibold text-ink">
                                   Separate science only
                                 </span>
                               )}
@@ -250,7 +250,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
       {/* Right: sticky order summary and details */}
       <div className="lg:sticky lg:top-28 lg:col-span-5">
         <div className="space-y-6 lg:border-l lg:border-line lg:pl-8">
-          <div className="space-y-2 rounded-sm bg-ink p-5 text-[#F4EFF2]" aria-live="polite">
+          <div className="space-y-2 rounded-sm bg-ink p-5 text-cream" aria-live="polite">
             <div className="flex items-baseline justify-between gap-4">
               <p className="text-[15px] text-ink-faint">
                 {count === 0 ? "No workbooks chosen yet" : `${count} ${count === 1 ? "workbook" : "workbooks"} selected`}
@@ -310,7 +310,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                 key={option.value}
                 className={cn(
                   "flex cursor-pointer items-start gap-3 rounded-sm border p-3.5 transition-colors duration-200",
-                  delivery === option.value ? "border-petrol bg-mist/40" : "border-line bg-cream/40"
+                  delivery === option.value ? "border-ink bg-mist/40" : "border-line bg-cream/40"
                 )}
               >
                 <input
@@ -319,7 +319,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
                   value={option.value}
                   checked={delivery === option.value}
                   onChange={() => setDelivery(option.value)}
-                  className="mt-1 h-4 w-4 text-petrol focus:ring-petrol"
+                  className="mt-1 h-4 w-4 text-ink focus:ring-ink"
                 />
                 <span>
                   <span className="block text-[15px] font-semibold text-ink">{option.label}</span>
@@ -386,7 +386,7 @@ export function WorkbookOrderForm({ course, groups }: Props) {
             <button
               type="submit"
               disabled={pending}
-              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-sm bg-ink px-3 py-3.5 text-base font-medium text-white transition-colors hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-sm bg-ink px-3 py-3.5 text-base font-medium text-white transition-colors hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60"
             >
               {pending ? (
                 <>

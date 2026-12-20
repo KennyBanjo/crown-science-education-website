@@ -77,14 +77,14 @@ export default function CookiePreferencesPage() {
                   <div className="flex items-center gap-2">
                     {consentStatus === "accepted" && (
                       <>
-                        <Check className="h-5 w-5 text-green-600" />
-                        <span className="font-medium text-green-600">Accepted</span>
+                        <Check className="h-5 w-5 text-ink" />
+                        <span className="font-medium text-ink">Accepted</span>
                       </>
                     )}
                     {consentStatus === "rejected" && (
                       <>
-                        <X className="h-5 w-5 text-red-600" />
-                        <span className="font-medium text-red-600">Rejected</span>
+                        <X className="h-5 w-5 text-ink-muted" />
+                        <span className="font-medium text-ink-muted">Rejected</span>
                       </>
                     )}
                     {consentStatus === "pending" && (
@@ -94,8 +94,8 @@ export default function CookiePreferencesPage() {
                 </div>
 
                 {showSuccess && (
-                  <div className="rounded-md bg-green-50 dark:bg-green-900/20 p-4 border border-green-200 dark:border-green-800">
-                    <p className="text-sm text-green-800 dark:text-green-200">
+                  <div className="rounded-md bg-mist p-4 border border-logo-teal">
+                    <p className="text-sm text-ink">
                       ✓ Your preferences have been saved successfully.
                     </p>
                   </div>
@@ -145,9 +145,9 @@ export default function CookiePreferencesPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       {consentStatus === "accepted" ? (
-                        <span className="text-sm font-medium text-green-600">Enabled</span>
+                        <span className="text-sm font-medium text-ink">Enabled</span>
                       ) : (
-                        <span className="text-sm font-medium text-red-600">Disabled</span>
+                        <span className="text-sm font-medium text-ink-muted">Disabled</span>
                       )}
                     </div>
                   </div>

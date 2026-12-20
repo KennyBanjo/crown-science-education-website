@@ -74,8 +74,10 @@ export function CrownPillars({ children }: { children?: React.ReactNode }) {
                 cx={dot.cx}
                 cy={dot.cy}
                 r={index === active ? 4 : 3.2}
-                fill={index === active ? "#FEC167" : "#E6E1E4"}
-                className="transition-all duration-300 motion-reduce:transition-none"
+                className={cn(
+                  "transition-all duration-300 motion-reduce:transition-none",
+                  index === active ? "fill-marigold" : "fill-ink-faint"
+                )}
               />
             ))}
           </svg>
@@ -104,8 +106,8 @@ export function CrownPillars({ children }: { children?: React.ReactNode }) {
                   className={cn(
                     "relative min-h-11 rounded-full border px-4 py-2 text-[13px] font-semibold leading-[18px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold focus-visible:ring-offset-2 focus-visible:ring-offset-ink-soft",
                     selected
-                      ? "border-transparent text-[#291800]"
-                      : "border-line/30 bg-ink-soft text-[#F4EFF2] hover:bg-ink"
+                      ? "border-transparent text-ink"
+                      : "border-line/30 bg-ink-soft text-cream hover:bg-ink"
                   )}
                 >
                   {selected && (

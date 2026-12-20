@@ -4,14 +4,14 @@
   isolation: isolate;
   overflow: hidden;
   aspect-ratio: 1 / 1.015;
-  background: linear-gradient(132deg, #ffd180, #f4b448 70%, #e7a338);
+  background: theme("colors.marigold");
 }
 
 .paper {
   width: 81%;
   position: relative;
   transform: rotate(-4deg);
-  box-shadow: 1px 2px 5px #62461538, 10px 20px 30px #79461233;
+  box-shadow: 1px 2px 5px #1e1e1f26, 10px 20px 30px #1e1e1f29;
 }
 
 .paper::before {
@@ -21,7 +21,7 @@
   inset: 0;
   transform: rotate(6deg) translate(1%, 1%);
   z-index: -1;
-  box-shadow: 1px 1px 1px #b4915e, 1px 3px 6px #62390d2e;
+  box-shadow: 1px 1px 1px theme("colors.line"), 1px 3px 6px #1e1e1f26;
 }
 
 @media (max-width: 850px) {

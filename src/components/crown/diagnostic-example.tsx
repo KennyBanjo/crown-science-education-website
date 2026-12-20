@@ -18,25 +18,25 @@ export function DiagnosticExample() {
             aria-label={`Sample GCSE physics question. A 2 kg trolley has a resultant force of 12 N. Find its acceleration. ${explanation}`}>
             <defs>
               <pattern id="ruled" width="4" height="54" patternUnits="userSpaceOnUse" y="230">
-                <path d="M0 0h4" stroke="#adc1c7" strokeWidth="1.6" />
+                <path d="M0 0h4" className="stroke-logo-teal" strokeWidth="1.6" />
               </pattern>
               <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
-                <path d="M0 7 7 0" stroke="#73878c" />
+                <path d="M0 7 7 0" className="stroke-ink-muted" />
               </pattern>
             </defs>
-            <g fill="#162b2f" fontWeight="600" fontSize="15">
+            <g className="fill-ink" fontWeight="600" fontSize="15">
               <text x="30" y="38" letterSpacing=".6">CROWN SCIENCE EDUCATION</text>
               <text x="440" y="38" textAnchor="end">GCSE Physics</text>
-              <path d="M30 50h410" stroke="#152d31" strokeWidth="1.8" />
+              <path d="M30 50h410" className="stroke-ink" strokeWidth="1.8" />
               <text x="30" y="85" fontSize="19">04</text>
               <text x="72" y="85" fontSize="18" fontWeight="400">
                 A trolley of mass 2 kg has a resultant force
                 <tspan x="72" dy="24">of 12 N acting on it. Find its acceleration.</tspan>
               </text>
-              <g stroke="#203c3d" strokeWidth="2" fill="none">
-                <path d="M93 202H375M123 184h119v-41H123Z" fill="#edf1ec" />
+              <g className="stroke-ink" strokeWidth="2" fill="none">
+                <path d="M93 202H375M123 184h119v-41H123Z" className="fill-mist" />
                 <path d="M242 164h89" />
-                <path d="m331 164-12-5v10Z" fill="#203c3d" />
+                <path d="m331 164-12-5v10Z" className="fill-ink" />
                 <circle cx="146" cy="193" r="9" />
                 <circle cx="219" cy="193" r="9" />
               </g>

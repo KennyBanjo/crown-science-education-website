@@ -1,39 +1,39 @@
 import { CrownMark } from "@/components/crown/crown-mark";
 import { cn } from "@/lib/utils";
 
-export type PanelTone = "petrol" | "mist" | "butter" | "ink";
+export type PanelTone = "teal" | "mist" | "butter" | "ink";
 
 /** Tones cycle across a row of course cards, as in the Stitch design. */
-export const PANEL_TONES: PanelTone[] = ["petrol", "mist", "butter", "ink"];
+export const PANEL_TONES: PanelTone[] = ["teal", "mist", "butter", "ink"];
 
 const tones: Record<PanelTone, { box: string; eyebrow: string; label: string; title: string; crown: string }> = {
-  petrol: {
-    box: "bg-petrol-soft",
-    eyebrow: "text-[#FFDDB2]",
-    label: "text-[#A9DFE3]",
-    title: "text-white",
-    crown: "text-[#EEB45B]",
+  teal: {
+    box: "bg-logo-teal",
+    eyebrow: "text-ink",
+    label: "text-ink",
+    title: "text-ink",
+    crown: "text-marigold",
   },
   mist: {
-    box: "border border-petrol/15 bg-mist",
-    eyebrow: "text-petrol",
-    label: "text-petrol",
+    box: "border border-ink/15 bg-mist",
+    eyebrow: "text-ink",
+    label: "text-ink",
     title: "text-ink",
-    crown: "text-[#D99B38]",
+    crown: "text-marigold",
   },
   butter: {
-    box: "border border-[#815500]/15 bg-butter",
-    eyebrow: "text-[#624000]",
-    label: "text-[#624000]",
+    box: "border border-ink/15 bg-butter",
+    eyebrow: "text-ink",
+    label: "text-ink",
     title: "text-ink",
-    crown: "text-[#B87D1E]",
+    crown: "text-ink",
   },
   ink: {
-    box: "bg-ink-soft",
+    box: "bg-ink",
     eyebrow: "text-marigold",
     label: "text-ink-faint",
-    title: "text-[#F4EFF2]",
-    crown: "text-[#EEB45B]",
+    title: "text-cream",
+    crown: "text-marigold",
   },
 };
 

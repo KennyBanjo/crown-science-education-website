@@ -168,7 +168,7 @@ export default function Home() {
             <h2 id="fees-heading" className="text-[clamp(2rem,4vw,3.25rem)]">Tuition &amp; fees</h2>
             <p className="max-w-md text-lg">Three live, 45-minute lessons each week. We can split them between Science and Maths.</p>
           </div>
-          <div className="grid gap-x-16 border-y border-petrol/40 md:grid-cols-2">
+          <div className="grid gap-x-16 border-y border-ink/25 md:grid-cols-2">
             {plans.map((plan) => (
               <article key={plan.name} className="border-ink/20 py-7 first:border-b md:row-span-3 md:grid md:grid-rows-subgrid md:first:border-0">
                 <div className="flex justify-between gap-4">
@@ -182,7 +182,7 @@ export default function Home() {
                   </p>
                 </div>
                 <p className="mt-5 text-balance text-lg font-medium">{plan.bestFor}</p>
-                <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-petrol">
+                <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-ink">
                   {plan.features.map((feature) => <li key={feature}>{feature}</li>)}
                 </ul>
               </article>
@@ -190,11 +190,11 @@ export default function Home() {
           </div>
           <div className="grid gap-5 py-7 lg:grid-cols-[24%_1fr]">
             <h3>Included in both</h3>
-            <ul className="grid list-disc gap-x-10 gap-y-2 pl-5 marker:text-petrol sm:grid-cols-2">
+            <ul className="grid list-disc gap-x-10 gap-y-2 pl-5 marker:text-ink sm:grid-cols-2">
               {includedInBoth.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </div>
-          <details className="border-t border-petrol/40 pt-2">
+          <details className="border-t border-ink/25 pt-2">
             <summary className="min-h-11 cursor-pointer py-3 font-medium">Independent support and waiting list</summary>
             <p className="max-w-2xl">For pupils who study at home, we provide a personalised plan, Crown booklets and guidance with work such as mock papers. {crown.independentSupportPrice}.</p>
             <Link href="/consultation" className="text-link">Join the waiting list <Arrow /></Link>
@@ -210,7 +210,7 @@ export default function Home() {
         <ol className="my-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
             <li key={step.title} className="grid grid-cols-[2rem_1fr] items-baseline gap-3 sm:block">
-              <span aria-hidden="true" className="font-display text-2xl text-petrol sm:mb-4 sm:block sm:border-b sm:border-line sm:pb-3">
+              <span aria-hidden="true" className="font-display text-2xl text-ink sm:mb-4 sm:block sm:border-b sm:border-line sm:pb-3">
                 {index + 1}.
               </span>
               <div>

@@ -20,11 +20,11 @@ export function BookingLink({ compact = false }: { compact?: boolean }) {
 export function Availability() {
   return (
     <Link
-      className="flex min-h-11 flex-wrap items-center justify-center gap-x-3 bg-petrol px-3 py-2 text-center text-[15px] text-cream hover:underline focus-visible:-outline-offset-4 focus-visible:outline-marigold"
+      className="flex min-h-11 flex-wrap items-center justify-center gap-x-3 bg-logo-teal px-3 py-2 text-center text-[15px] text-ink hover:underline focus-visible:-outline-offset-4"
       href="/consultation"
     >
       Next places open at February half term 2027.
-      <span className="hidden font-medium text-marigold underline sm:inline">Join the waiting list</span>
+      <span className="hidden font-medium underline sm:inline">Join the waiting list</span>
     </Link>
   );
 }

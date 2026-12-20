@@ -86,7 +86,7 @@ export function WorkbookCatalogue({ courses }: { courses: CatalogueCourse[] }) {
                       {course.cover}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[15px] font-medium text-petrol">{course.boardLine}</p>
+                      <p className="text-[15px] font-medium text-ink-muted">{course.boardLine}</p>
                       <h3 className="my-1 font-sans text-lg sm:text-xl font-medium group-hover:underline">{course.name}</h3>
                       <p className="text-[15px] text-ink-muted">{course.summary}</p>
                     </div>

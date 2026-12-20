@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { brand } from "@/lib/brand";
 import { ImageResponse } from "next/og";
 
 export const alt = "Crown Science Education: GCSE and IGCSE Science and Maths tuition, live online";
@@ -20,22 +21,22 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#FBF7F0",
+          background: brand.cream,
           padding: "64px 72px",
-          color: "#1C1B1D",
+          color: brand.ink,
         }}
       >
         <img src={logoSrc} width={183} height={110} alt="" />
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: 30, fontWeight: 600, color: "#124C50", letterSpacing: 1 }}>
+          <div style={{ fontSize: 30, fontWeight: 600, letterSpacing: 1 }}>
             Years 7–11 · GCSE & IGCSE
           </div>
           <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.1, maxWidth: 980 }}>
             Science and Maths tuition, taught live online.
           </div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 28, color: "#404849" }}>
-          <div style={{ width: 56, height: 8, borderRadius: 4, background: "#FEC167" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 28, color: brand.muted }}>
+          <div style={{ width: 56, height: 8, borderRadius: 4, background: brand.gold }} />
           crowneducation.co.uk
         </div>
       </div>

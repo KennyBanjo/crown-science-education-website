@@ -114,7 +114,7 @@ export function ConsultationIntakeForm({ onSubmit }: ConsultationIntakeFormProps
               className={cn(
                 'rounded-md border px-4 py-2 text-sm font-medium transition-all',
                 selectedYearGroup === year
-                  ? 'border-crown-gold-500 bg-crown-gold-50 text-crown-gold-700'
+                  ? 'border-ink bg-mist text-ink'
                   : 'border-foreground/20 text-foreground hover:border-foreground/40'
               )}
             >
@@ -140,7 +140,7 @@ export function ConsultationIntakeForm({ onSubmit }: ConsultationIntakeFormProps
               className={cn(
                 'rounded-md border px-4 py-3 text-sm font-medium transition-all',
                 selectedSubjects.includes(subject)
-                  ? 'border-crown-gold-500 bg-crown-gold-50 text-crown-gold-700'
+                  ? 'border-ink bg-mist text-ink'
                   : 'border-foreground/20 text-foreground hover:border-foreground/40'
               )}
             >
@@ -165,16 +165,11 @@ export function ConsultationIntakeForm({ onSubmit }: ConsultationIntakeFormProps
               className={cn(
                 'w-full rounded-md border px-4 py-3 text-left transition-all',
                 selectedGoal === goal.value
-                  ? 'border-crown-gold-500 bg-crown-gold-50'
+                  ? 'border-ink bg-mist'
                   : 'border-foreground/20 hover:border-foreground/40'
               )}
             >
-              <span
-                className={cn(
-                  'block text-sm font-medium',
-                  selectedGoal === goal.value ? 'text-crown-gold-700' : 'text-foreground'
-                )}
-              >
+              <span className="block text-sm font-medium text-foreground">
                 {goal.label}
               </span>
               <span className="mt-0.5 block text-xs text-muted-foreground">
@@ -199,7 +194,7 @@ export function ConsultationIntakeForm({ onSubmit }: ConsultationIntakeFormProps
           className={cn(
             'flex w-full rounded-md border border-foreground/20 bg-background px-3 py-2 text-sm',
             'placeholder:text-muted-foreground',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-400 focus-visible:ring-offset-2',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2',
             'disabled:cursor-not-allowed disabled:opacity-50',
             errors.notes && 'border-destructive focus-visible:ring-destructive'
           )}
