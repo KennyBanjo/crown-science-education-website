@@ -18,6 +18,42 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
+const plans = [
+  {
+    name: "Small group",
+    tag: "Momentum · up to five pupils",
+    price: "£250",
+    bestFor: "Best for pupils building consistency and confidence over time.",
+    features: [
+      "Three live lessons a week, 45 minutes each",
+      "No more than five pupils in a group",
+      "Taught by Taiwo, a qualified teacher with over 12 years’ experience",
+      "Strong recall through repetition and structure",
+    ],
+  },
+  {
+    name: "One-to-one",
+    tag: "Progress Accelerator · individual lessons",
+    price: "£495",
+    bestFor: "Best for pupils who need rapid improvement or exam-focused help.",
+    features: [
+      "Three live lessons a week, 45 minutes each",
+      "Fully personalised one-to-one teaching",
+      "Targeted work on the gaps the assessment finds",
+      "Focused exam preparation",
+    ],
+  },
+];
+
+const includedInBoth = [
+  "A three-month plan with a set review date",
+  "Teaching planned to your child’s exam board",
+  "A written report after every lesson",
+  "A half-termly progress report and a review each term",
+  "Daily homework, digital resources and walkthroughs in the family portal",
+  "Parent support Monday to Saturday",
+];
+
 const testimonials = [
   {
     quote:
@@ -114,19 +150,42 @@ export default function Home() {
           <p className="mt-5 max-w-sm text-lg">Three live, 45-minute lessons each week. We can split them between Science and Maths.</p>
         </div>
         <div>
-          <dl className="divide-y divide-line border-b border-line">
-            {[
-              ["Small group", "Momentum · Up to five pupils", "£250"],
-              ["One-to-one", "Progress Accelerator · Individual lessons", "£495"],
-            ].map(([name, summary, price]) => (
-              <div key={name} className="flex justify-between gap-5 py-5 text-xl font-medium first:pt-0">
-                <dt>{name}<span className="mt-1 block text-base font-normal text-ink-muted">{summary}</span></dt>
-                <dd className="shrink-0 text-right tabular-nums">{price}<span className="mt-1 block text-base font-normal text-ink-muted">per month</span></dd>
-              </div>
+          <div className="divide-y divide-line border-b border-line">
+            {plans.map((plan) => (
+              <article key={plan.name} className="py-6 first:pt-0">
+                <div className="flex justify-between gap-5 text-xl font-medium">
+                  <h3 className="font-sans text-xl font-medium">
+                    {plan.name}
+                    <span className="mt-1 block text-base font-normal text-ink-muted">{plan.tag}</span>
+                  </h3>
+                  <p className="shrink-0 text-right tabular-nums">
+                    {plan.price}
+                    <span className="mt-1 block text-base font-normal text-ink-muted">per month</span>
+                  </p>
+                </div>
+                <p className="mt-3 text-base text-ink-muted">{plan.bestFor}</p>
+                <ul className="mt-4 grid gap-x-8 gap-y-2 text-base sm:grid-cols-2">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex gap-3">
+                      <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-marigold" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </article>
             ))}
-          </dl>
-          <p className="mt-5 text-lg">Both programmes start with a three-month plan. You’ll receive a written report after every lesson, a half-termly progress report and a review each term.</p>
-          <p className="mt-4">Pupils have daily homework, digital resources and walkthroughs in the family portal. Parent support is available Monday to Saturday.</p>
+          </div>
+          <div className="mt-6">
+            <h3 className="font-sans text-lg font-medium">Included in both</h3>
+            <ul className="mt-3 grid gap-x-8 gap-y-2 text-base sm:grid-cols-2">
+              {includedInBoth.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-petrol" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
           <details className="mt-5 border-y border-line py-4">
             <summary className="cursor-pointer font-medium">Independent support and waiting list</summary>
             <p className="mt-3">For pupils who study at home, we provide a personalised plan, Crown booklets and guidance with work such as mock papers. {crown.independentSupportPrice}.</p>

@@ -436,7 +436,7 @@ export default function TermsPage() {
                 <div className="rounded-md border-2 border-primary/20 bg-primary/5 p-6 space-y-3 text-sm">
                   <div>
                     <p className="font-medium text-foreground">Email:</p>
-                    <a href="mailto:hello@crowneducation.co.uk" className="link-underline text-foreground">hello@crowneducation.co.uk</a>
+                    <a href="mailto:support@crowneducation.co.uk" className="link-underline text-foreground">support@crowneducation.co.uk</a>
                   </div>
                   <div>
                     <p className="font-medium text-foreground">Phone:</p>

@@ -4,7 +4,7 @@
  */
 export const crown = {
   siteUrl: "https://www.crowneducation.co.uk",
-  email: "hello@crowneducation.co.uk",
+  email: "support@crowneducation.co.uk",
   phone: "+44 7737 571541",
   phoneHref: "tel:+447737571541",
   portalUrl: "https://app.togeverapp.com/login?t=family",
