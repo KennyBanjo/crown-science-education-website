@@ -7,18 +7,18 @@ import { CROWN_DOTS, CROWN_PATH } from "./crown-mark";
 const pillars = [
   {
     label: "Diagnose",
-    working: "12 = 2 × a",
-    body: "I’d go back to this line. The pupil has set up the equation correctly. The mistake comes in the next step of their first attempt, when they multiply by two again to get 24.",
+    title: "Pinpoint the exact missing link",
+    body: "For example, a Year 10 student losing marks on GCSE Physics calculations often has an unseen gap in ratio or rearranging equations from Key Stage 3. The diagnostic assessment finds it before teaching begins.",
   },
   {
     label: "Rebuild",
-    working: "a = 12 ÷ 2 = 6 m/s²",
-    body: "I’d ask them to read the second line aloud. “Two lots of what make twelve?” Once they can tell me it’s six, we can put the division back into symbols.",
+    title: "Rebuild core understanding calmly",
+    body: "Instead of rushing past weak topics, we teach the underlying principle again, with guided pen-on-paper practice until it clicks.",
   },
   {
     label: "Master",
-    working: "2 × 6 = 12",
-    body: "I’d ask them to put six back into the original equation and check the answer. Then I’d give them a different equation to see if they can do it without a prompt.",
+    title: "Master exam-board precision",
+    body: "Every topic is paired with the mark-scheme language of your child’s exam board, so students learn how to turn understanding into full marks on six-mark and extended questions.",
   },
 ];
 
@@ -44,10 +44,24 @@ export function CrownPillars() {
 
   return (
     <section id="method" aria-labelledby={id} className="bg-ink py-10 text-cream md:py-14">
-      <div className="page-container grid items-center justify-between gap-y-6 lg:grid-cols-[37%_58%]">
-        <div className="flex items-center gap-3 sm:gap-5 lg:flex-col lg:items-start">
+      <div className="page-container grid items-center justify-between gap-y-8 lg:grid-cols-[42%_51%]">
+        <div className="space-y-4 text-[17px] md:text-lg">
+          <p className="text-base font-semibold text-marigold">The Crown Method</p>
+          <h2 id={id}>We don’t wait for <span className="whitespace-nowrap">Year 11</span> to find the gaps.</h2>
+          <p>
+            Some students need a plan. Some need structure at home. Some need
+            accountability. Some need support long before their GCSEs.{" "}
+            <strong className="font-semibold text-marigold">We find out which, and act early.</strong>
+          </p>
+          <p>
+            This is not casual tutoring. It is structured, exam-focused
+            Science and Maths teaching with clear standards, and formal
+            assessments every term.
+          </p>
+        </div>
+        <div>
           <svg aria-hidden="true" viewBox="-1 -4 66 50" fill="none"
-            className="-ml-1 w-16 shrink-0 text-marigold sm:w-20 lg:w-28">
+            className="mx-auto mb-5 w-20 text-marigold sm:w-24 lg:w-28">
             <path d={CROWN_PATH} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
             <path d="M12 42.5C24 41 40 41 52 42.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             {CROWN_DOTS.map((dot, index) => (
@@ -58,11 +72,6 @@ export function CrownPillars() {
                 )} />
             ))}
           </svg>
-          <h2 id={id} className="text-[clamp(1.5rem,6.8vw,2.5rem)] lg:text-[clamp(2rem,3.1vw,2.8rem)]">
-            The Crown Method
-          </h2>
-        </div>
-        <div>
           <div role="tablist" aria-label="Three points of the Crown Method" className="grid grid-cols-3">
             {pillars.map(({ label }, index) => (
               <button key={label} type="button" role="tab"
@@ -77,12 +86,12 @@ export function CrownPillars() {
           </div>
           {/* Keep all three panels in one grid cell so the tallest sets the height. */}
           <div className="mt-6 grid">
-            {pillars.map(({ label, working, body }, index) => (
+            {pillars.map(({ label, title, body }, index) => (
               <div key={label} role="tabpanel" id={`${id}-panel-${index}`}
                 aria-labelledby={`${id}-tab-${index}`} tabIndex={0}
                 className={cn("col-start-1 row-start-1 focus-visible:outline-marigold", index !== active && "invisible")}>
+                <h3 className="mb-2 font-sans text-lg font-semibold text-marigold md:text-xl">{title}</h3>
                 <p className="text-[17px] md:text-lg">{body}</p>
-                <p className="mt-4 font-display text-xl italic text-marigold md:text-2xl">{working}</p>
               </div>
             ))}
           </div>
