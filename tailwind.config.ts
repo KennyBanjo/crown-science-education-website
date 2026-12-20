@@ -23,6 +23,7 @@ const config: Config = {
         butter: brand.butter,
         marigold: brand.gold,
         "logo-teal": brand.teal,
+        banner: brand.banner,
         ink: {
           DEFAULT: brand.ink,
           soft: brand.soft,

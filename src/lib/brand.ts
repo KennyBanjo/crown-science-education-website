@@ -4,6 +4,7 @@ export const brand = {
   ink: "#1E1E1F",
   teal: "#8DBBC0",
   gold: "#EEB45B",
+  banner: "#316365",
   soft: "#383839",
   muted: "#525253",
   faint: "#E8E8E9",
