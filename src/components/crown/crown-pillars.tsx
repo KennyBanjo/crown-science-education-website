@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "@/lib/utils";
 import { CROWN_DOTS, CROWN_PATH } from "./crown-mark";
+import { WaveDivider } from "./wave-divider";
 
 const pillars = [
   {
@@ -43,7 +44,8 @@ export function CrownPillars() {
   }
 
   return (
-    <section id="method" aria-labelledby={id} className="bg-ink py-10 text-cream md:py-14">
+    <section id="method" aria-labelledby={id} className="relative bg-ink py-10 text-cream md:py-14">
+      <WaveDivider />
       <div className="page-container grid items-center justify-between gap-y-8 lg:grid-cols-[42%_51%]">
         <div className="space-y-4 text-[17px] md:text-lg">
           <p className="text-base font-semibold text-marigold">The Crown Method</p>

@@ -8,6 +8,7 @@ import { CrownMark } from "@/components/crown/crown-mark";
 import { CrownPillars } from "@/components/crown/crown-pillars";
 import { DiagnosticExample } from "@/components/crown/diagnostic-example";
 import { StageExplorer } from "@/components/crown/stage-explorer";
+import { WaveDivider } from "@/components/crown/wave-divider";
 import { WorkbookDisplay } from "@/components/workbooks/workbook-display";
 import { editorialImages } from "@/lib/editorial-images";
 import { crown } from "@/lib/constants";
@@ -230,7 +231,8 @@ export default function Home() {
         <StageExplorer />
       </section>
 
-      <section id="reviews" className="bg-ink py-12 text-cream md:py-16" aria-labelledby="reviews-heading">
+      <section id="reviews" className="relative bg-ink py-12 text-cream md:py-16" aria-labelledby="reviews-heading">
+        <WaveDivider mirrored />
         <div className="page-container">
           <div className="grid items-center justify-between gap-y-6 md:grid-cols-[56%_38%]">
             <div>
