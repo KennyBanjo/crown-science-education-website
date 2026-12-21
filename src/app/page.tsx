@@ -111,7 +111,8 @@ const testimonials = [
 ];
 
 export default function Home() {
-  const [featured, ...otherTestimonials] = testimonials;
+  // Featured quote, one beside it, and the rest in an even two-column grid.
+  const [featured, secondQuote, ...gridQuotes] = testimonials;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(organizationJsonLd)} />
@@ -245,13 +246,14 @@ export default function Home() {
                 <figcaption className="mt-5 text-base text-mist">{featured.who}</figcaption>
               </figure>
             </div>
-            <Image src={editorialImages.teaching.src} alt={editorialImages.teaching.alt}
-              width={800} height={680} className="aspect-[4/3] w-full object-cover"
-              sizes="(min-width: 768px) 35vw, 90vw" />
+            <figure className="border-t border-line/40 pt-5 md:border-l md:border-t-0 md:pl-10 md:pt-0">
+              <blockquote className="text-[19px] leading-relaxed">“{secondQuote.quote}”</blockquote>
+              <figcaption className="mt-3 text-[15px] font-medium text-marigold">{secondQuote.who}</figcaption>
+            </figure>
           </div>
           <div className="mt-9 grid gap-x-14 gap-y-6 md:grid-cols-2">
-            {otherTestimonials.map(({ quote, who }) => (
-              <figure key={quote} className="border-t border-line/40 pt-5 md:last:odd:col-span-2 md:last:odd:grid md:last:odd:grid-cols-[1fr_auto] md:last:odd:items-baseline md:last:odd:gap-14">
+            {gridQuotes.map(({ quote, who }) => (
+              <figure key={quote} className="border-t border-line/40 pt-5">
                 <blockquote className="max-w-[68ch] text-[17px] leading-relaxed">“{quote}”</blockquote>
                 <figcaption className="mt-3 text-[15px] font-medium text-marigold">{who}</figcaption>
               </figure>
