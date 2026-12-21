@@ -1,156 +1,70 @@
 "use client";
 
-import * as React from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { SectionLink } from "@/components/layout/section-link";
+import { usePathname } from "next/navigation";
+import { useRef, useState } from "react";
+import { crown } from "@/lib/constants";
+import { Arrow } from "@/components/crown/arrow";
+import { Availability, BookingLink } from "@/components/crown/booking-link";
 
-const navigation = [
-  { name: "Approach", href: "/#method" },
-  { name: "Stages", href: "/#journey" },
-  { name: "Progress", href: "/#progress" },
-  { name: "Tutor", href: "/#tutor" },
-  { name: "Testimonials", href: "/#testimonials" },
-  { name: "Pricing", href: "/#pricing" },
-  { name: "Blog", href: "/blog" },
+const links = [
+  { label: "Tuition & fees", href: "/#programmes" },
+  { label: "Workbooks", href: "/workbooks" },
+  { label: "Meet Taiwo", href: "/#about-taiwo" },
+  { label: "Courses", href: "/#courses", mobile: true },
+  { label: "Reviews", href: "/#reviews", mobile: true },
 ];
 
 export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
-  const [scrolled, setScrolled] = React.useState(false);
-  const reduceMotion = useReducedMotion();
-
-  const menuMotion = {
-    initial: { opacity: 0, y: reduceMotion ? 0 : 8 },
-    animate: { opacity: 1, y: 0 },
-    exit: { opacity: 0, y: reduceMotion ? 0 : 6 },
-  };
-
-  React.useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 16);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  React.useEffect(() => {
-    if (!mobileMenuOpen) {
-      document.body.style.overflow = "";
-      return;
-    }
-
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-    };
-  }, [mobileMenuOpen]);
+  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
+  const path = usePathname();
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 z-50 w-full transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        scrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-foreground/[0.06] shadow-[0_1px_3px_rgba(120,80,40,0.04)]"
-          : "bg-transparent"
-      )}
-    >
-      <nav className="page-container">
-        <div className="flex h-20 items-center justify-between">
-          <div className="flex items-center">
-            <Link href="/" className="flex items-center">
-              <Image
-                src="/images/Website%20logo.png"
-                alt="Crown Science Education"
-                width={220}
-                height={132}
-                className="h-12 w-auto"
-                priority
-              />
-            </Link>
-          </div>
-
-          <div className="hidden md:flex md:items-center md:space-x-8">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="link-underline text-sm text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </div>
-
-          <div className="hidden md:flex md:items-center md:space-x-6">
-            <Button size="sm" variant="outline" asChild>
-              <Link href="/consultation">Book a consultation</Link>
-            </Button>
-            <Link
-              href="https://app.togeverapp.com/login?t=family"
-              className="link-underline text-sm text-muted-foreground hover:text-foreground"
-            >
-              Portal login
-            </Link>
-          </div>
-
-          <div className="flex md:hidden">
-            <button
-              type="button"
-              className="inline-flex items-center justify-center rounded-md p-2 text-foreground hover:bg-foreground/5 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-ring"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
-              <span className="sr-only">Open main menu</span>
-              {mobileMenuOpen ? (
-                <X className="h-6 w-6" aria-hidden="true" />
-              ) : (
-                <Menu className="h-6 w-6" aria-hidden="true" />
-              )}
-            </button>
-          </div>
+    <header className="relative z-40">
+      <Availability />
+      <nav
+        aria-label="Main"
+        className="page-container relative flex h-[76px] items-center justify-between gap-2 border-b border-ink lg:h-24"
+        onKeyDown={(event) => {
+          if (open && event.key === "Escape") {
+            setOpen(false);
+            menu.current?.focus();
+          }
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        }}
+        onClick={(event) => {
+          if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
+        }}
+      >
+        <Link href="/" className="flex min-h-11 items-center">
+          <Image src="/images/crown-logo.png" width={1660} height={1000}
+            alt="Crown Science Education" priority className="w-[88px] lg:w-[106px]" />
+        </Link>
+        <button type="button" ref={menu} aria-controls="menu" aria-expanded={open}
+          onClick={() => setOpen(!open)} className="order-last flex min-h-11 min-w-11 items-center justify-end gap-2 text-[15px] font-medium lg:hidden">
+          <span className="max-[350px]:sr-only">{open ? "Close" : "Menu"}</span>
+          <svg width="18" height="14" aria-hidden="true">
+            <path d={open ? "M3 1l12 12M3 13L15 1" : "M0 3H18M0 11H18"} stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+        </button>
+        <div id="menu" className={`${open ? "grid" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-120px)] overflow-auto border-b border-ink bg-cream py-3 font-medium focus-within:[&_a]:-outline-offset-2 lg:static lg:flex lg:max-h-none lg:flex-1 lg:items-center lg:gap-7 lg:overflow-visible lg:border-0 lg:py-0 lg:pl-12 lg:pr-4 xl:gap-10 xl:pl-24`}>
+          {links.map(({ href, label, mobile }) => (
+            <SectionLink key={href} href={href}
+              aria-current={path === href ? "page" : undefined}
+              className={`py-3 hover:underline aria-[current=page]:underline ${mobile ? "lg:hidden" : ""}`}>
+              {label}
+            </SectionLink>
+          ))}
+          <a className="inline-flex items-center gap-2 py-3 hover:underline lg:ml-auto" href={crown.portalUrl}>
+            Family login <Arrow className="-rotate-45" />
+          </a>
         </div>
-
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              className="md:hidden fixed inset-x-0 top-20 bottom-0 z-40 border-t border-border bg-background shadow-sm"
-              initial={menuMotion.initial}
-              animate={menuMotion.animate}
-              exit={menuMotion.exit}
-              transition={{ duration: reduceMotion ? 0.01 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div className="page-container h-full space-y-2 overflow-y-auto py-6">
-                {navigation.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className="link-underline block px-1 py-2 text-base text-muted-foreground hover:text-foreground"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-                <div className="mt-4 space-y-2">
-                  <Button className="w-full" variant="outline" asChild>
-                    <Link href="/consultation">Book a consultation</Link>
-                  </Button>
-                  <Link
-                    href="https://app.togeverapp.com/login?t=family"
-                    className="link-underline block text-center text-sm text-muted-foreground hover:text-foreground"
-                  >
-                    Portal login
-                  </Link>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <BookingLink compact />
       </nav>
     </header>
   );

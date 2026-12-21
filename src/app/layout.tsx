@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Libre_Baskerville, Outfit } from "next/font/google";
+import { SectionNavigation } from "@/components/layout/section-link";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CookieConsentProvider } from "@/lib/consent/use-cookie-consent";
@@ -7,6 +8,7 @@ import { CookieConsentBanner } from "@/components/consent/cookie-consent-banner"
 import { GoogleAnalytics } from "@/components/consent/google-analytics";
 import { WhatsAppWidget } from "@/components/whatsapp-widget";
 import "./globals.css";
+import { MotionProvider } from "@/components/motion/motion-kit";
 
 const libreBaskerville = Libre_Baskerville({
   subsets: ["latin"],
@@ -22,35 +24,28 @@ const outfit = Outfit({
   display: "swap",
 });
 
+const SITE_TITLE = "GCSE & IGCSE Science and Maths Tuition Online | Crown Science Education";
+const SITE_DESCRIPTION =
+  "Diagnostic-led GCSE and IGCSE Science and Maths tuition for Years 7–11. Small groups and one-to-one, taught live online across the UK by an experienced qualified teacher.";
+
 export const metadata: Metadata = {
-  title: "Crown Science Education | Premium UK Science Tutoring",
-  description:
-    "A premium UK science tutoring practice led by a single tutor for Year 7 to GCSE. Calm, structured teaching that builds confidence, depth, and exam readiness.",
+  metadataBase: new URL("https://www.crowneducation.co.uk"),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   keywords:
-    "science tutoring, GCSE science, Year 7 science, Year 8 science, Year 9 science, UK tutors, private tutoring",
+    "science tutoring, GCSE science, IGCSE science, Year 7 science, Year 8 science, Year 9 science, GCSE Maths tuition, IGCSE Maths, GCSE Maths tutor online, UK tutors, private tutoring",
   authors: [{ name: "Crown Science Education" }],
   openGraph: {
-    title: "Crown Science Education | Premium UK Science Tutoring",
-    description:
-      "Structured, academic science tutoring for Year 7 to GCSE, led by a single tutor and delivered with clarity and care.",
-    url: "https://crownscience.edu",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     siteName: "Crown Science Education",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-      },
-    ],
     locale: "en_GB",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Crown Science Education",
-    description:
-      "Premium UK science tutoring for Year 7 to GCSE with calm, structured teaching led by a single tutor.",
-    images: ["/twitter-image.png"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   icons: {
     icon: "/images/favicon.png",
@@ -76,6 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
+      data-scroll-behavior="smooth"
       className={`${outfit.variable} ${libreBaskerville.variable}`}
     >
       <body className="font-sans antialiased">
@@ -85,13 +81,17 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <CookieConsentProvider>
-          <GoogleAnalytics />
-          <Header />
-          <main id="main-content" className="pt-24">{children}</main>
-          <Footer />
-          <CookieConsentBanner />
-        </CookieConsentProvider>
+        <MotionProvider>
+          <CookieConsentProvider>
+            <GoogleAnalytics />
+            <SectionNavigation>
+              <Header />
+              <main id="main-content">{children}</main>
+              <Footer />
+            </SectionNavigation>
+            <CookieConsentBanner />
+          </CookieConsentProvider>
+        </MotionProvider>
         <WhatsAppWidget />
       </body>
     </html>

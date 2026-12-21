@@ -4,9 +4,9 @@ import type { MDXComponents } from "mdx/types";
 
 function Callout({ children, type = "info" }: { children: React.ReactNode; type?: "info" | "tip" | "warning" }) {
   const styles = {
-    info: "border-crown-gold-300 bg-crown-gold-50/50",
-    tip: "border-crown-teal-300 bg-crown-teal-50/50",
-    warning: "border-amber-300 bg-amber-50/50",
+    info: "border-marigold bg-butter/50",
+    tip: "border-logo-teal bg-mist/50",
+    warning: "border-ink bg-butter",
   };
 
   const labels = {

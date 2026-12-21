@@ -1,15 +1,18 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Safeguarding Policy | Crown Science Education",
-  description: "Safeguarding Policy for Crown Science Education - Our commitment to the safety, welfare, and protection of all students.",
-};
+  description:
+    "Safeguarding Policy for Crown Science Education - Our commitment to the safety, welfare, and protection of all students.",
+  path: "/safeguarding",
+});
 
 export default function SafeguardingPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <div className="policy min-h-screen bg-background">
       {/* Hero section */}
       <section className="border-b border-border bg-gradient-to-b from-muted/30 to-background">
         <div className="page-container py-16 sm:py-20">
@@ -442,6 +445,6 @@ export default function SafeguardingPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

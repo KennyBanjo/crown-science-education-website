@@ -1,78 +1,67 @@
-'use client';
+import type { Metadata } from "next";
+import { SectionLink } from "@/components/layout/section-link";
+import { pageMetadata } from "@/lib/seo";
+import { TogeverBookingWidget } from "@/components/forms/togever-booking-widget";
+import { Arrow } from "@/components/crown/arrow";
+import { crown } from "@/lib/constants";
 
-import { useEffect } from 'react';
-import { Reveal } from '@/components/motion/reveal';
+export const metadata: Metadata = pageMetadata({
+  title: "Book a consultation | Crown Science Education",
+  description:
+    "Start with a free 25-minute call about your child’s progress and goals, followed by a diagnostic assessment in Science, Maths or both.",
+  path: "/consultation",
+});
 
-const WIDGET_URL = process.env.NEXT_PUBLIC_TOGEVER_WIDGET_URL || 'http://localhost:3000';
+const assessments = [
+  ["Science", "Biology, Chemistry and Physics", "£150"],
+  ["Maths", "Two Maths papers", "£150"],
+  ["Science and Maths", "All three sciences and Maths · save £50", "£250"],
+];
 
 export default function ConsultationPage() {
-  useEffect(() => {
-    // Auto-resize iframe based on content
-    const handleMessage = (e: MessageEvent) => {
-      if (e.data && e.data.type === 'togever-booking-resize') {
-        const iframe = document.getElementById('togever-booking-iframe') as HTMLIFrameElement;
-        if (iframe) {
-          iframe.style.height = e.data.height + 'px';
-        }
-      }
-    };
-
-    // Update iframe src with parent domain
-    const iframe = document.getElementById('togever-booking-iframe') as HTMLIFrameElement;
-    if (iframe && typeof window !== 'undefined') {
-      const parentDomain = window.location.hostname;
-      const url = new URL(iframe.src);
-      url.searchParams.set('parentDomain', parentDomain);
-      iframe.src = url.toString();
-    }
-
-    window.addEventListener('message', handleMessage);
-    return () => window.removeEventListener('message', handleMessage);
-  }, []);
-
   return (
-    <main className="min-h-screen bg-background">
-      {/* Hero section */}
-      <section className="border-b border-foreground/10 bg-gradient-to-b from-crown-gold-50/50 to-background">
-        <div className="mx-auto max-w-2xl px-6 py-16 text-center sm:py-20">
-          <Reveal>
-            <p className="text-sm font-medium tracking-wide text-crown-gold-600">
-              Free consultation
-            </p>
-          </Reveal>
-          <Reveal>
-            <h1 className="mt-4 font-serif text-3xl font-light tracking-tight text-foreground sm:text-4xl">
-              Book Your Discovery Call
-            </h1>
-          </Reveal>
-          <Reveal>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Share a few details about your child, and we&apos;ll match you with the perfect time for a 25-minute conversation.
-            </p>
-          </Reveal>
+    <div className="page-container">
+      <section id="book" className="grid items-start gap-8 py-10 md:py-16 lg:grid-cols-[38%_57%] lg:justify-between lg:gap-0">
+        <div>
+          <p className="eyebrow">Consultation with Taiwo</p>
+          <h1 className="my-6 md:text-[clamp(2.7rem,4vw,3.75rem)]">Book a free 25‑minute call</h1>
+          <p className="lead">Choose a time to talk about your child’s progress, the subjects they’re taking and where they need help. There’s no obligation to enrol.</p>
+          <p className="mt-6">If you’d like to continue, the next step is a hand-marked assessment from £150.</p>
+          <SectionLink href="#diagnostic" className="text-link">See assessment fees <Arrow className="rotate-90" /></SectionLink>
+          <div className="mt-6 space-y-1 border-t border-line pt-5">
+            <p className="font-medium">Prefer to get in touch directly?</p>
+            <a href={crown.phoneHref} className="flex min-h-11 w-fit items-center hover:underline">{crown.phone}</a>
+            <a href={`mailto:${crown.email}`} className="flex min-h-11 w-fit items-center hover:underline">{crown.email}</a>
+          </div>
+        </div>
+        <TogeverBookingWidget />
+      </section>
+      <section id="diagnostic" className="chapter">
+        <h2>Diagnostic assessments</h2>
+        <div>
+          <p className="mb-6 text-lg">We agree which papers your child will sit on the call. Payment is due after the consultation.</p>
+          <dl className="divide-y divide-line border-y border-line">
+            {assessments.map(([name, detail, price]) => (
+              <div key={name} className="flex justify-between gap-4 py-5 text-xl font-medium">
+                <dt>{name}<span className="block text-base font-normal text-ink-muted">{detail}</span></dt>
+                <dd>{price}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6 text-lg">Your child writes their answers by hand at home. A qualified teacher marks the papers by hand and returns them with full mark schemes and a written report on strengths and areas to work on.</p>
         </div>
       </section>
-
-      {/* Widget section */}
-      <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-2xl px-6">
-          <Reveal>
-            <iframe
-              id="togever-booking-iframe"
-              src={`${WIDGET_URL}/book?embed=true`}
-              width="100%"
-              frameBorder="0"
-              scrolling="no"
-              referrerPolicy="strict-origin-when-cross-origin"
-              style={{
-                border: 'none',
-                minHeight: '600px',
-                overflow: 'hidden',
-              }}
-            />
-          </Reveal>
+      <section className="chapter">
+        <h2>Discussing the results</h2>
+        <div className="space-y-5 text-lg">
+          <p>You and your child meet with Taiwo to go through the work. She’ll explain where your child lost marks, how that connects to their schoolwork and whether a small group, one-to-one lessons or independent support would suit them best.</p>
+          <p>You’ll agree a timetable around school, a three-month plan and a review date.</p>
+          <div className="flex flex-wrap gap-x-8">
+            <SectionLink href="#book" className="text-link">Choose a time <Arrow className="-rotate-90" /></SectionLink>
+            <SectionLink href="/#programmes" className="text-link">Tuition fees <Arrow /></SectionLink>
+          </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

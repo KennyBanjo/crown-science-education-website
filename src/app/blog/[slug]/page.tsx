@@ -1,11 +1,11 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft } from "lucide-react";
-import { Reveal } from "@/components/motion/reveal";
-import { Button } from "@/components/ui/button";
+import { BookingLink } from "@/components/crown/booking-link";
 import { BlogCard } from "@/components/blog/blog-card";
 import { mdxComponents } from "@/components/blog/mdx-components";
 import { getAllSlugs, getPostBySlug, getAllPosts } from "@/lib/blog";
@@ -23,26 +23,14 @@ export async function generateMetadata({
   const post = getPostBySlug(slug);
   if (!post) return {};
 
-  return {
+  // Post images are SVG, which social sites don't show, so shares use the site card image.
+  const base = pageMetadata({
     title: `${post.title} | Crown Science Education`,
     description: post.description,
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      url: `https://crownscience.edu/blog/${slug}`,
-      siteName: "Crown Science Education",
-      images: [{ url: post.image, width: 1200, height: 630 }],
-      locale: "en_GB",
-      type: "article",
-      publishedTime: post.date,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.description,
-      images: [post.image],
-    },
-  };
+    path: `/blog/${slug}`,
+    type: "article",
+  });
+  return { ...base, openGraph: { ...base.openGraph, type: "article", publishedTime: post.date } };
 }
 
 export default async function BlogPostPage({
@@ -72,7 +60,7 @@ export default async function BlogPostPage({
     publisher: {
       "@type": "Organization",
       name: "Crown Science Education",
-      url: "https://crownscience.edu",
+      url: "https://www.crowneducation.co.uk",
     },
   };
 
@@ -85,39 +73,31 @@ export default async function BlogPostPage({
 
       <article className="min-h-screen bg-background">
         {/* Hero */}
-        <section className="border-b border-border bg-gradient-to-b from-crown-gold-50/50 to-background">
-          <div className="page-container py-16 sm:py-20">
-            <Reveal>
-              <Link
-                href="/blog"
-                className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                Back to blog
-              </Link>
-            </Reveal>
-            <Reveal>
-              <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                <span className="inline-block rounded-full bg-crown-gold-50 px-3 py-1 text-xs font-medium text-crown-gold-700">
-                  {post.category}
-                </span>
-                <time dateTime={post.date}>
-                  {new Date(post.date).toLocaleDateString("en-GB", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  })}
-                </time>
-                <span aria-hidden="true">&middot;</span>
-                <span>{post.readingTime}</span>
-              </div>
-            </Reveal>
-            <Reveal>
-              <h1 className="mt-4 max-w-3xl">{post.title}</h1>
-            </Reveal>
-            <Reveal>
-              <p className="lead mt-4 max-w-2xl">{post.description}</p>
-            </Reveal>
+        <section className="border-b border-line">
+          <div className="page-container max-w-3xl py-12 md:py-16">
+            <Link
+              href="/blog"
+              className="inline-flex min-h-11 items-center gap-1.5 text-[15px] text-ink-muted hover:text-foreground transition-colors"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to blog
+            </Link>
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-[15px] text-ink-muted">
+              <span className="font-semibold text-ink">
+                {post.category}
+              </span>
+              <time dateTime={post.date}>
+                {new Date(post.date).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </time>
+              <span aria-hidden="true">&middot;</span>
+              <span>{post.readingTime}</span>
+            </div>
+            <h1 className="mt-4 max-w-3xl">{post.title}</h1>
+            <p className="lead mt-4 max-w-2xl">{post.description}</p>
           </div>
         </section>
 
@@ -134,42 +114,18 @@ export default async function BlogPostPage({
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="border-t border-border bg-gradient-to-b from-crown-gold-50/30 to-background">
-          <div className="page-container section text-center">
-            <Reveal>
-              <h2 className="text-2xl sm:text-3xl">
-                Ready to take the next step?
-              </h2>
-            </Reveal>
-            <Reveal>
-              <p className="lead mx-auto mt-3 max-w-xl">
-                Book a free consultation to discuss your child&apos;s science
-                learning goals and how Crown can help.
-              </p>
-            </Reveal>
-            <Reveal>
-              <Button size="lg" className="mt-6" asChild>
-                <Link href="/consultation">Book a consultation</Link>
-              </Button>
-            </Reveal>
+        <section className="page-container chapter items-center">
+          <h2>Talk to Taiwo</h2>
+          <div>
+            <p className="mb-5 text-lg">Discuss your child’s Science and Maths in a free consultation. If you’d like to continue, the next step is a paid assessment.</p>
+            <BookingLink />
           </div>
         </section>
-
-        {/* Related posts */}
         {related.length > 0 && (
-          <section className="border-t border-border">
-            <div className="page-container section">
-              <Reveal>
-                <h2 className="text-2xl">Related articles</h2>
-              </Reveal>
-              <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {related.map((p) => (
-                  <Reveal key={p.slug}>
-                    <BlogCard post={p} />
-                  </Reveal>
-                ))}
-              </div>
+          <section className="page-container border-t border-ink py-12">
+            <h2>Related articles</h2>
+            <div className="divide-y divide-line">
+              {related.map((p) => <BlogCard key={p.slug} post={p} />)}
             </div>
           </section>
         )}

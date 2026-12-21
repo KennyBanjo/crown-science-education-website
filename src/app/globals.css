@@ -4,58 +4,55 @@
 
 @layer base {
   :root {
-    --background: 35 33% 97%;
-    --foreground: 24 18% 12%;
-    --muted: 35 21% 92%;
-    --muted-foreground: 24 12% 38%;
-    --popover: 35 33% 97%;
-    --popover-foreground: 24 18% 12%;
-    --card: 35 33% 97%;
-    --card-foreground: 24 18% 12%;
-    --border: 30 14% 84%;
-    --input: 30 14% 84%;
-    --primary: 33 87% 55%;
-    --primary-foreground: 24 18% 12%;
-    --secondary: 24 12% 20%;
-    --secondary-foreground: 35 33% 97%;
-    --accent: 35 24% 93%;
-    --accent-foreground: 24 18% 12%;
-    --destructive: 0 70% 45%;
-    --destructive-foreground: 35 33% 97%;
-    --ring: 33 87% 55%;
+    --background: theme("brandRgb.cream");
+    --foreground: theme("brandRgb.ink");
+    --muted: theme("brandRgb.mist");
+    --muted-foreground: theme("brandRgb.muted");
+    --popover: 255 255 255;
+    --popover-foreground: var(--foreground);
+    --card: 255 255 255;
+    --card-foreground: var(--foreground);
+    --border: theme("brandRgb.line");
+    --input: var(--border);
+    --primary: theme("brandRgb.gold");
+    --primary-foreground: var(--foreground);
+    --secondary: theme("brandRgb.teal");
+    --secondary-foreground: var(--foreground);
+    --accent: var(--muted);
+    --accent-foreground: var(--foreground);
+    --destructive: 0 75% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: var(--foreground);
     --radius: 0.5rem;
     --page-gutter: clamp(1.5rem, 5vw, 4rem);
     --section-space: clamp(3rem, 8vw, 6.5rem);
     --section-space-tight: clamp(2rem, 6vw, 4rem);
-    --crown-gold: #f59332;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --primary: 33 87% 57%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 170 64% 51%;
-    --secondary-foreground: 0 0% 100%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
+    --background: theme("brandRgb.ink");
+    --foreground: theme("brandRgb.cream");
+    --muted: theme("brandRgb.soft");
+    --muted-foreground: 166 166 169;
+    --popover: theme("brandRgb.ink");
+    --popover-foreground: theme("brandRgb.cream");
+    --card: theme("brandRgb.ink");
+    --card-foreground: theme("brandRgb.cream");
+    --border: theme("brandRgb.soft");
+    --input: theme("brandRgb.soft");
+    --primary-foreground: var(--background);
+    --secondary-foreground: var(--background);
+    --accent: theme("brandRgb.soft");
+    --accent-foreground: theme("brandRgb.cream");
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --ring: 33 87% 57%;
+    --ring: var(--primary);
   }
 }
 
 @layer base {
   * {
-    border-color: hsl(var(--border));
+    border-color: rgb(var(--border));
   }
 
   body {
@@ -63,14 +60,13 @@
     font-feature-settings: "liga" 1, "kern" 1;
   }
 
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    pointer-events: none;
-    opacity: 0.025;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  :focus-visible {
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 4px;
+  }
+
+  :is(section, div)[id] {
+    scroll-margin-top: 1.5rem;
   }
 
   html {
@@ -78,20 +74,19 @@
   }
 
   h1 {
-    @apply font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05];
-    letter-spacing: -0.035em;
+    @apply font-display text-[2.5rem] leading-[1.1] md:text-[3.875rem] md:leading-[1.1];
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
   h2 {
-    @apply font-display text-3xl sm:text-4xl leading-tight;
-    letter-spacing: -0.025em;
+    @apply font-display text-[1.75rem] leading-[1.2] md:text-[2.375rem] md:leading-[1.2];
+    letter-spacing: -0.005em;
     text-wrap: balance;
   }
 
   h3 {
     @apply font-display text-2xl leading-snug;
-    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
@@ -107,9 +102,29 @@
 
 @layer components {
   .page-container {
+    width: 90%;
+    max-width: 1240px;
     margin-inline: auto;
-    max-width: 72rem;
-    padding-inline: var(--page-gutter);
+  }
+
+  @media (min-width: 851px) {
+    .page-container { width: 88%; }
+  }
+
+  .chapter {
+    @apply grid items-start gap-6 border-t border-ink py-10 md:py-16 lg:grid-cols-[37%_58%] lg:justify-between lg:gap-0;
+  }
+
+  .chapter h2 {
+    font-size: clamp(1.875rem, 3.3vw, 2.875rem);
+  }
+
+  .text-link {
+    @apply inline-flex min-h-11 items-center gap-3 font-medium underline decoration-1 underline-offset-[6px] hover:decoration-2;
+  }
+
+  .filter-link {
+    @apply min-h-11 min-w-11 border-b-2 border-transparent text-[15px] font-medium text-ink-muted transition-colors hover:border-line hover:text-ink aria-pressed:border-ink aria-pressed:text-ink;
   }
 
   .section {
@@ -125,11 +140,16 @@
   }
 
   .eyebrow {
-    @apply text-xs tracking-[0.1em] text-muted-foreground font-medium;
+    @apply flex items-center gap-2.5 font-semibold text-ink;
+  }
+
+  .eyebrow:not(:has(svg))::before {
+    content: "";
+    @apply w-7 border-t-[3px] border-marigold;
   }
 
   .lead {
-    @apply text-lg text-muted-foreground;
+    @apply text-lg leading-[1.6] text-ink md:text-xl;
   }
 
   .link-underline {
@@ -154,30 +174,45 @@
     transform: scaleX(1);
   }
 
+  .policy {
+    overflow-wrap: anywhere;
+  }
+
+  .policy .text-sm {
+    @apply text-base;
+  }
+
+  .policy .text-xs {
+    @apply text-[15px];
+  }
+
+  .policy :is(a, button) {
+    @apply inline-flex min-h-11 items-center;
+  }
+
   .prose-crown {
-    --tw-prose-headings: hsl(var(--foreground));
-    --tw-prose-body: hsl(var(--muted-foreground));
-    --tw-prose-links: #be4110;
-    --tw-prose-bold: hsl(var(--foreground));
-    --tw-prose-counters: hsl(var(--muted-foreground));
-    --tw-prose-bullets: hsl(var(--border));
-    --tw-prose-hr: hsl(var(--border));
-    --tw-prose-quotes: hsl(var(--foreground));
-    --tw-prose-quote-borders: #f59332;
-    --tw-prose-code: hsl(var(--foreground));
-    --tw-prose-pre-code: hsl(var(--muted-foreground));
-    --tw-prose-pre-bg: hsl(var(--muted));
-    --tw-prose-th-borders: hsl(var(--border));
-    --tw-prose-td-borders: hsl(var(--border));
+    --tw-prose-headings: rgb(var(--foreground));
+    --tw-prose-body: rgb(var(--muted-foreground));
+    --tw-prose-links: rgb(var(--foreground));
+    --tw-prose-bold: rgb(var(--foreground));
+    --tw-prose-counters: rgb(var(--muted-foreground));
+    --tw-prose-bullets: rgb(var(--border));
+    --tw-prose-hr: rgb(var(--border));
+    --tw-prose-quotes: rgb(var(--foreground));
+    --tw-prose-quote-borders: theme("colors.marigold");
+    --tw-prose-code: rgb(var(--foreground));
+    --tw-prose-pre-code: rgb(var(--muted-foreground));
+    --tw-prose-pre-bg: rgb(var(--muted));
+    --tw-prose-th-borders: rgb(var(--border));
+    --tw-prose-td-borders: rgb(var(--border));
   }
 
   .prose-crown a {
-    text-decoration-color: #f59332;
-    transition: color 0.2s;
+    text-decoration-color: currentColor;
   }
 
   .prose-crown a:hover {
-    color: #f59332;
+    text-decoration-thickness: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -6,27 +6,25 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:shadow-[0_6px_12px_rgba(120,80,40,0.1)] active:scale-[0.98] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-none",
+  "inline-flex items-center justify-center rounded-[3px] text-center text-sm font-semibold ring-offset-background transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none",
   {
     variants: {
       variant: {
-        default:
-          "bg-crown-gold-400 text-slate-900 hover:bg-crown-gold-500",
-        secondary:
-          "bg-slate-900 text-white hover:bg-slate-800",
+        default: "gap-4 bg-ink text-white hover:bg-ink-soft [&_svg]:text-marigold",
+        secondary: "bg-ink text-cream hover:bg-ink-soft",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border border-foreground/30 text-foreground bg-transparent hover:bg-foreground/5",
-        ghost: "hover:bg-foreground/5",
+          "border border-ink text-ink bg-transparent hover:bg-ink hover:text-cream",
+        ghost: "hover:bg-ink/5",
         link: "text-foreground underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 px-3",
-        lg: "h-12 px-8 text-base",
+        default: "h-11 px-6",
+        sm: "h-10 px-5",
+        lg: "min-h-[3.25rem] px-5 text-base font-medium",
         xl: "h-14 px-10 text-lg",
-        icon: "h-10 w-10",
+        icon: "h-11 w-11",
       },
     },
     defaultVariants: {

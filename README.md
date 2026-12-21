@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Local workbook preview
+
+Run `npm run build` and then `npm run preview:local` with Node 20.6+ to serve the built site at [127.0.0.1:3014](http://127.0.0.1:3014/workbooks#not-sure). This command loads the ignored `.env.development.local` file at runtime. Set `RESEND_API_KEY`, `ORDER_EMAIL_FROM` and `ORDER_EMAIL_TO` there. Keep these settings server-side.
+
+**Submissions send real email** to the configured Crown mailbox and the parent. Use a test mailbox or mock delivery for automated tests. Hosted deployments use the variables configured in their own environment.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

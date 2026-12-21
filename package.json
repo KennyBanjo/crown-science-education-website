@@ -6,6 +6,7 @@
     "dev": "next dev --turbopack -p 3004",
     "build": "next build",
     "start": "next start -p 3004",
+    "preview:local": "node --env-file=.env.development.local ./node_modules/next/dist/bin/next start --hostname 127.0.0.1 -p 3014",
     "lint": "next lint"
   },
   "dependencies": {

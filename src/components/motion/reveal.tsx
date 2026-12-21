@@ -14,8 +14,8 @@ interface RevealProps {
 export function Reveal({ children, className }: RevealProps) {
   const reduceMotion = useReducedMotion();
 
-  const initial = reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 };
-  const whileInView = reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 };
+  const initial = { opacity: 0 };
+  const whileInView = { opacity: 1 };
 
   return (
     <motion.div
@@ -23,7 +23,7 @@ export function Reveal({ children, className }: RevealProps) {
       initial={initial}
       whileInView={whileInView}
       transition={{ duration: reduceMotion ? 0.01 : 0.55, ease: EASE }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: "some" }}
     >
       {children}
     </motion.div>

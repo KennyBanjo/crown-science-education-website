@@ -14,8 +14,8 @@ export function BookingConfirmation({ booking, parentEmail }: BookingConfirmatio
   return (
     <div className="text-center">
       {/* Success icon */}
-      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-        <CheckCircle className="h-8 w-8 text-green-600" />
+      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-mist">
+        <CheckCircle className="h-8 w-8 text-ink" />
       </div>
 
       {/* Heading */}
@@ -32,7 +32,7 @@ export function BookingConfirmation({ booking, parentEmail }: BookingConfirmatio
 
         <div className="space-y-4">
           <div className="flex items-start gap-3">
-            <Calendar className="mt-0.5 h-5 w-5 text-crown-gold-500" />
+            <Calendar className="mt-0.5 h-5 w-5 text-ink" />
             <div>
               <p className="text-sm font-medium text-foreground">Date</p>
               <p className="text-sm text-muted-foreground">{booking.consultationDate}</p>
@@ -40,7 +40,7 @@ export function BookingConfirmation({ booking, parentEmail }: BookingConfirmatio
           </div>
 
           <div className="flex items-start gap-3">
-            <Clock className="mt-0.5 h-5 w-5 text-crown-gold-500" />
+            <Clock className="mt-0.5 h-5 w-5 text-ink" />
             <div>
               <p className="text-sm font-medium text-foreground">Time</p>
               <p className="text-sm text-muted-foreground">
@@ -50,7 +50,7 @@ export function BookingConfirmation({ booking, parentEmail }: BookingConfirmatio
           </div>
 
           <div className="flex items-start gap-3">
-            <User className="mt-0.5 h-5 w-5 text-crown-gold-500" />
+            <User className="mt-0.5 h-5 w-5 text-ink" />
             <div>
               <p className="text-sm font-medium text-foreground">With</p>
               <p className="text-sm text-muted-foreground">{booking.tutorName}</p>
@@ -70,19 +70,19 @@ export function BookingConfirmation({ booking, parentEmail }: BookingConfirmatio
         <h3 className="mb-4 text-sm font-medium text-foreground">What to expect</h3>
         <ul className="space-y-2 text-sm text-muted-foreground">
           <li className="flex items-start gap-2">
-            <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-crown-gold-500" />
+            <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-marigold" />
             We&apos;ll discuss your child&apos;s current situation and goals
           </li>
           <li className="flex items-start gap-2">
-            <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-crown-gold-500" />
+            <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-marigold" />
             You&apos;ll learn about our tutoring approach and methodology
           </li>
           <li className="flex items-start gap-2">
-            <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-crown-gold-500" />
+            <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-marigold" />
             We&apos;ll answer any questions you have about our programmes
           </li>
           <li className="flex items-start gap-2">
-            <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-crown-gold-500" />
+            <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-marigold" />
             No obligation or pressure - just a friendly conversation
           </li>
         </ul>
