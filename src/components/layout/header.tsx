@@ -13,7 +13,7 @@ const links = [
   { label: "Tuition & fees", href: "/#programmes" },
   { label: "Workbooks", href: "/workbooks" },
   { label: "Meet Taiwo", href: "/#about-taiwo" },
-  { label: "Courses", href: "/#courses", mobile: true },
+  { label: "Year groups", href: "/#courses", mobile: true },
   { label: "Reviews", href: "/#reviews", mobile: true },
 ];
 

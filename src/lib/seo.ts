@@ -8,7 +8,7 @@ const SOCIAL_IMAGE_ALT = "Crown Science Education: GCSE and IGCSE Science and Ma
 interface PageMetadataInput {
   title: string;
   description: string;
-  /** Path from the site root, e.g. "/workbooks". */
+  /** Path from the site root, e.g. "/consultation". */
   path: string;
   type?: "website" | "article";
 }
@@ -50,7 +50,7 @@ export const organizationJsonLd = {
   logo: `${crown.siteUrl}/images/crown-logo.png`,
   image: `${crown.siteUrl}/opengraph-image`,
   description:
-    "Diagnostic-led GCSE and IGCSE Science and Maths tuition for Years 7 to 11, taught live online across the UK.",
+    "Online Science and Maths for Years 7 to 11, including one-to-one tuition, recorded lessons and live exam masterclasses.",
   email: crown.email,
   telephone: crown.phone,
   address: {

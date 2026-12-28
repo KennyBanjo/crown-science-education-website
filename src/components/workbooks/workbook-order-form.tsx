@@ -1,359 +1,176 @@
 "use client";
 
-import * as React from "react";
-import { Loader2 } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { submitWorkbookOrder, submitWorkbookRecommendation } from "@/app/workbooks/actions";
 import { Arrow } from "@/components/crown/arrow";
-import { AnimatedNumber, DrawnCheck, EASE, messageMotion } from "@/components/motion/motion-kit";
-import { submitWorkbookOrder } from "@/app/workbooks/actions";
-import { BUNDLE_PRICES, workbookTotal, type WorkbookCourse } from "@/lib/workbooks";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { maxQuantity, orderTotal, pounds, printPrices, products, topicQuantities, type TopicChoice, type Quantities } from "@/lib/workbooks/pricing";
 import { Field, FieldError, inputClass } from "./workbook-fields";
+import { WorkbookRecommendation } from "./workbook-recommendation";
 
-interface Props {
-  course: WorkbookCourse;
-  groups: { subject: string; topics: WorkbookCourse["topics"] }[];
+interface CourseSelection {
+  slug: string;
+  choices: TopicChoice[];
+  setLocked: (locked: boolean) => void;
+  clear: () => void;
 }
 
-const shortNumber = (n: string) => n.replace(/^[A-Za-z]+\s+/, "");
+export function WorkbookOrderForm({ course, children }: { course?: CourseSelection; children?: ReactNode }) {
+  const [asking, setAsking] = useState(false);
+  const [quickCounts, setCounts] = useState<Quantities>({ lessons: 0, units: 0, printed: 0 });
+  const counts = course ? topicQuantities(course.choices) : quickCounts;
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [pending, startTransition] = useTransition();
+  const [sent, setSent] = useState(false);
+  const confirmation = useRef<HTMLDivElement>(null);
+  const total = orderTotal(counts);
 
-export function WorkbookOrderForm({ course, groups }: Props) {
-  const [selected, setSelected] = React.useState<Set<string>>(new Set());
-  const [delivery, setDelivery] = React.useState<"collection" | "post">("collection");
-  const [pending, startTransition] = React.useTransition();
-  const [errors, setErrors] = React.useState<Record<string, string>>({});
-  const [formError, setFormError] = React.useState<string | null>(null);
-  const [done, setDone] = React.useState(false);
-  const doneRef = React.useRef<HTMLDivElement>(null);
+  // Open the enquiry form for direct links as well as on-page navigation.
+  useEffect(() => {
+    if (window.location.hash === "#not-sure") setAsking(true);
+  }, []);
 
-  const allIds = course.topics.map((t) => t.id);
-  const count = selected.size;
-  const total = workbookTotal(count);
-  const saving = count * BUNDLE_PRICES[1] - total;
-  const multiSubject = groups.length > 1;
-  const allOn = count === allIds.length;
-  const chosen = course.topics.filter((t) => selected.has(t.id));
+  useEffect(() => {
+    if (sent) {
+      confirmation.current?.focus({ preventScroll: true });
+      confirmation.current?.scrollIntoView({ block: "center" });
+    }
+  }, [sent]);
 
-  React.useEffect(() => {
-    if (done) doneRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-  }, [done]);
-
-  const toggle = (id: string) =>
-    setSelected((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-
-  const setMany = (ids: string[], on: boolean) =>
-    setSelected((prev) => {
-      const next = new Set(prev);
-      ids.forEach((id) => (on ? next.add(id) : next.delete(id)));
-      return next;
-    });
-
-  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    setFormError(null);
-    startTransition(async () => {
-      const result = await submitWorkbookOrder({
-        courseSlug: course.slug,
-        topicIds: Array.from(selected),
-        note: String(data.get("note") ?? ""),
-        fullName: String(data.get("fullName") ?? ""),
-        email: String(data.get("email") ?? ""),
-        phone: String(data.get("phone") ?? ""),
-        delivery,
-        address: String(data.get("address") ?? ""),
-        company: String(data.get("company") ?? ""),
-      });
-      if (result.success) {
-        setErrors({});
-        setDone(true);
-        return;
-      }
-      setErrors(result.fieldErrors ?? {});
-      setFormError(result.error);
-    });
-  };
-
-  if (done) {
-    return (
-      <motion.div
-        ref={doneRef}
-        className="mx-auto max-w-2xl space-y-4 rounded-sm bg-mist p-8 md:p-10"
-        role="status"
-        initial={{ opacity: 0, scale: 0.96, y: 8 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: EASE }}
-      >
-        <motion.span
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white"
-          initial={{ scale: 0.6 }}
-          animate={{ scale: 1 }}
-          transition={{ type: "spring", stiffness: 380, damping: 18, delay: 0.1 }}
-        >
-          <DrawnCheck className="h-5 w-5" />
-        </motion.span>
-        <h2 className="text-[1.75rem] leading-9 text-ink md:text-[1.75rem] md:leading-9">Thank you, your order request is in.</h2>
-        <p className="text-[17px] leading-[27px] text-ink-muted">
-          We&rsquo;ll be in touch shortly to confirm your workbooks
-          {delivery === "post" ? ", the postage cost" : ""} and how to pay. Nothing has been charged yet.
-        </p>
-      </motion.div>
-    );
+  function adjust(key: keyof Quantities, delta: number) {
+    setCounts((current) => ({ ...current, [key]: current[key] + delta }));
+    setErrors((current) => ({ ...current, quantities: "" }));
   }
 
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const value = (name: string) => String(data.get(name) ?? "");
+    const contact = { fullName: value("fullName"), email: value("email"), company: value("company") };
+    if (course && !asking && !course.choices.length) {
+      setErrors({ quantities: "Choose at least one topic to order." });
+      return;
+    }
+    course?.setLocked(true);
+    setErrors({});
+    startTransition(async () => {
+      let accepted = false;
+      try {
+        const result = asking
+          ? await submitWorkbookRecommendation({ ...contact, courseSlug: course?.slug, school: value("school"), difficulty: value("difficulty") })
+          : await submitWorkbookOrder({
+            ...contact, ...counts, details: value("details"), address: value("address"),
+            selection: course && { slug: course.slug, choices: course.choices },
+          });
+        if (result.success) {
+          accepted = true;
+          setSent(true);
+        } else if (result.fieldErrors) {
+          setErrors(result.fieldErrors);
+          const key = Object.keys(result.fieldErrors)[0];
+          const first = form.elements.namedItem(key === "quantities" ? "lessons" : key);
+          if (first instanceof HTMLElement) first.focus();
+        } else {
+          setErrors({ form: result.error });
+        }
+      } catch {
+        setErrors({ form: "We couldn’t confirm your request. Please try again." });
+      } finally {
+        if (!accepted) course?.setLocked(false);
+      }
+    });
+  }
+
+  if (sent) return (
+    <div ref={confirmation} tabIndex={-1} role="status" className="space-y-3 border-l-4 border-marigold bg-mist p-6">
+      <h3>{asking ? "Thank you for your enquiry." : "We’ve received your order request."}</h3>
+      <p>{asking ? "We’ll reply by email. You haven’t placed an order."
+        : `We’ll email you to confirm your order of ${pounds(total)}${counts.printed ? " plus postage at cost" : ""} and explain how to pay. Nothing has been charged.`}</p>
+      <button type="button" className="text-link" onClick={() => {
+        course?.setLocked(false);
+        if (!asking) course?.clear();
+        setAsking(false);
+        setCounts({ lessons: 0, units: 0, printed: 0 });
+        setSent(false);
+      }}>Start another request <Arrow /></button>
+    </div>
+  );
+
   return (
-    <form
-      onSubmit={onSubmit}
-      noValidate
-      className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10"
-      aria-describedby={formError ? "order-form-error" : undefined}
-    >
-      {/* Left: topic selection */}
-      <div className="space-y-5 lg:col-span-7">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="flex items-center gap-2.5 font-display text-[28px] leading-9 text-ink md:text-[28px] md:leading-9">
-            Choose your topics
-          </h2>
-          <button
-            type="button"
-            onClick={() => setMany(allIds, !allOn)}
-            className="min-h-11 shrink-0 rounded-full px-2 text-[15px] font-semibold text-ink underline-offset-4 hover:underline"
-          >
-            {allOn ? "Clear all" : `Select all ${allIds.length}`}
+    <form method="post" onSubmit={submit} aria-label="Booklets and lessons" className="min-w-0 space-y-4">
+      <div id="not-sure" tabIndex={-1} className="flex gap-6 border-b border-line"
+        onFocus={(event) => {
+          if (event.target === event.currentTarget && !pending) { setAsking(true); setErrors({}); }
+        }}>
+        {["Place an order", "Ask a question"].map((label, i) => (
+          <button key={label} type="button" disabled={pending} aria-pressed={asking === (i === 1)}
+            className="filter-link text-base" onClick={() => { setAsking(i === 1); setErrors({}); }}>
+            {label}
           </button>
-        </div>
-        <fieldset className="space-y-5 [&>legend+*]:mt-0" aria-describedby={errors.topicIds ? "topics-error" : undefined}>
-          <legend className="sr-only">Choose your topics</legend>
-
-          {groups.map((group) => {
-            const ids = group.topics.map((t) => t.id);
-            const groupOn = ids.every((id) => selected.has(id));
-            return (
-              <div key={group.subject} className="space-y-3.5">
-                {multiSubject && (
-                  <div className="flex items-center justify-between gap-3 pt-2">
-                    <p className="text-[17px] font-semibold text-ink">{group.subject}</p>
-                    <button
-                      type="button"
-                      onClick={() => setMany(ids, !groupOn)}
-                      className="min-h-11 rounded-full px-2 text-[15px] font-semibold text-ink underline-offset-4 hover:underline"
-                    >
-                      {groupOn ? `Clear ${group.subject}` : `Select all ${group.subject}`}
-                    </button>
-                  </div>
-                )}
-                <ul className="divide-y divide-line border-y border-line">
-                  {group.topics.map((topic) => {
-                    const checked = selected.has(topic.id);
-                    return (
-                      <li key={topic.id}>
-                        <label
-                          className={cn(
-                            "flex cursor-pointer items-start gap-4 px-2 py-4 transition-colors duration-200 active:scale-[0.995] motion-reduce:active:scale-100",
-                            checked ? "bg-mist" : "hover:bg-mist/40"
-                          )}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={checked}
-                            onChange={() => toggle(topic.id)}
-                            className="mt-1 h-5 w-5 shrink-0 rounded border-line text-ink focus:ring-ink"
-                          />
-                          <span className="min-w-0 flex-1 space-y-1.5">
-                            <span className="flex flex-wrap items-center gap-2.5">
-                              <span className="pr-1 py-0.5 text-[15px] font-semibold leading-[18px] text-ink tabular-nums">
-                                {shortNumber(topic.number)}
-                              </span>
-                              <span className="text-[19px] font-semibold leading-[26px] text-ink">{topic.name}</span>
-                              {topic.separateOnly && (
-                                <span className="rounded-sm bg-butter px-2.5 py-0.5 text-[15px] font-semibold text-ink">
-                                  Separate science only
-                                </span>
-                              )}
-                            </span>
-                            <span className="block text-base leading-6 text-ink">{topic.covers}</span>
-                          </span>
-                        </label>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            );
-          })}
-          <FieldError id="topics-error" message={errors.topicIds} />
-        </fieldset>
-        <div className="space-y-1">
-          <label htmlFor="note" className="block text-[15px] font-semibold text-ink">Order note (optional)</label>
-          <textarea id="note" name="note" rows={2} maxLength={1000} className={inputClass}
-            aria-invalid={!!errors.note} aria-describedby={errors.note ? "note-error" : undefined} />
-          <FieldError id="note-error" message={errors.note} />
-        </div>
+        ))}
       </div>
-
-      {/* Right: sticky order summary and details */}
-      <div className="lg:sticky lg:top-28 lg:col-span-5">
-        <div className="space-y-6 lg:border-l lg:border-line lg:pl-8">
-          <div className="space-y-2 rounded-sm bg-ink p-5 text-cream" aria-live="polite">
-            <div className="flex items-baseline justify-between gap-4">
-              <p className="text-[15px] text-ink-faint">
-                {count === 0 ? "No workbooks chosen yet" : `${count} ${count === 1 ? "workbook" : "workbooks"} selected`}
-              </p>
-              <p className="font-display text-[38px] font-bold leading-[46px] text-marigold">
-                <AnimatedNumber value={total} prefix="£" />
-              </p>
-            </div>
-            <p className="text-[15px] text-ink-faint">
-              £18 each · 2 for £34 · 3 for £48 · 4 for £60
-              <AnimatePresence initial={false}>
-                {saving > 0 && (
-                  <motion.span
-                    key={saving}
-                    className="ml-1.5 inline-block font-semibold text-marigold"
-                    initial={{ opacity: 0, scale: 0.85 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ type: "spring", stiffness: 420, damping: 22 }}
-                  >
-                    · you save £{saving}
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </p>
-            {chosen.length > 0 && (
-              <ul className="flex flex-wrap gap-1.5 pt-1" aria-label="Chosen topics">
-                <AnimatePresence initial={false} mode="popLayout">
-                  {chosen.map((topic) => (
-                    <motion.li
-                      key={topic.id}
-                      layout
-                      className="rounded-sm bg-white/10 px-2.5 py-0.5 text-[15px]"
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.8 }}
-                      transition={{ duration: 0.2, ease: EASE }}
-                    >
-                      {multiSubject ? `${topic.subject} ` : ""}
-                      {shortNumber(topic.number)} {topic.name}
-                    </motion.li>
-                  ))}
-                </AnimatePresence>
-              </ul>
-            )}
-          </div>
-
-          <fieldset className="space-y-2.5">
-            <legend className="mb-2.5 text-[15px] font-semibold text-ink">Delivery</legend>
-            {(
-              [
-                { value: "collection", label: "Free collection in Leeds", note: "We'll arrange a time with you." },
-                { value: "post", label: "Post to me", note: "Postage charged at cost." },
-              ] as const
-            ).map((option) => (
-              <label
-                key={option.value}
-                className={cn(
-                  "flex cursor-pointer items-start gap-3 rounded-sm border p-3.5 transition-colors duration-200",
-                  delivery === option.value ? "border-ink bg-mist/40" : "border-line bg-cream/40"
-                )}
-              >
-                <input
-                  type="radio"
-                  name="delivery"
-                  value={option.value}
-                  checked={delivery === option.value}
-                  onChange={() => setDelivery(option.value)}
-                  className="mt-1 h-4 w-4 text-ink focus:ring-ink"
-                />
-                <span>
-                  <span className="block text-[15px] font-semibold text-ink">{option.label}</span>
-                  <span className="block text-[15px] text-ink-muted">{option.note}</span>
-                </span>
-              </label>
+      <fieldset hidden={asking} disabled={asking || pending} className="min-w-0 space-y-4">
+        <legend className="sr-only">{course ? "Chosen topics and formats" : "Quantities"}</legend>
+        {course ? children : (
+          <div className="divide-y divide-line">
+            {products.map(({ key, name, price, detail }) => (
+              <div className="flex items-center justify-between gap-2 py-3 first:pt-0" key={key}>
+                <div>
+                  <label htmlFor={key} className="font-semibold">{name}</label>
+                  <span className="ml-2 tabular-nums">{pounds(price)}</span>
+                  <p className="text-[15px] text-ink-muted">{detail}</p>
+                </div>
+                <div className="flex shrink-0 items-center border border-line">
+                  <button type="button" aria-label={`Remove ${name}`} disabled={counts[key] === 0}
+                    className="min-h-11 min-w-11 text-xl hover:bg-mist disabled:text-line"
+                    onClick={() => adjust(key, -1)}>−</button>
+                  <input id={key} name={key} readOnly value={counts[key]} aria-describedby={errors.quantities ? "count-error" : undefined}
+                    className="w-7 border-none bg-transparent p-0 text-center tabular-nums" />
+                  <button type="button" aria-label={`Add ${name}`} disabled={counts[key] === maxQuantity}
+                    className="min-h-11 min-w-11 text-xl hover:bg-mist disabled:text-line"
+                    onClick={() => adjust(key, 1)}>+</button>
+                </div>
+              </div>
             ))}
-            <AnimatePresence initial={false}>
-            {delivery === "post" && (
-              <motion.div
-                key="address"
-                className="overflow-hidden"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.25, ease: EASE }}
-              >
-              <div className="space-y-1 pt-1">
-                <label htmlFor="address" className="block text-[15px] font-semibold text-ink">
-                  Postal address
-                </label>
-                <textarea
-                  id="address"
-                  name="address"
-                  rows={3}
-                  autoComplete="street-address"
-                  className={inputClass}
-                  aria-invalid={!!errors.address}
-                  aria-describedby={errors.address ? "address-error" : undefined}
-                />
-                <FieldError id="address-error" message={errors.address} />
-              </div>
-              </motion.div>
-            )}
-            </AnimatePresence>
-          </fieldset>
-
-          <div className="space-y-3.5">
-            <Field id="fullName" label="Parent/carer full name" autoComplete="name" required error={errors.fullName} />
-            <Field id="email" label="Email" type="email" autoComplete="email" required error={errors.email} />
-            <Field id="phone" label="Phone number" type="tel" autoComplete="tel" required error={errors.phone} />
-            {/* Honeypot: hidden from people, filled in by bots */}
-            <div className="hidden" aria-hidden="true">
-              <label htmlFor="company">Company</label>
-              <input id="company" name="company" tabIndex={-1} autoComplete="off" />
-            </div>
           </div>
-
-          <AnimatePresence initial={false}>
-            {formError && (
-              <motion.p
-                key={formError}
-                id="order-form-error"
-                role="alert"
-                className="rounded-sm bg-destructive/10 px-4 py-3.5 text-[15px] font-medium text-destructive"
-                {...messageMotion}
-              >
-                {errors.topicIds ?? formError}
-              </motion.p>
-            )}
-          </AnimatePresence>
-
-          <div className="space-y-3 pt-1">
-            <button
-              type="submit"
-              disabled={pending}
-              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-sm bg-ink px-3 py-3.5 text-base font-medium text-white transition-colors hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60"
-            >
-              {pending ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Sending your order
-                </>
-              ) : (
-                <>
-                  <span>Send order request</span>
-                  <Arrow />
-                </>
-              )}
-            </button>
-            <p className="text-center text-[15px] leading-5 text-ink-muted">
-              Nothing is charged now. We&rsquo;ll confirm your order{delivery === "post" ? ", postage" : ""} and how to pay by email.
-            </p>
-          </div>
+        )}
+        <p className="text-[15px] text-ink-muted">
+          Printed booklets · {printPrices.slice(1).map((p, i) => `${i + 1} for ${pounds(p)}`).join(" · ")} plus postage at cost.
+        </p>
+        <FieldError id="count-error" message={course?.choices.length ? undefined : errors.quantities} />
+        <div className="space-y-1">
+          <label htmlFor="details" className="block font-semibold">
+            {course ? counts.lessons ? "Which part of the topic should each lesson cover?" : "Order note (optional)" : "Which lessons or units do you need?"}
+          </label>
+          {!course && <p id="details-hint" className="text-[15px] text-ink-muted">Include the subject, topic and exam board if you know it.</p>}
+          <textarea id="details" name="details" required={!course || counts.lessons > 0} rows={2} maxLength={1000} className={inputClass}
+            aria-invalid={!!errors.details} aria-describedby={errors.details ? "details-error" : course ? undefined : "details-hint"} />
+          <FieldError id="details-error" message={errors.details} />
         </div>
+        {counts.printed > 0 && (
+          <Field id="address" label="Postal address including postcode" required autoComplete="street-address"
+            minLength={10} maxLength={500} error={errors.address} />
+        )}
+      </fieldset>
+      <fieldset hidden={!asking} disabled={!asking || pending} className="min-w-0 space-y-4">
+        <WorkbookRecommendation errors={errors} />
+      </fieldset>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field id="fullName" label="Your name" required autoComplete="name" maxLength={120} error={errors.fullName} />
+        <Field id="email" label="Email" required type="email" autoComplete="email" maxLength={254} error={errors.email} />
       </div>
+      <input type="text" name="company" hidden tabIndex={-1} autoComplete="off" />
+      {!asking && (
+        <p aria-live="polite" className="flex flex-wrap items-baseline justify-between gap-1 border-t border-line pt-4">
+          <strong className="text-lg font-semibold tabular-nums">Total {pounds(total)}{counts.printed > 0 && " plus postage"}</strong>
+          <span className="text-[15px] text-ink-muted">Pay after confirmation.</span>
+        </p>
+      )}
+      {errors.form && <p role="alert" className="border-l-4 border-marigold bg-butter px-4 py-3">{errors.form}</p>}
+      <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
+        {pending ? "Sending…" : asking ? "Send question" : "Send order request"} <Arrow />
+      </Button>
     </form>
   );
 }

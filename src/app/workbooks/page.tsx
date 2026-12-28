@@ -1,49 +1,58 @@
 import type { Metadata } from "next";
+import { Arrow } from "@/components/crown/arrow";
 import { SectionLink } from "@/components/layout/section-link";
-import { pageMetadata } from "@/lib/seo";
 import { WorkbookCatalogue } from "@/components/workbooks/workbook-catalogue";
 import { WorkbookCover } from "@/components/workbooks/workbook-cover";
+import { catalogueCourse, workbookCourses } from "@/lib/workbooks";
 import { WorkbookDisplay } from "@/components/workbooks/workbook-display";
-import { WorkbookRecommendation } from "@/components/workbooks/workbook-recommendation";
-import { Arrow } from "@/components/crown/arrow";
-import { BUNDLE_PRICES, catalogueCourse, workbookCourses } from "@/lib/workbooks";
+import { WorkbookOrderForm } from "@/components/workbooks/workbook-order-form";
+import { pageMetadata } from "@/lib/seo";
+import { products, pounds } from "@/lib/workbooks/pricing";
 
 export const metadata: Metadata = pageMetadata({
   title: "Crown Topic Workbooks | Crown Science Education",
-  description:
-    "Teacher-written GCSE and IGCSE Science and Maths topic workbooks. 40 pages, full-colour A4, exam-style questions with full answers. £18 each, or 4 for £60.",
+  description: "Order Science and Maths lessons, 40-page unit PDFs or printed Crown workbooks. Ask Taiwo for help choosing a topic.",
   path: "/workbooks",
 });
 
 export default function WorkbooksPage() {
   return (
     <div className="page-container">
-      <section className="grid items-center gap-8 py-10 md:py-16 lg:grid-cols-[47%_48%] lg:justify-between lg:gap-0">
+      <section className="grid items-center gap-7 py-10 md:py-16 lg:grid-cols-[47%_48%] lg:justify-between">
         <div className="space-y-5">
           <p className="eyebrow">GCSE &amp; IGCSE Science and Maths</p>
           <h1>Crown topic workbooks</h1>
-          <p className="lead">Each workbook covers one topic in 40 full-colour A4 pages. Taiwo writes the questions to match your exam board and includes full answers.</p>
-          <dl className="grid grid-cols-4 border-y border-line py-4">
-            {Object.entries(BUNDLE_PRICES).map(([count, price]) => (
-              <div key={count}>
-                <dt className="text-[15px] text-ink-muted">{count} {count === "1" ? "book" : "books"}</dt>
-                <dd className="mt-1 font-display text-xl md:text-2xl">£{price}</dd>
+          <p className="lead">Choose your child’s course to see each topic and what it covers. Taiwo writes the questions to match the exam board and includes full answers. You can order without joining tuition.</p>
+          <dl className="divide-y divide-line border-y border-line">
+            {products.map(({ key, name, price, detail }) => (
+              <div key={key} className="flex items-baseline justify-between gap-3 py-3">
+                <dt className="text-lg font-medium">{name}
+                  <span className="block text-[15px] font-normal text-ink-muted">{detail}</span>
+                </dt>
+                <dd className="font-display text-xl tabular-nums">{pounds(price)}</dd>
               </div>
             ))}
           </dl>
-          <p>Available without tuition. Collect free in Leeds or pay postage at cost. We’ll confirm your order and payment details by email.</p>
           <div className="flex flex-wrap gap-x-6">
             <SectionLink href="#catalogue" className="text-link">Choose a course <Arrow className="rotate-90" /></SectionLink>
-            <SectionLink href="#not-sure" className="text-link">Request a recommendation <Arrow className="rotate-90" /></SectionLink>
+            <SectionLink href="#not-sure" className="text-link">Ask for advice <Arrow className="rotate-90" /></SectionLink>
+            <SectionLink href="#order" className="text-link">Quick order <Arrow className="rotate-90" /></SectionLink>
           </div>
         </div>
-        <WorkbookDisplay />
+        <WorkbookDisplay priority />
       </section>
       <WorkbookCatalogue courses={workbookCourses.map((course) => ({
         ...catalogueCourse(course),
         cover: <WorkbookCover course={course} sizes="(min-width: 768px) 176px, 104px" />,
       }))} />
-      <WorkbookRecommendation />
+      <section id="order" className="chapter" aria-labelledby="order-title">
+        <div className="space-y-5">
+          <h2 id="order-title">Quick order or enquiry</h2>
+          <p className="text-lg">Already know what you need? Tell us the course and topics here. If you’re unsure, choose “Ask a question” and Taiwo will help you decide.</p>
+          <p>We’ll confirm your order and how to pay by email. Taiwo emails the PDFs and posts printed booklets on request. Postage is charged at cost.</p>
+        </div>
+        <WorkbookOrderForm />
+      </section>
     </div>
   );
 }

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { editorialImages } from "@/lib/editorial-images";
 import { BookingLink } from "@/components/crown/booking-link";
 import { crown } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
@@ -29,12 +31,15 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-      <section className="chapter">
-        <h2>Talk to Taiwo</h2>
+      <section className="chapter items-center md:grid-cols-[37%_58%] md:justify-between md:gap-0">
         <div>
-          <p className="mb-5 text-lg">All lessons take place live online across the UK. Start with a free call to discuss your child’s Science and Maths, followed by a paid assessment if you decide to continue.</p>
+          <h2 className="mb-5">Talk to Taiwo</h2>
+          <p className="mb-5 text-lg">Start with a free call to discuss your child’s Science and Maths. If you choose one-to-one tuition, the next step is a paid assessment.</p>
           <BookingLink />
         </div>
+        <Image src={editorialImages.workspace.src} alt={editorialImages.workspace.alt}
+          sizes="(min-width: 1230px) 400px, (min-width: 768px) 34vw, (min-width: 445px) 400px, 90vw"
+          className="h-auto w-full max-w-[400px] md:order-first" />
       </section>
     </div>
   );

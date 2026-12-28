@@ -1,12 +1,13 @@
 "use server";
 
+import { getCourse } from "@/lib/workbooks";
+import { products, topicQuantities } from "@/lib/workbooks/pricing";
 import type { ZodError } from "zod";
-import { getCourse, workbookTotal } from "@/lib/workbooks";
 import {
   recommendationSchema, workbookOrderSchema, type RecommendationInput, type WorkbookOrderInput,
 } from "@/lib/workbooks/order-schema";
 import {
-  crownOrderEmail, parentConfirmationEmail, recommendationEmails, type EmailContent,
+  orderEmails, recommendationEmails, type EmailContent,
 } from "@/lib/workbooks/order-emails";
 
 type RequestResult =
@@ -29,10 +30,7 @@ export async function submitWorkbookRecommendation(input: RecommendationInput): 
   if (enquiry.company) return { success: true };
 
   const course = enquiry.courseSlug ? getCourse(enquiry.courseSlug) : undefined;
-  if (enquiry.courseSlug && !course) {
-    return { success: false, error: "That course could not be found. Please refresh and try again." };
-  }
-
+  if (enquiry.courseSlug && !course) return { success: false, error: "Please refresh and check the course." };
   return sendWorkbookEmails(enquiry.email, recommendationEmails(enquiry, course));
 }
 
@@ -42,18 +40,27 @@ export async function submitWorkbookOrder(input: WorkbookOrderInput): Promise<Re
   const order = parsed.data;
   if (order.company) return { success: true };
 
-  const course = getCourse(order.courseSlug);
-  if (!course) return { success: false, error: "That course could not be found. Please refresh and try again." };
-
-  const chosen = course.topics.filter((topic) => order.topicIds.includes(topic.id));
-  if (chosen.length !== new Set(order.topicIds).size) {
-    return { success: false, error: "Please choose topics from this course and try again." };
+  // Resolve the catalogue on the server so quantities, prices and email details agree.
+  if (order.selection) {
+    const { slug, choices } = order.selection;
+    const course = getCourse(slug);
+    const counts = topicQuantities(choices);
+    if (!course || !choices.length || new Set(choices.map((item) => item.topicId)).size !== choices.length
+      || products.some(({ key }) => order[key] !== counts[key])) {
+      return { success: false, error: "Please check the selected topics and formats." };
+    }
+    const details = [`${course.name} (${course.specCode}) · ${course.tier}`];
+    for (const { topicId, format } of choices) {
+      const topic = course.topics.find((item) => item.id === topicId);
+      if (!topic) return { success: false, error: "Please choose topics from this course." };
+      const product = products.find((item) => item.key === format)!;
+      details.push(`${topic.subject} · ${topic.number} ${topic.name}${topic.separateOnly ? " (separate science only)" : ""} — ${product.name}`);
+    }
+    if (order.details) details.push("", order.details);
+    order.details = details.join("\n");
   }
-  const data = { order, course, chosen, total: workbookTotal(chosen.length) };
-  return sendWorkbookEmails(order.email, {
-    request: crownOrderEmail(data),
-    confirmation: parentConfirmationEmail(data),
-  });
+
+  return sendWorkbookEmails(order.email, orderEmails(order));
 }
 
 // Crown must receive the request before we acknowledge it to the parent.

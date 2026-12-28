@@ -3,51 +3,35 @@
 import * as React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { panelMotion } from "@/components/motion/motion-kit";
+import { SectionLink } from "@/components/layout/section-link";
+import { Arrow } from "./arrow";
 
-interface StageGroup {
-  title: string;
-  items: string[];
-}
+const accelerator = { name: "Progress Accelerator", href: "#accelerator", detail: "One-to-one Science and Maths taught to your child’s exam board." };
+const structure = { name: "Structure", href: "#structure", detail: "Recorded Science and Maths videos for independent study." };
 
-interface Stage {
-  label: string;
-  intro: string;
-  groups: StageGroup[];
-}
-
-const stages: Stage[] = [
+const stages = [
   {
-    label: "Years 7–9",
-    intro:
-      "We focus on scientific literacy, curiosity and core concepts. Pupils learn how to explain ideas clearly, using accurate terminology and structured reasoning.",
-    groups: [{ title: "Science", items: ["Biology", "Chemistry", "Physics"] }],
-  },
-  {
-    label: "GCSE",
-    intro:
-      "In Years 10 and 11 we work through the syllabus, practise longer answers and revisit topics in short, regular revision sessions.",
-    groups: [
-      {
-        title: "Science",
-        items: ["GCSE Triple Science (AQA)", "GCSE Combined Science Trilogy (AQA)"],
-      },
-      { title: "Maths", items: ["GCSE Maths (Pearson Edexcel and OCR)"] },
+    label: "Years 7–8",
+    programmes: [
+      { name: "Foundations", href: "#foundations", detail: "Join the Year 7 waiting list or ask about Year 8 bridging videos and help preparing for school exams." },
     ],
   },
   {
-    label: "IGCSE",
-    intro:
-      "We use Pearson Edexcel International GCSE questions to practise calculations, extended answers and exam technique.",
-    groups: [
-      { title: "Science", items: ["IGCSE Science, Single and Double Award (Pearson Edexcel)"] },
-      { title: "Maths", items: ["IGCSE Maths (Pearson Edexcel)"] },
+    label: "Year 9",
+    programmes: [accelerator, structure],
+  },
+  {
+    label: "Years 10–11",
+    programmes: [
+      accelerator, structure,
+      { name: "Exam Masterclasses", href: "#masterclasses", detail: "Live holiday revision for both years, with night-before exam sessions for Year 11." },
     ],
   },
 ];
 
-/** Segmented switcher showing the courses taught at each stage. Opens on GCSE. */
+/** Show the programmes available in each school year. */
 export function StageExplorer() {
-  const [active, setActive] = React.useState(1);
+  const [active, setActive] = React.useState(2);
   const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
   const baseId = React.useId();
 
@@ -67,7 +51,7 @@ export function StageExplorer() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Curriculum stages" className="flex gap-6 border-b border-line">
+      <div role="tablist" aria-label="School year" className="flex justify-between gap-1 sm:justify-start sm:gap-6 border-b border-line">
         {stages.map((item, index) => (
           <button key={item.label} type="button" role="tab" id={`${baseId}-tab-${index}`}
             ref={(el) => { tabRefs.current[index] = el; }}
@@ -82,11 +66,10 @@ export function StageExplorer() {
       <div role="tabpanel" id={`${baseId}-panel`} tabIndex={0} aria-labelledby={`${baseId}-tab-${active}`}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={active} {...panelMotion} className="pt-6">
-            <p className="mb-5 text-lg">{stage.intro}</p>
-            {stage.groups.map((group) => (
-              <div key={group.title} className="grid grid-cols-[5rem_1fr] gap-3 border-t border-line py-4 md:grid-cols-[8rem_1fr]">
-                <p className="font-semibold">{group.title}</p>
-                <ul className="space-y-1">{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
+            {stage.programmes.map(({ name, href, detail }) => (
+              <div key={name} className="border-b border-line pb-4 last:border-b-0">
+                <SectionLink className="text-link text-lg" href={href}>{name} <Arrow className="-rotate-90" /></SectionLink>
+                <p>{detail}</p>
               </div>
             ))}
           </motion.div>

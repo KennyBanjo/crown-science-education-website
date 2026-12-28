@@ -4,23 +4,6 @@ import type { WorkbookCourse } from "./types";
 export type { WorkbookCourse, WorkbookTopic } from "./types";
 export { workbookCourses };
 
-/** Bundle prices in pounds, from the "Prices and details" tab. */
-export const BUNDLE_PRICES: Record<number, number> = { 1: 18, 2: 34, 3: 48, 4: 60 };
-export const SINGLE_PRICE = BUNDLE_PRICES[1];
-export const MAX_BUNDLE = 4;
-
-/**
- * Total for any mix of topics. Up to 4 uses the bundle table; above 4,
- * every full set of 4 is charged at the 4-for price and the remainder at
- * its bundle price (e.g. 6 = £60 + £34).
- */
-export function workbookTotal(count: number): number {
-  if (count <= 0) return 0;
-  const fullSets = Math.floor(count / MAX_BUNDLE);
-  const remainder = count % MAX_BUNDLE;
-  return fullSets * BUNDLE_PRICES[MAX_BUNDLE] + (remainder ? BUNDLE_PRICES[remainder] : 0);
-}
-
 export const WORKBOOK_DETAILS = [
   "Teacher-written",
   "40 pages",

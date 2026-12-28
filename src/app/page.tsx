@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { SectionLink } from "@/components/layout/section-link";
 import { Arrow } from "@/components/crown/arrow";
 import { BookingLink } from "@/components/crown/booking-link";
@@ -12,51 +11,16 @@ import { WaveDivider } from "@/components/crown/wave-divider";
 import { WorkbookDisplay } from "@/components/workbooks/workbook-display";
 import { editorialImages } from "@/lib/editorial-images";
 import { crown } from "@/lib/constants";
-import { BUNDLE_PRICES, MAX_BUNDLE, SINGLE_PRICE } from "@/lib/workbooks";
+import { Programmes } from "@/components/crown/programmes";
+import { WorkbookOrderForm } from "@/components/workbooks/workbook-order-form";
 import { jsonLdScript, organizationJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "GCSE & IGCSE Science and Maths Tuition Online | Crown Science Education",
   description:
-    "Diagnostic-led GCSE and IGCSE Science and Maths tuition for Years 7–11. Small groups and one-to-one, taught live online across the UK by an experienced qualified teacher.",
+    "Online Science and Maths for Years 7–11. Compare one-to-one tuition, recorded lessons and live exam masterclasses, or order a lesson or booklet.",
   path: "/",
 });
-
-const plans = [
-  {
-    name: "Small group",
-    tag: "Momentum · up to five pupils",
-    price: "£250",
-    bestFor: "Best for pupils building consistency and confidence over time.",
-    features: [
-      "Three live lessons a week, 45 minutes each",
-      "No more than five pupils in a group",
-      "Taught by Taiwo, a qualified teacher with over 12 years’ experience",
-      "Strong recall through repetition and structure",
-    ],
-  },
-  {
-    name: "One-to-one",
-    tag: "Progress Accelerator · individual lessons",
-    price: "£495",
-    bestFor: "Best for pupils who need rapid improvement or exam-focused help.",
-    features: [
-      "Three live lessons a week, 45 minutes each",
-      "Fully personalised one-to-one teaching",
-      "Targeted work on the gaps the assessment finds",
-      "Focused exam preparation",
-    ],
-  },
-];
-
-const includedInBoth = [
-  "A three-month plan with a set review date",
-  "Teaching planned to your child’s exam board",
-  "A written report after every lesson",
-  "A half-termly progress report and a review each term",
-  "Daily homework, digital resources and walkthroughs in the family portal",
-  "Parent support Monday to Saturday",
-];
 
 const steps = [
   {
@@ -65,7 +29,7 @@ const steps = [
   },
   {
     title: "Diagnostic assessment",
-    body: "If you decide to go ahead, a hand-marked assessment costs £150 for Science or Maths and £250 for both.",
+    body: `A hand-marked assessment costs £${crown.assessmentFee} for Science or Maths and £${2 * crown.assessmentFee} for both. Science counts as one subject.`,
   },
   {
     title: "Results and recommendation",
@@ -73,7 +37,7 @@ const steps = [
   },
   {
     title: "Enrol and begin",
-    body: "We’ll confirm availability before you enrol. Your child starts one-to-one tuition, small-group tuition or independent support.",
+    body: "We’ll confirm availability and agree a weekly timetable for your child’s one-to-one lessons.",
   },
 ];
 
@@ -130,12 +94,12 @@ export default function Home() {
             I mark their work by hand to see exactly where they got stuck.
           </p>
           <SectionLink href="#about-taiwo" className="group my-6 flex w-fit items-center gap-3 lg:mb-9 lg:mt-8 lg:gap-4">
-            <Image src={editorialImages.portrait.src} alt="" width={132} height={150} priority
-              className="h-[65px] w-14 object-cover lg:h-[75px] lg:w-[66px]" />
+            <Image src={editorialImages.portrait} alt="" width={66} priority
+              className="h-auto w-14 lg:w-[66px]" />
             <span>
               <strong className="text-[17px] font-semibold group-hover:underline lg:text-[19px]">Taiwo Adeyemi</strong>
               <span className="block text-balance text-[15px] text-ink-muted">
-                Qualified teacher · <span className="inline-block">12+ years in UK schools</span><br />Live online tuition · Years 7–11
+                Qualified teacher · <span className="inline-block">12+ years in UK schools</span><br />Online tuition · Years 7–11
               </span>
             </span>
           </SectionLink>
@@ -147,11 +111,25 @@ export default function Home() {
         <DiagnosticExample />
       </section>
 
+      <Programmes />
+
+      <section id="booklets" aria-labelledby="booklets-title" className="page-container grid items-start gap-8 py-12 md:py-16 lg:grid-cols-[40%_54%] lg:justify-between lg:gap-0">
+        <div className="space-y-5">
+          <h2 id="booklets-title">Booklets and lessons</h2>
+          <SectionLink href="/workbooks" aria-label="View Crown workbooks" className="block"><WorkbookDisplay /></SectionLink>
+          <p className="max-w-lg text-lg">Browse by subject and exam board to see what each topic covers. You can order a single lesson or a whole unit without joining tuition.</p>
+          <p className="max-w-lg">Taiwo emails PDFs and posts printed booklets on request. We’ll confirm your order, postage and payment details by email.</p>
+          <SectionLink href="/workbooks#catalogue" className="text-link">Browse courses and topics <Arrow /></SectionLink>
+        </div>
+        <WorkbookOrderForm />
+      </section>
+
       <CrownPillars />
 
-      <section id="about-taiwo" className="page-container chapter items-center border-t-0">
-        <Image src={editorialImages.portrait.src} alt={editorialImages.portrait.alt} width={800} height={800} sizes="(min-width: 1024px) 34vw, 90vw"
-          className="aspect-[5/4] w-full object-cover object-[50%_25%] lg:aspect-square" />
+      <section id="about-taiwo" className="page-container chapter items-center border-t-0 md:grid-cols-[37%_58%] md:justify-between md:gap-0">
+        <Image src={editorialImages.about.src} alt={editorialImages.about.alt}
+          sizes="(min-width: 1410px) 459px, (min-width: 768px) 34vw, (min-width: 445px) 400px, 90vw"
+          className="h-auto w-full max-w-[400px] justify-self-center md:max-w-none" />
         <div className="space-y-5 text-lg">
           <p className="eyebrow text-base">
             <CrownMark className="w-6 text-marigold" strokeWidth={4} dotRadius={3.5} />
@@ -166,49 +144,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="programmes" className="bg-mist py-12 md:py-16" aria-labelledby="fees-heading">
-        <div className="page-container">
-          <div className="flex flex-wrap items-end justify-between gap-4 pb-7">
-            <h2 id="fees-heading" className="text-[clamp(2rem,4vw,3.25rem)]">Tuition &amp; fees</h2>
-            <p className="max-w-md text-lg">Three live, 45-minute lessons each week. We can split them between Science and Maths.</p>
-          </div>
-          <div className="grid gap-x-16 border-y border-ink/25 md:grid-cols-2">
-            {plans.map((plan) => (
-              <article key={plan.name} className="border-ink/20 py-7 first:border-b md:row-span-3 md:grid md:grid-rows-subgrid md:first:border-0">
-                <div className="flex justify-between gap-4">
-                  <h3 className="text-2xl lg:text-3xl">
-                    {plan.name}
-                    <span className="mt-2 block font-sans text-base text-ink-muted">{plan.tag}</span>
-                  </h3>
-                  <p className="shrink-0 text-right font-display text-2xl tabular-nums lg:text-3xl">
-                    {plan.price}
-                    <span className="mt-2 block font-sans text-base text-ink-muted">per month</span>
-                  </p>
-                </div>
-                <p className="mt-5 text-balance text-lg font-medium">{plan.bestFor}</p>
-                <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-ink">
-                  {plan.features.map((feature) => <li key={feature}>{feature}</li>)}
-                </ul>
-              </article>
-            ))}
-          </div>
-          <div className="grid gap-5 py-7 lg:grid-cols-[24%_1fr]">
-            <h3>Included in both</h3>
-            <ul className="grid list-disc gap-x-10 gap-y-2 pl-5 marker:text-ink sm:grid-cols-2">
-              {includedInBoth.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </div>
-          <details className="border-t border-ink/25 pt-2">
-            <summary className="min-h-11 cursor-pointer py-3 font-medium">Independent support and waiting list</summary>
-            <p className="max-w-2xl">For pupils who study at home, we provide a personalised plan, Crown booklets and guidance with work such as mock papers. {crown.independentSupportPrice}.</p>
-            <Link href="/consultation" className="text-link">Join the waiting list <Arrow /></Link>
-          </details>
-        </div>
-      </section>
-
-      <section id="how-it-works" className="page-container py-12 md:py-16">
+      <section id="how-it-works" className="page-container border-t border-ink py-12 md:py-16">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2>How we start</h2>
+          <h2>How one-to-one tuition starts</h2>
           <SectionLink href="/consultation#diagnostic" className="text-link">What the assessment covers <Arrow /></SectionLink>
         </div>
         <ol className="my-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -227,9 +165,14 @@ export default function Home() {
         <BookingLink />
       </section>
 
-      <section id="courses" className="page-container chapter">
-        <h2>Subjects &amp; exam boards</h2>
-        <StageExplorer />
+      <section id="courses" className="page-container chapter lg:grid-cols-[43%_52%] lg:grid-rows-[auto_1fr] lg:gap-y-6">
+        <h2>Programmes by year</h2>
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <StageExplorer />
+        </div>
+        <Image src={editorialImages.teaching.src} alt={editorialImages.teaching.alt}
+          sizes="(min-width: 1410px) 534px, (min-width: 1024px) 38vw, 90vw"
+          className="h-auto w-full" />
       </section>
 
       <section id="reviews" className="relative bg-ink py-12 text-cream md:py-16" aria-labelledby="reviews-heading">
@@ -263,16 +206,6 @@ export default function Home() {
                 href={crown.facebookReviewsUrl}>More reviews on Facebook <Arrow /></a>
             )}
           </div>
-        </div>
-      </section>
-
-      <section id="booklets" className="page-container grid items-center gap-8 py-10 md:py-16 lg:grid-cols-[50%_43%] lg:justify-between">
-        <Link href={crown.bookletsOrderUrl} aria-label="Browse Crown workbooks"><WorkbookDisplay /></Link>
-        <div className="space-y-5">
-          <h2>Crown topic workbooks</h2>
-          <p className="text-lg">Choose the topic your child needs to practise. Each printed workbook has 40 full-colour A4 pages of exam-style questions and answers. You can order them without joining tuition.</p>
-          <p className="text-lg font-medium">£{SINGLE_PRICE} each or {MAX_BUNDLE} for £{BUNDLE_PRICES[MAX_BUNDLE]}</p>
-          <Link href={crown.bookletsOrderUrl} className="text-link">Browse workbooks <Arrow /></Link>
         </div>
       </section>
 

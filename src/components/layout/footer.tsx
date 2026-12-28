@@ -9,7 +9,7 @@ const footerNavigation = [
     links: [
       { name: "How it works", href: "/#how-it-works" },
       { name: "Programmes", href: "/#programmes" },
-      { name: "Courses", href: "/#courses" },
+      { name: "Year groups", href: "/#courses" },
       { name: "About Taiwo", href: "/#about-taiwo" },
       { name: "Reviews", href: "/#reviews" },
     ],
@@ -51,9 +51,8 @@ export function Footer() {
               />
             </Link>
             <p className="max-w-sm text-base leading-relaxed">
-              Specialist Science and Maths tuition for Year 7 to GCSE and IGCSE
-              students. All sessions are taught live online, so students can
-              join from anywhere in the UK.
+              Online Science and Maths for Years 7 to 11 across the UK, with
+              one-to-one tuition, recorded lessons and live exam masterclasses.
             </p>
             <div className="text-[15px] leading-6 text-ink-muted">
               <p>71-75 Shelton Street, Covent Garden, London, WC2H 9JQ</p>

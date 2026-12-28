@@ -12,9 +12,7 @@ export const crown = {
   instagramUrl: "#",
   // PLACEHOLDER: Crown Education Hub Facebook reviews page
   facebookReviewsUrl: "#",
-  bookletsOrderUrl: "/workbooks",
-  // PLACEHOLDER: Independent support price, e.g. "£95"
-  independentSupportPrice: "Price to be confirmed",
+  assessmentFee: 150,
 };
 
 export const siteConfig = {

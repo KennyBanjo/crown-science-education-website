@@ -26,7 +26,7 @@ const outfit = Outfit({
 
 const SITE_TITLE = "GCSE & IGCSE Science and Maths Tuition Online | Crown Science Education";
 const SITE_DESCRIPTION =
-  "Diagnostic-led GCSE and IGCSE Science and Maths tuition for Years 7–11. Small groups and one-to-one, taught live online across the UK by an experienced qualified teacher.";
+  "Online Science and Maths for Years 7–11. Compare one-to-one tuition, recorded lessons and live exam masterclasses, or order a lesson or booklet.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.crowneducation.co.uk"),
