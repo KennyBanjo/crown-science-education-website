@@ -49,14 +49,17 @@ export function CourseOrder({ slug, groups }: { slug: string; groups: TopicGroup
           <h2 id="topics-heading" className="text-[clamp(1.65rem,2.6vw,2.125rem)]">Choose your topics</h2>
           {selectionButton(topics, "all")}
         </div>
-        <p className="mt-3">Choose a format for new selections, then tick the topics you need. You can change each topic’s format below.</p>
-        <fieldset disabled={locked} className="mt-4 flex flex-wrap gap-x-5 border-y border-line py-2">
+        <p className="mt-3">Choose a format, then tick the topics you need. You can change the format for each topic separately.</p>
+        <fieldset disabled={locked} className="mt-4 min-w-0 border-y border-ink">
           <legend className="sr-only">Format for new selections</legend>
-          {products.map((product) => (
-            <label key={product.key} className="flex min-h-11 cursor-pointer items-center gap-2">
-              <input type="radio" name="format" value={product.key} checked={format === product.key}
-                onChange={() => setFormat(product.key)} className="size-4 text-ink focus:ring-ink" />
-              {product.name}
+          {products.map(({ key, name, price, detail }) => (
+            <label key={key} className="grid cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-1 border-b border-line py-3 last:border-b-0">
+              <input type="radio" name="format" value={key} checked={format === key}
+                aria-labelledby={key + "-name"} aria-describedby={key + "-price " + key + "-detail"}
+                onChange={() => setFormat(key)} className="size-5 text-ink focus:ring-ink" />
+              <span id={key + "-name"} className="text-lg font-semibold">{name}</span>
+              <span id={key + "-price"} className="font-display text-lg tabular-nums">{pounds(price)}</span>
+              <span id={key + "-detail"} className="col-span-2 col-start-2 text-[15px] leading-normal text-ink-muted">{detail}</span>
             </label>
           ))}
         </fieldset>
@@ -92,8 +95,8 @@ export function CourseOrder({ slug, groups }: { slug: string; groups: TopicGroup
                       <select aria-label={`Format for ${topic.name}`} value={selected[topic.id]} disabled={locked}
                         className="min-h-11 w-full max-w-xs rounded-sm border-ink/30 bg-cream text-base focus:border-ink focus:ring-ink"
                         onChange={(event) => setSelected({ ...selected, [topic.id]: event.target.value as Format })}>
-                        {products.map(({ key, name, price }) => (
-                          <option key={key} value={key}>{name} · {pounds(price)}</option>
+                        {products.map(({ key, option, price }) => (
+                          <option key={key} value={key}>{option} · {pounds(price)}</option>
                         ))}
                       </select>
                     </div>

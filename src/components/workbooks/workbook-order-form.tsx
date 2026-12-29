@@ -115,22 +115,22 @@ export function WorkbookOrderForm({ course, children }: { course?: CourseSelecti
         {course ? children : (
           <div className="divide-y divide-line">
             {products.map(({ key, name, price, detail }) => (
-              <div className="flex items-center justify-between gap-2 py-3 first:pt-0" key={key}>
+              <div className="grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 py-3 first:pt-0" key={key}>
                 <div>
                   <label htmlFor={key} className="font-semibold">{name}</label>
-                  <span className="ml-2 tabular-nums">{pounds(price)}</span>
-                  <p className="text-[15px] text-ink-muted">{detail}</p>
+                  <span className="block tabular-nums min-[360px]:ml-2 min-[360px]:inline">{pounds(price)}</span>
                 </div>
-                <div className="flex shrink-0 items-center border border-line">
+                <div className="flex items-center border border-line sm:row-span-2">
                   <button type="button" aria-label={`Remove ${name}`} disabled={counts[key] === 0}
                     className="min-h-11 min-w-11 text-xl hover:bg-mist disabled:text-line"
                     onClick={() => adjust(key, -1)}>−</button>
-                  <input id={key} name={key} readOnly value={counts[key]} aria-describedby={errors.quantities ? "count-error" : undefined}
+                  <input id={key} name={key} readOnly value={counts[key]} aria-describedby={key + "-detail" + (errors.quantities ? " count-error" : "")}
                     className="w-7 border-none bg-transparent p-0 text-center tabular-nums" />
                   <button type="button" aria-label={`Add ${name}`} disabled={counts[key] === maxQuantity}
                     className="min-h-11 min-w-11 text-xl hover:bg-mist disabled:text-line"
                     onClick={() => adjust(key, 1)}>+</button>
                 </div>
+                <p id={key + "-detail"} className="col-span-2 text-[15px] leading-normal text-ink-muted sm:col-span-1">{detail}</p>
               </div>
             ))}
           </div>

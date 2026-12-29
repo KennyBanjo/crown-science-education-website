@@ -4,9 +4,27 @@ const lessonPrice = 199;
 const unitPrice = 599;
 export const printPrices = [0, 1800, 3400, 4800, 6000] as const;
 export const products = [
-  { key: "lessons", name: "Single lesson PDF", detail: "45 minutes, with answers", price: lessonPrice },
-  { key: "units", name: "Unit booklet PDF", detail: "The whole unit in 40 pages", price: unitPrice },
-  { key: "printed", name: "Printed booklet", detail: "Full-colour A4, posted on request", price: printPrices[1] },
+  {
+    key: "lessons",
+    name: "Single lesson PDF",
+    detail: "One 45-minute lesson on part of a topic, with answers. Sent by email.",
+    option: "Lesson PDF · 45 min",
+    price: lessonPrice,
+  },
+  {
+    key: "units",
+    name: "Unit booklet PDF",
+    detail: "40 pages of exam-style questions and full answers on the whole topic. Sent by email.",
+    option: "Unit PDF · 40 pages",
+    price: unitPrice,
+  },
+  {
+    key: "printed",
+    name: "Printed booklet",
+    detail: "The same 40-page unit printed in full colour on A4. We charge postage at cost.",
+    option: "A4 print · 40 pages",
+    price: printPrices[1],
+  },
 ] as const;
 
 export type Format = (typeof products)[number]["key"];

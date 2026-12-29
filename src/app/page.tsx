@@ -111,19 +111,6 @@ export default function Home() {
         <DiagnosticExample />
       </section>
 
-      <Programmes />
-
-      <section id="booklets" aria-labelledby="booklets-title" className="page-container grid items-start gap-8 py-12 md:py-16 lg:grid-cols-[40%_54%] lg:justify-between lg:gap-0">
-        <div className="space-y-5">
-          <h2 id="booklets-title">Booklets and lessons</h2>
-          <SectionLink href="/workbooks" aria-label="View Crown workbooks" className="block"><WorkbookDisplay /></SectionLink>
-          <p className="max-w-lg text-lg">Browse by subject and exam board to see what each topic covers. You can order a single lesson or a whole unit without joining tuition.</p>
-          <p className="max-w-lg">Taiwo emails PDFs and posts printed booklets on request. We’ll confirm your order, postage and payment details by email.</p>
-          <SectionLink href="/workbooks#catalogue" className="text-link">Browse courses and topics <Arrow /></SectionLink>
-        </div>
-        <WorkbookOrderForm />
-      </section>
-
       <CrownPillars />
 
       <section id="about-taiwo" className="page-container chapter items-center border-t-0 md:grid-cols-[37%_58%] md:justify-between md:gap-0">
@@ -142,6 +129,18 @@ export default function Home() {
           <p>I’m a secondary school teacher and former Head of Department. I’ve spent over 12 years teaching in UK schools. At Crown I teach Biology, Chemistry, Physics and Maths, and write the booklets my pupils use between lessons.</p>
           <p className="text-base text-ink-muted">Founder and Director of Learning · NPQML and NPQSL · Enhanced DBS checked</p>
         </div>
+      </section>
+
+      <Programmes />
+
+      <section id="courses" className="page-container chapter border-t-0 lg:grid-cols-[43%_52%] lg:grid-rows-[auto_1fr] lg:gap-y-6">
+        <h2>Programmes by year</h2>
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <StageExplorer />
+        </div>
+        <Image src={editorialImages.teaching.src} alt={editorialImages.teaching.alt}
+          sizes="(min-width: 1410px) 534px, (min-width: 1024px) 38vw, 90vw"
+          className="h-auto w-full" />
       </section>
 
       <section id="how-it-works" className="page-container border-t border-ink py-12 md:py-16">
@@ -163,16 +162,6 @@ export default function Home() {
           ))}
         </ol>
         <BookingLink />
-      </section>
-
-      <section id="courses" className="page-container chapter lg:grid-cols-[43%_52%] lg:grid-rows-[auto_1fr] lg:gap-y-6">
-        <h2>Programmes by year</h2>
-        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <StageExplorer />
-        </div>
-        <Image src={editorialImages.teaching.src} alt={editorialImages.teaching.alt}
-          sizes="(min-width: 1410px) 534px, (min-width: 1024px) 38vw, 90vw"
-          className="h-auto w-full" />
       </section>
 
       <section id="reviews" className="relative bg-ink py-12 text-cream md:py-16" aria-labelledby="reviews-heading">
@@ -207,6 +196,17 @@ export default function Home() {
             )}
           </div>
         </div>
+      </section>
+
+      <section id="booklets" aria-labelledby="booklets-title" className="page-container grid items-start gap-8 py-12 md:py-16 lg:grid-cols-[40%_54%] lg:justify-between lg:gap-0">
+        <div className="space-y-5">
+          <h2 id="booklets-title">Booklets and lessons</h2>
+          <SectionLink href="/workbooks" aria-label="View Crown workbooks" className="block"><WorkbookDisplay /></SectionLink>
+          <p className="max-w-lg text-lg">Browse by subject and exam board to see what each topic covers. You can order a single lesson or a whole unit without joining tuition.</p>
+          <p className="max-w-lg">Taiwo emails PDFs and posts printed booklets on request. We’ll confirm your order, postage and payment details by email.</p>
+          <SectionLink href="/workbooks#catalogue" className="text-link">Browse courses and topics <Arrow /></SectionLink>
+        </div>
+        <WorkbookOrderForm />
       </section>
 
       <section id="consultation" className="page-container chapter items-center">

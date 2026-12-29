@@ -49,7 +49,7 @@ export default function WorkbooksPage() {
         <div className="space-y-5">
           <h2 id="order-title">Quick order or enquiry</h2>
           <p className="text-lg">Already know what you need? Tell us the course and topics here. If you’re unsure, choose “Ask a question” and Taiwo will help you decide.</p>
-          <p>We’ll confirm your order and how to pay by email. Taiwo emails the PDFs and posts printed booklets on request. Postage is charged at cost.</p>
+          <p>We’ll confirm your order, any postage costs and how to pay by email.</p>
         </div>
         <WorkbookOrderForm />
       </section>
