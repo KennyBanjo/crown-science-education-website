@@ -2,8 +2,7 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "@/lib/utils";
-import { CROWN_DOTS, CROWN_PATH } from "./crown-mark";
-import { WaveDivider } from "./wave-divider";
+import { MethodExample } from "./diagnostic-example";
 
 const pillars = [
   {
@@ -21,7 +20,7 @@ const pillars = [
     title: "Master exam-board precision",
     body: "Every topic is paired with the mark-scheme language of your child’s exam board, so students learn how to turn understanding into full marks on six-mark and extended questions.",
   },
-];
+] as const;
 
 export function CrownPillars() {
   const [active, setActive] = useState(0);
@@ -44,16 +43,15 @@ export function CrownPillars() {
   }
 
   return (
-    <section id="method" aria-labelledby={id} className="relative bg-ink py-10 text-cream md:py-14">
-      <WaveDivider />
-      <div className="page-container grid items-center justify-between gap-y-8 lg:grid-cols-[42%_51%]">
-        <div className="space-y-4 text-[17px] md:text-lg">
-          <p className="text-base font-semibold text-marigold">The Crown Method</p>
-          <h2 id={id}>We don’t wait for <span className="whitespace-nowrap">Year 11</span> to find the gaps.</h2>
+    <section id="method" aria-labelledby={id} className="bg-banner pb-12 pt-7 text-white md:pb-16 md:pt-12 lg:pb-20 lg:pt-36">
+      <div className="page-container grid items-start justify-between gap-y-8 md:grid-cols-[45%_49%]">
+        <div className="space-y-4 text-lg lg:text-xl">
+          <p className="text-xl font-semibold text-marigold">The Crown Method</p>
+          <h2 id={id} className="home-heading">We don’t wait for <span className="whitespace-nowrap">Year 11</span> to find the gaps.</h2>
           <p>
             Some students need a plan. Some need structure at home. Some need
             accountability. Some need support long before their GCSEs.{" "}
-            <strong className="font-semibold text-marigold">We find out which, and act early.</strong>
+            <strong className="font-bold text-marigold">We find out which, and act early.</strong>
           </p>
           <p>
             This is not casual tutoring. It is structured, exam-focused
@@ -62,16 +60,14 @@ export function CrownPillars() {
           </p>
         </div>
         <div>
-          <svg aria-hidden="true" viewBox="-1 -4 66 50" fill="none"
-            className="mx-auto mb-5 w-20 text-marigold sm:w-24 lg:w-28">
-            <path d={CROWN_PATH} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-            <path d="M12 42.5C24 41 40 41 52 42.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            {CROWN_DOTS.map((dot, index) => (
-              <circle key={dot.cx} cx={dot.cx} cy={dot.cy} r="3" stroke="currentColor" strokeWidth="1.4"
-                className={cn(
-                  "origin-center [transform-box:fill-box] motion-safe:transition-transform motion-safe:duration-200",
-                  active === index ? "scale-125 fill-marigold" : "fill-ink"
-                )} />
+          <svg aria-hidden="true" viewBox="0 0 68 56" fill="none" stroke="currentColor"
+            strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"
+            className="mx-auto mb-4 w-28 text-marigold lg:w-[136px]">
+            <path d="M10 23L16 44H52L58 23L45 33L34 17L23 33ZM17 51Q34 48 51 51" />
+            {[8, 34, 60].map((cx, index) => (
+              <circle key={cx} cx={cx} cy={index === 1 ? 7 : 13} r="4.5"
+                className={cn("motion-safe:transition-colors motion-safe:duration-300",
+                  index <= active ? "fill-marigold" : "fill-banner")} />
             ))}
           </svg>
           <div role="tablist" aria-label="Three points of the Crown Method" className="grid grid-cols-3">
@@ -81,18 +77,19 @@ export function CrownPillars() {
                 id={`${id}-tab-${index}`} aria-controls={`${id}-panel-${index}`}
                 aria-selected={index === active} tabIndex={index === active ? 0 : -1}
                 onClick={() => setActive(index)} onKeyDown={(event) => onKeyDown(event, index)}
-                className="min-h-11 border-b border-cream/30 pb-3 font-display text-[clamp(1rem,4.6vw,1.5rem)] hover:text-marigold focus-visible:outline-marigold aria-selected:border-marigold aria-selected:text-marigold aria-selected:shadow-[inset_0_-2px_currentColor]">
+                className="min-h-11 border-b border-white/50 pb-3 font-display text-[clamp(1rem,4.8vw,1.25rem)] hover:border-marigold focus-visible:outline-white aria-selected:border-marigold aria-selected:shadow-[inset_0_-2px] aria-selected:shadow-marigold lg:text-[clamp(1.25rem,1.9vw,1.6875rem)] xl:aria-selected:text-marigold">
                 {label}
               </button>
             ))}
           </div>
           {/* Keep all three panels in one grid cell so the tallest sets the height. */}
-          <div className="mt-6 grid">
+          <div className="mt-8 grid">
             {pillars.map(({ label, title, body }, index) => (
               <div key={label} role="tabpanel" id={`${id}-panel-${index}`}
                 aria-labelledby={`${id}-tab-${index}`} tabIndex={0}
-                className={cn("col-start-1 row-start-1 focus-visible:outline-marigold", index !== active && "invisible")}>
-                <h3 className="mb-2 font-sans text-lg font-semibold text-marigold md:text-xl">{title}</h3>
+                className={cn("col-start-1 row-start-1 focus-visible:outline-white", index === active ? "motion-safe:animate-fade-in" : "invisible")}>
+                <MethodExample stage={label} />
+                <h3 className="mb-2 font-sans text-xl font-semibold text-marigold">{title}</h3>
                 <p className="text-[17px] md:text-lg">{body}</p>
               </div>
             ))}

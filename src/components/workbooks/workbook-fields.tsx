@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { messageMotion } from "@/components/motion/motion-kit";
 
 export const inputClass =
-  "w-full rounded-sm border border-line bg-cream/40 px-4 py-2.5 text-base leading-6 text-ink placeholder:text-ink-muted/60 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/30";
+  "w-full rounded-lg border-2 border-banner bg-white px-4 py-2.5 text-base leading-6 text-ink placeholder:text-ink-muted/60 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/30";
 
 export function FieldError({ id, message }: { id: string; message?: string }) {
   return (
@@ -24,7 +24,7 @@ export function Field({
 }: { id: string; label: string; error?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div className="space-y-1">
-      <label htmlFor={id} className="block text-[15px] font-semibold leading-[18px] text-ink">
+      <label htmlFor={id} className="block text-base font-semibold text-ink">
         {label}
       </label>
       <input

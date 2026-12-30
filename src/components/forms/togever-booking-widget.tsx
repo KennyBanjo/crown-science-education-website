@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { crown } from "@/lib/constants";
+import { CallTimeRequest } from "./call-time-request";
 
 const widgetUrl = process.env.NEXT_PUBLIC_TOGEVER_WIDGET_URL || "http://localhost:3000";
 
 export function TogeverBookingWidget() {
   const frame = useRef<HTMLIFrameElement>(null);
+  const editing = useRef(false);
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<"loading" | "ready" | "slow">("loading");
 
@@ -24,7 +25,8 @@ export function TogeverBookingWidget() {
       if (!Number.isFinite(height) || height <= 0) return;
       iframe.style.height = `${height}px`;
       window.clearTimeout(timer);
-      setState("ready");
+      // A late reply must not replace a request the parent has started.
+      if (!editing.current) setState("ready");
     };
     // A failed iframe also fires load. The resize message confirms the calendar is running.
     window.addEventListener("message", resize);
@@ -38,31 +40,26 @@ export function TogeverBookingWidget() {
   return (
     <div className="relative min-w-0">
       {state === "loading" && (
-        <div role="status" className="min-h-[340px] bg-mist p-8">
-          Loading appointment times…
-          <div aria-hidden="true" className="mt-8 grid grid-cols-7 gap-3 motion-safe:animate-pulse">
-            {Array.from({ length: 28 }, (_, day) => (
-              <span key={day} className="aspect-square bg-cream" />
+        <div role="status" className="min-h-[440px] bg-mist px-5 py-8 sm:min-h-[560px] sm:p-10">
+          <p className="font-display text-2xl">Loading appointment times…</p>
+          <div aria-hidden="true" className="mt-8 grid grid-cols-7 gap-2 motion-safe:animate-pulse sm:gap-3">
+            {Array.from({ length: 35 }, (_, day) => (
+              <span key={day} className="aspect-square bg-white" />
             ))}
           </div>
         </div>
       )}
-      {state === "slow" && (
-        <div role="status" className="space-y-4 bg-mist p-8 md:p-12">
-          <h2 className="text-2xl">Arrange a time with Taiwo</h2>
-          <p className="text-lg">The calendar hasn’t responded. Email us with a few times that work for you and we’ll arrange your free call.</p>
-          <a className="text-link" href={`mailto:${crown.email}?subject=Free%20consultation`}>{crown.email}</a>
-          <div className="flex flex-wrap gap-x-6">
-            <button type="button" className="text-link" onClick={() => {
-              setState("loading");
-              setAttempt(attempt + 1);
-            }}>Retry calendar</button>
-            <button type="button" className="text-link" onClick={() => setState("ready")}>Show calendar anyway</button>
-          </div>
+      {state !== "ready" && (
+        <div hidden={state !== "slow"}>
+          <CallTimeRequest onEdit={() => { editing.current = true; }} retry={() => {
+            editing.current = false;
+            setState("loading");
+            setAttempt(attempt + 1);
+          }} />
         </div>
       )}
       <iframe ref={frame} id="togever-booking-iframe"
-        className={`min-h-[600px] w-full border-0 ${state === "ready" ? "block" : "invisible absolute inset-0"}`}
+        className={`w-full border-0 ${state === "ready" ? "block" : "invisible absolute inset-0 h-px"}`}
         title="Book your free consultation" referrerPolicy="strict-origin-when-cross-origin" />
     </div>
   );

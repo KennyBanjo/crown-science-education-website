@@ -6,7 +6,7 @@ import { SectionLink } from "@/components/layout/section-link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { crown } from "@/lib/constants";
-import { Arrow } from "@/components/crown/arrow";
+import { cn } from "@/lib/utils";
 import { Availability, BookingLink } from "@/components/crown/booking-link";
 
 const links = [
@@ -21,13 +21,15 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
   const path = usePathname();
+  const onConsultation = path === "/consultation";
+  const simpleMobileNav = onConsultation || path === "/" || path === "/workbooks" || path.startsWith("/workbooks/");
 
   return (
-    <header className="relative z-40">
-      <Availability />
+    <header className="relative z-40 bg-white">
+      <Availability onConsultation={onConsultation} />
       <nav
         aria-label="Main"
-        className="page-container relative flex h-[76px] items-center justify-between gap-2 border-b border-ink lg:h-24"
+        className="page-container relative flex h-[84px] items-center justify-between gap-2 lg:h-[102px]"
         onKeyDown={(event) => {
           if (open && event.key === "Escape") {
             setOpen(false);
@@ -43,16 +45,13 @@ export function Header() {
       >
         <Link href="/" className="flex min-h-11 items-center">
           <Image src="/images/crown-logo.png" width={1660} height={1000}
-            alt="Crown Science Education" priority className="w-[88px] lg:w-[106px]" />
+            alt="Crown Science Education" priority className={cn("lg:w-[120px]", simpleMobileNav ? "w-[108px]" : "w-[78px] sm:w-[108px]")} />
         </Link>
         <button type="button" ref={menu} aria-controls="menu" aria-expanded={open}
-          onClick={() => setOpen(!open)} className="order-last flex min-h-11 min-w-11 items-center justify-end gap-2 text-[15px] font-medium lg:hidden">
-          <span className="max-[350px]:sr-only">{open ? "Close" : "Menu"}</span>
-          <svg width="18" height="14" aria-hidden="true">
-            <path d={open ? "M3 1l12 12M3 13L15 1" : "M0 3H18M0 11H18"} stroke="currentColor" strokeWidth="1.5" />
-          </svg>
+          onClick={() => setOpen(!open)} className="order-last flex min-h-11 min-w-11 items-center justify-center rounded-lg border-2 border-ink px-2 text-[15px] font-semibold sm:px-4 sm:text-base lg:hidden">
+          {open ? "Close" : "Menu"}
         </button>
-        <div id="menu" className={`${open ? "grid" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-120px)] overflow-auto border-b border-ink bg-cream py-3 font-medium focus-within:[&_a]:-outline-offset-2 lg:static lg:flex lg:max-h-none lg:flex-1 lg:items-center lg:gap-7 lg:overflow-visible lg:border-0 lg:py-0 lg:pl-12 lg:pr-4 xl:gap-10 xl:pl-24`}>
+        <div id="menu" className={`${open ? "grid" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-168px)] overflow-auto border-b border-ink bg-white py-3 font-medium focus-within:[&_a]:-outline-offset-2 lg:static lg:flex lg:max-h-none lg:flex-1 lg:items-center lg:justify-center lg:gap-6 lg:overflow-visible lg:border-0 lg:py-0 lg:text-lg xl:gap-9`}>
           {links.map(({ href, label, mobile }) => (
             <SectionLink key={href} href={href}
               aria-current={path === href ? "page" : undefined}
@@ -60,11 +59,11 @@ export function Header() {
               {label}
             </SectionLink>
           ))}
-          <a className="inline-flex items-center gap-2 py-3 hover:underline lg:ml-auto" href={crown.portalUrl}>
-            Family login <Arrow className="-rotate-45" />
+          <a className="inline-flex items-center gap-2 py-3 hover:underline" href={crown.portalUrl}>
+            Family login
           </a>
         </div>
-        <BookingLink compact />
+        <div className={simpleMobileNav ? "hidden lg:block" : undefined}><BookingLink compact onConsultation={onConsultation} /></div>
       </nav>
     </header>
   );

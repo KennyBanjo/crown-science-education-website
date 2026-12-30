@@ -37,24 +37,24 @@ const footerNavigation = [
 
 export function Footer() {
   return (
-    <footer className="text-ink">
-      <div className="page-container space-y-10 border-t border-ink py-12">
+    <footer className="bg-white text-ink">
+      <div className="page-container space-y-10 py-12 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="space-y-5 md:col-span-5">
+          <div className="space-y-5 md:col-span-5 md:max-lg:break-words">
             <Link href="/" className="inline-block">
               <Image
                 src="/images/crown-logo.png"
                 alt="Crown Science Education"
                 width={1660}
                 height={1000}
-                className="h-16 w-auto"
+                className="h-20 w-auto"
               />
             </Link>
             <p className="max-w-sm text-base leading-relaxed">
               Online Science and Maths for Years 7 to 11 across the UK, with
               one-to-one tuition, recorded lessons and live exam masterclasses.
             </p>
-            <div className="text-[15px] leading-6 text-ink-muted">
+            <div className="text-base leading-6">
               <p>71-75 Shelton Street, Covent Garden, London, WC2H 9JQ</p>
               <p>
                 <a href={crown.phoneHref} className="inline-flex min-h-11 min-w-11 items-center hover:underline">
@@ -72,13 +72,13 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:col-span-7">
             {footerNavigation.map((column) => (
-              <div key={column.title} className="space-y-3">
-                <p className="text-base font-semibold text-ink">
+              <div key={column.title} className="space-y-2">
+                <p className="text-lg font-bold text-ink">
                   {column.title}
                 </p>
-                <ul className="text-[15px] leading-6 text-ink-muted">
+                <ul className="text-base leading-6">
                   {column.links.map((item) => (
                     <li key={item.name}>
                       <SectionLink
@@ -95,7 +95,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-line pt-8 text-[15px] leading-6 text-ink-muted">
+        <div className="border-t border-line pt-8 text-base leading-6">
           &copy; {new Date().getFullYear()} Crown Science Education. All rights
           reserved.
         </div>

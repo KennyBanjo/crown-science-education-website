@@ -6,9 +6,8 @@ import type { ZodError } from "zod";
 import {
   recommendationSchema, workbookOrderSchema, type RecommendationInput, type WorkbookOrderInput,
 } from "@/lib/workbooks/order-schema";
-import {
-  orderEmails, recommendationEmails, type EmailContent,
-} from "@/lib/workbooks/order-emails";
+import { orderEmails, recommendationEmails } from "@/lib/workbooks/order-emails";
+import { sendCrownRequest } from "@/lib/send-crown-request";
 
 type RequestResult =
   | { success: true }
@@ -31,7 +30,7 @@ export async function submitWorkbookRecommendation(input: RecommendationInput): 
 
   const course = enquiry.courseSlug ? getCourse(enquiry.courseSlug) : undefined;
   if (enquiry.courseSlug && !course) return { success: false, error: "Please refresh and check the course." };
-  return sendWorkbookEmails(enquiry.email, recommendationEmails(enquiry, course));
+  return sendCrownRequest(enquiry.email, recommendationEmails(enquiry, course));
 }
 
 export async function submitWorkbookOrder(input: WorkbookOrderInput): Promise<RequestResult> {
@@ -60,43 +59,5 @@ export async function submitWorkbookOrder(input: WorkbookOrderInput): Promise<Re
     order.details = details.join("\n");
   }
 
-  return sendWorkbookEmails(order.email, orderEmails(order));
-}
-
-// Crown must receive the request before we acknowledge it to the parent.
-async function sendWorkbookEmails(
-  parentEmail: string,
-  { request, confirmation }: { request: EmailContent; confirmation: EmailContent },
-): Promise<RequestResult> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.ORDER_EMAIL_FROM;
-  const to = process.env.ORDER_EMAIL_TO?.split(",").map((s) => s.trim()).filter(Boolean);
-  if (!apiKey || !from || !to?.length) {
-    console.error("Workbook delivery is missing RESEND_API_KEY, ORDER_EMAIL_FROM or ORDER_EMAIL_TO.");
-    return { success: false, error: "We can’t accept requests right now. Please try again later." };
-  }
-
-  const send = async (recipients: string[], replyTo: string, content: EmailContent) => {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: recipients, reply_to: replyTo, ...content }),
-    });
-    if (!response.ok) throw new Error(`Resend returned ${response.status}`);
-  };
-
-  try {
-    await send(to, parentEmail, request);
-  } catch (error) {
-    console.error("Workbook request to Crown failed:", error);
-    return { success: false, error: "We couldn’t send your request. Please try again." };
-  }
-
-  // A failed confirmation must not prompt the parent to submit a duplicate.
-  try {
-    await send([parentEmail], to[0], confirmation);
-  } catch (error) {
-    console.error("Workbook confirmation to parent failed:", error);
-  }
-  return { success: true };
+  return sendCrownRequest(order.email, orderEmails(order));
 }

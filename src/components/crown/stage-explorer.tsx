@@ -4,7 +4,6 @@ import * as React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { panelMotion } from "@/components/motion/motion-kit";
 import { SectionLink } from "@/components/layout/section-link";
-import { Arrow } from "./arrow";
 
 const accelerator = { name: "Progress Accelerator", href: "#accelerator", detail: "One-to-one Science and Maths taught to your child’s exam board." };
 const structure = { name: "Structure", href: "#structure", detail: "Recorded Science and Maths videos for independent study." };
@@ -51,25 +50,25 @@ export function StageExplorer() {
 
   return (
     <div>
-      <div role="tablist" aria-label="School year" className="flex justify-between gap-1 sm:justify-start sm:gap-6 border-b border-line">
+      <div role="tablist" aria-label="School year" className="flex flex-wrap gap-1.5 lg:gap-3">
         {stages.map((item, index) => (
           <button key={item.label} type="button" role="tab" id={`${baseId}-tab-${index}`}
             ref={(el) => { tabRefs.current[index] = el; }}
             aria-selected={index === active} aria-controls={`${baseId}-panel`}
             tabIndex={index === active ? 0 : -1}
             onClick={() => setActive(index)} onKeyDown={(event) => onKeyDown(event, index)}
-            className="filter-link text-base aria-selected:border-ink aria-selected:text-ink">
+            className="choice-button text-[15px] sm:max-lg:px-2 lg:text-lg">
             {item.label}
           </button>
         ))}
       </div>
       <div role="tabpanel" id={`${baseId}-panel`} tabIndex={0} aria-labelledby={`${baseId}-tab-${active}`}>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={active} {...panelMotion} className="pt-6">
+          <motion.div key={active} {...panelMotion} className="space-y-5 pt-7">
             {stage.programmes.map(({ name, href, detail }) => (
-              <div key={name} className="border-b border-line pb-4 last:border-b-0">
-                <SectionLink className="text-link text-lg" href={href}>{name} <Arrow className="-rotate-90" /></SectionLink>
-                <p>{detail}</p>
+              <div key={name}>
+                <SectionLink className="text-link text-xl font-bold lg:text-2xl" href={href}>{name}</SectionLink>
+                <p className="text-[17px] lg:text-lg">{detail}</p>
               </div>
             ))}
           </motion.div>

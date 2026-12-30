@@ -4,7 +4,8 @@ import { BookingLink } from "@/components/crown/booking-link";
 import { notFound } from "next/navigation";
 import { WorkbookCover } from "@/components/workbooks/workbook-cover";
 import { SectionLink } from "@/components/layout/section-link";
-import { Arrow } from "@/components/crown/arrow";
+import { SolidCrown } from "@/components/crown/crown-mark";
+import { WaveDivider } from "@/components/crown/wave-divider";
 import { CourseOrder } from "@/components/workbooks/course-order";
 import { products, pounds, printPrices } from "@/lib/workbooks/pricing";
 import { courseImage, getCourse, topicsBySubject, workbookCourses } from "@/lib/workbooks";
@@ -63,49 +64,61 @@ export default async function WorkbookCoursePage({ params }: Params) {
   };
 
   return (
-    <div className="page-container">
+    <div className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(productJsonLd)} />
-      <section className="grid items-center gap-8 py-10 lg:grid-cols-[55%_39%] lg:justify-between lg:gap-0 lg:py-14">
-        <div className="space-y-5">
-          <SectionLink href="/workbooks#catalogue" className="text-link"><Arrow className="rotate-180" /> All courses</SectionLink>
-          <h1 className="text-[clamp(2rem,4.4vw,3.75rem)]">{course.name}</h1>
-          <p className="lead max-w-2xl">
-            Each unit covers one topic in 40 pages of exam-style questions and full answers. Choose a PDF, a full-colour A4 printed booklet or a single 45-minute lesson PDF.
-            {course.higherOnlyFlagged && " Higher-only content is marked throughout."}
-          </p>
-          <dl className="grid grid-cols-2 gap-4 border-t border-line pt-5">
-            {facts.map((fact) => (
-              <div key={fact.label}>
-                <dt className="text-[15px] text-ink-muted">{fact.label}</dt>
-                <dd className="font-medium">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="flex flex-wrap gap-x-6">
-            <SectionLink href="#topics" className="text-link">Choose your topics <Arrow className="rotate-90" /></SectionLink>
-            <SectionLink href="#not-sure" className="text-link">Ask for advice <Arrow className="rotate-90" /></SectionLink>
+      <section aria-labelledby="course-title" className="relative bg-banner text-white">
+        <div className="page-container relative z-10 grid items-end justify-between gap-y-7 pb-[72px] pt-7 lg:grid-cols-[49%_45%] lg:pt-14">
+          <div className="w-full max-w-[620px] max-lg:mx-auto lg:pb-10">
+            <SectionLink href="/workbooks#catalogue" className="text-link mb-3 font-semibold focus-visible:outline-white sm:text-xl">
+              <SolidCrown className="w-8 text-marigold sm:w-[38px]" /> All courses
+            </SectionLink>
+            <h1 id="course-title" className="text-[clamp(1.875rem,9.5vw,3.75rem)] leading-[1.12] tracking-[-.025em] lg:text-[clamp(3rem,4.6vw,4.125rem)]">{course.name}</h1>
+            <p className="mb-7 mt-[22px] text-lg leading-normal sm:text-xl">
+              Each unit covers one topic in 40 pages of exam-style questions and full answers. Choose a PDF, a full-colour A4 printed booklet or a single 45-minute lesson PDF.
+              {course.higherOnlyFlagged && " Higher-only content is marked throughout."}
+            </p>
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-5 border-y border-white/40 py-5">
+              {facts.map(({ label, value }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd className="font-semibold sm:text-lg">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 sm:gap-x-6 sm:text-lg [&_a]:font-semibold [&_a]:focus-visible:outline-white">
+              <SectionLink href="#topics" className="text-link">Choose your topics</SectionLink>
+              <SectionLink href="#not-sure" className="text-link">Ask for advice</SectionLink>
+            </div>
+          </div>
+          <div className="mx-auto -mb-32 w-full max-w-[620px]">
+            <dl className="mb-10 divide-y divide-white/40 border-y border-white/40">
+              {products.map(({ key, name, price }) => (
+                <div key={key} className="flex items-baseline justify-between gap-3 py-3.5">
+                  <dt className="text-lg font-semibold">{name}</dt>
+                  <dd className="font-display text-2xl leading-tight tabular-nums">{pounds(price)}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="rotate-[1.6deg] shadow-[10px_12px_0_rgba(30,30,31,0.18)]">
+              <WorkbookCover course={course} sizes="(max-width: 688px) 90vw, (max-width: 1023px) 620px, (max-width: 1354px) 40vw, 537px" priority />
+            </div>
           </div>
         </div>
-        <div>
-          <WorkbookCover course={course} sizes="(max-width: 1024px) 90vw, 35vw" priority />
-          <dl className="mt-4 divide-y divide-line">
-            {products.map(({ key, name, price }) => (
-              <div key={key} className="flex items-baseline justify-between py-2">
-                <dt>{name}</dt>
-                <dd className="font-display text-lg tabular-nums">{pounds(price)}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <WaveDivider white />
       </section>
-      <CourseOrder slug={course.slug} groups={topicsBySubject(course)} />
-      <section className="chapter">
-        <h2>Live online tuition</h2>
-        <div className="space-y-5">
-          <p className="text-lg">Ask Taiwo about one-to-one tuition, recorded lessons or live exam masterclasses alongside your workbooks.</p>
-          <div className="flex flex-wrap items-center gap-5">
-            <BookingLink />
-            <Link href="/workbooks" className="text-link">All workbooks</Link>
+      <div className="relative pb-28 pt-28 lg:pb-40 lg:pt-32">
+        <CourseOrder slug={course.slug} groups={topicsBySubject(course)} />
+        <WaveDivider mirrored />
+      </div>
+      <section className="bg-banner text-white">
+        <div className="page-container grid items-start justify-between gap-y-5 pb-14 pt-6 lg:grid-cols-[40%_52%] lg:pb-24 lg:pt-10">
+          <h2 className="home-heading">Live online tuition</h2>
+          <div className="space-y-6">
+            <p className="text-xl leading-normal">Ask Taiwo about one-to-one tuition, recorded lessons or live exam masterclasses alongside your workbooks.</p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <BookingLink gold />
+              <Link href="/workbooks" className="text-link text-lg font-semibold focus-visible:outline-white">All workbooks</Link>
+            </div>
           </div>
         </div>
       </section>

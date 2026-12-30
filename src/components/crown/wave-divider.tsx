@@ -1,21 +1,15 @@
 import { cn } from "@/lib/utils";
 
-/** Straddle the top edge of a charcoal section without moving its anchor. */
-export function WaveDivider({ mirrored = false }: { mirrored?: boolean }) {
+export function WaveDivider({ mirrored = false, white = false }: { mirrored?: boolean; white?: boolean }) {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 1440 90"
-      preserveAspectRatio="none"
-      className={cn(
-        "pointer-events-none absolute inset-x-0 top-0 h-[clamp(3rem,6vw,5rem)] w-full -translate-y-1/2 text-ink",
-        mirrored && "-scale-x-100"
-      )}
-    >
-      {/* End the cream underlay inside the wave to avoid a seam at fractional heights. */}
-      <rect width="1440" height="72" className="fill-cream" />
-      <path d="M0 40C240 95 480 5 720 45C960 85 1200 15 1440 50V90H0V40Z" fill="currentColor" fillOpacity="0.14" />
-      <path d="M0 52C260 95 520 12 760 52C1000 92 1240 22 1440 56V90H0V52Z" fill="currentColor" />
+    <svg aria-hidden="true" viewBox="0 0 1440 88" preserveAspectRatio="none"
+      className={cn("pointer-events-none absolute inset-x-0 -bottom-px h-14 w-full md:h-[88px]", white ? "fill-white" : "fill-banner")}>
+      <path opacity=".28" d={mirrored
+        ? "M0 34C250 6 470 20 730 40C990 60 1210 46 1440 20V90H0Z"
+        : "M0 20C260 62 440 50 700 30C970 8 1200 50 1440 34V90H0Z"} />
+      <path d={mirrored
+        ? "M0 46C260 18 460 30 720 50C980 70 1200 58 1440 32V90H0Z"
+        : "M0 34C240 74 430 62 690 40C960 16 1190 62 1440 44V90H0Z"} />
     </svg>
   );
 }
