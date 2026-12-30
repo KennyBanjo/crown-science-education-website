@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { AnimatePresence, MotionConfig, animate, motion, useInView, useReducedMotion, type Variants } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 /** Shared easing: quick start, soft landing. */
@@ -9,6 +10,24 @@ export const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 /** Turns transform animations off site-wide for people who ask for reduced motion (opacity still fades). */
 export function MotionProvider({ children }: { children: React.ReactNode }) {
+  const path = usePathname();
+
+  // Only animate new arrivals below the fold. Server-rendered content stays visible.
+  React.useEffect(() => {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        target.classList.add("in-view");
+      }
+    });
+    document.querySelectorAll("main [data-reveal]").forEach((element) => {
+      if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
+    });
+    return () => observer.disconnect();
+  }, [path]);
+
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }
 

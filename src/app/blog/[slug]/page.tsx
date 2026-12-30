@@ -2,12 +2,15 @@ import { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { MDXRemote } from "next-mdx-remote/rsc";
-import remarkGfm from "remark-gfm";
+import Image from "next/image";
+import { editorialImages } from "@/lib/editorial-images";
+import { SectionLink } from "@/components/layout/section-link";
+import { WaveDivider } from "@/components/crown/wave-divider";
 import { ArrowLeft } from "lucide-react";
 import { BookingLink } from "@/components/crown/booking-link";
-import { BlogCard } from "@/components/blog/blog-card";
-import { mdxComponents } from "@/components/blog/mdx-components";
+import { BlogCard, PostDetails } from "@/components/blog/blog-card";
+import { compilePost } from "./compile-post";
+import styles from "../blog.module.css";
 import { getAllSlugs, getPostBySlug, getAllPosts } from "@/lib/blog";
 
 export async function generateStaticParams() {
@@ -42,6 +45,7 @@ export default async function BlogPostPage({
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
+  const { content, headings } = await compilePost(post.content);
   const related = getAllPosts()
     .filter((p) => p.category === post.category && p.slug !== post.slug)
     .slice(0, 3);
@@ -71,65 +75,54 @@ export default async function BlogPostPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <article className="min-h-screen bg-background">
-        {/* Hero */}
-        <section className="border-b border-line">
-          <div className="page-container max-w-3xl py-12 md:py-16">
-            <Link
-              href="/blog"
-              className="inline-flex min-h-11 items-center gap-1.5 text-[15px] text-ink-muted hover:text-foreground transition-colors"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to blog
-            </Link>
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-[15px] text-ink-muted">
-              <span className="font-semibold text-ink">
-                {post.category}
-              </span>
-              <time dateTime={post.date}>
-                {new Date(post.date).toLocaleDateString("en-GB", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })}
-              </time>
-              <span aria-hidden="true">&middot;</span>
-              <span>{post.readingTime}</span>
+      <article>
+        <header className="relative bg-banner">
+          <div className={`${styles.wrap} page-intro relative z-10 items-end gap-x-8 pb-16 min-[761px]:flex lg:gap-x-16`}>
+            <div className="min-w-0 flex-[1.7_1_340px] pb-3 pt-8 min-[761px]:pb-14 min-[761px]:pt-10">
+              <Link href="/blog" className="group inline-flex items-center gap-2.5 py-2.5 text-[17px] underline underline-offset-[5px]">
+                <ArrowLeft aria-hidden="true" className="size-[18px] motion-safe:transition-transform motion-safe:group-hover:-translate-x-1" />
+                Back to blog
+              </Link>
+              <div className="mt-7"><PostDetails post={post} /></div>
+              <h1 className="mt-3 text-[clamp(32px,10vw,36px)] min-[761px]:text-[clamp(36px,4.2vw,60px)] leading-[1.12] tracking-[-.025em]">{post.title}</h1>
+              <p className="mt-[22px] max-w-[600px] text-[21px] leading-normal">{post.description}</p>
             </div>
-            <h1 className="mt-4 max-w-3xl">{post.title}</h1>
-            <p className="lead mt-4 max-w-2xl">{post.description}</p>
-          </div>
-        </section>
-
-        {/* Content */}
-        <section className="section">
-          <div className="page-container">
-            <div className="prose prose-lg prose-crown mx-auto max-w-3xl">
-              <MDXRemote
-                source={post.content}
-                components={mdxComponents}
-                options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
-              />
+            <div className="-mb-[104px] mt-3 min-w-0 flex-[1_1_300px] min-[761px]:mt-10">
+              <Image src={post.image} alt="" width={480} height={300} priority className={styles.paper} />
             </div>
           </div>
-        </section>
+          <WaveDivider white />
+        </header>
 
-        <section className="page-container chapter items-center">
-          <h2>Talk to Taiwo</h2>
-          <div>
-            <p className="mb-5 text-lg">Discuss your child’s Science and Maths in a free consultation. If you’d like to continue, the next step is a paid assessment.</p>
+        <div className={`${styles.wrap} flex items-start gap-9 lg:gap-[72px] pb-[88px] pt-[108px] min-[761px]:pt-28`}>
+          {headings.length > 0 && (
+            <nav className={styles.contents} aria-label="In this article">
+              {headings.map(({ id, title }) => (
+                <SectionLink key={id} href={`#${id}`}>{title}</SectionLink>
+              ))}
+            </nav>
+          )}
+          <div className={styles.body}>{content}</div>
+        </div>
+      </article>
+
+      <section className="bg-marigold">
+        <div className={`${styles.wrap} flex flex-wrap items-center gap-x-14 gap-y-7 py-16`}>
+          <Image src={editorialImages.portrait} alt="" width={132} height={132}
+            className="size-[132px] shrink-0 rounded-full object-cover object-[50%_45%]" />
+          <h2 className={`${styles.heading} flex-[1_1_260px]`}>Talk to Taiwo</h2>
+          <div className="flex-[2_1_320px]">
+            <p className="mb-5 max-w-[560px] text-xl leading-normal">Discuss your child’s Science and Maths in a free consultation. If you’d like to continue, the next step is a paid assessment.</p>
             <BookingLink />
           </div>
+        </div>
+      </section>
+      {related.length > 0 && (
+        <section className={`${styles.wrap} space-y-8 pb-6 pt-20`}>
+          <h2 className={styles.heading}>Related articles</h2>
+          {related.map(p => <BlogCard key={p.slug} post={p} related />)}
         </section>
-        {related.length > 0 && (
-          <section className="page-container border-t border-ink py-12">
-            <h2>Related articles</h2>
-            <div className="divide-y divide-line">
-              {related.map((p) => <BlogCard key={p.slug} post={p} />)}
-            </div>
-          </section>
-        )}
-      </article>
+      )}
     </>
   );
 }

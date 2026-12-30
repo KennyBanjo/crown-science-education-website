@@ -5,7 +5,6 @@ import { crown } from "@/lib/constants";
 import { commonQuestions, familyReviews, overview } from "@/lib/programmes";
 import { SectionLink } from "@/components/layout/section-link";
 import { BookingLink, PrimaryLink } from "./booking-link";
-import { CrownMark } from "./crown-mark";
 import { WaveDivider } from "./wave-divider";
 import { Arrow } from "./arrow";
 
@@ -16,9 +15,9 @@ export function ProgrammeHero({ label, title, image, children }: {
 }) {
   return (
     <section className="relative bg-banner">
-      <div className="page-container relative z-10 grid items-end justify-between gap-y-7 pb-[72px] pt-7 max-lg:max-w-[640px] lg:grid-cols-[50%_45%] lg:pt-16">
+      <div className="page-intro page-container relative z-10 grid items-end justify-between gap-y-7 pb-[72px] pt-7 max-lg:max-w-[640px] lg:grid-cols-[50%_45%] lg:pt-16">
         <div className="lg:pb-10">
-          <p className="flex items-center gap-3 font-semibold sm:text-xl"><CrownMark className="w-12" />{label}</p>
+          <p className="font-semibold sm:text-xl">{label}</p>
           <h1 className="my-5 text-[clamp(2rem,9vw,4rem)] leading-[1.12] tracking-[-.025em] lg:text-[clamp(2.75rem,4.4vw,4rem)]">{title}</h1>
           <div className="space-y-4 text-lg sm:text-xl">{children}</div>
         </div>
@@ -76,11 +75,11 @@ export function Reviews({ reviews = familyReviews, home = false }: { reviews?: t
   const [featured, ...others] = reviews;
   return (
     <section id="reviews" className="page-container home-section">
-      <h2 className="eyebrow font-sans text-xl"><CrownMark className="w-12" />
+      <h2 className="eyebrow font-sans text-xl">
         {home ? "What families notice." : "What families say about our teaching."}
       </h2>
       {!home && <p className="mt-2 text-lg">From families Taiwo has taught.</p>}
-      <figure className="mt-6 max-w-[1120px]">
+      <figure data-reveal="" className="mt-6 max-w-[1120px]">
         <blockquote className="text-balance font-display text-[clamp(1.625rem,3.3vw,2.875rem)] leading-[1.32] tracking-[-.02em]">“{featured.quote}”</blockquote>
         <figcaption className="mt-5 font-semibold lg:text-lg">{featured.who}</figcaption>
       </figure>
@@ -107,7 +106,7 @@ export function Steps({ title, items, intro }: { title: string; items: Point[]; 
         {intro && <p className="mt-4 text-xl">{intro}</p>}
         <ol className={`mt-8 grid gap-6 sm:grid-cols-2 lg:mt-12 lg:gap-8 ${items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
           {items.map((step, index) => (
-            <li key={step.title} className="grid grid-cols-[2rem_1fr] items-start gap-3 sm:block">
+            <li data-reveal="" key={step.title} className="grid grid-cols-[2rem_1fr] items-start gap-3 sm:block">
               <span aria-hidden="true" className="font-display text-3xl leading-none sm:mb-5 sm:block sm:text-5xl">{index + 1}.</span>
               <div>
                 <h3 className="font-sans text-xl font-bold lg:text-2xl">{step.title}</h3>
@@ -147,7 +146,7 @@ export function Questions({ questions }: { questions: typeof commonQuestions }) 
     <section className="page-container home-section border-t-2 border-ink">
       <h2 className="home-heading mb-7">Questions parents ask.</h2>
       {[...questions, ...commonQuestions].map(({ question, answer }) => (
-        <details key={question} className="group border-b border-logo-teal">
+        <details key={question} className="question group border-b border-logo-teal">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg font-semibold hover:underline sm:text-xl [&::-webkit-details-marker]:hidden">
             {question}<span className="text-3xl font-normal group-open:rotate-45" aria-hidden="true">+</span>
           </summary>

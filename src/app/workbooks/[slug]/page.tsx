@@ -4,7 +4,6 @@ import { BookingLink } from "@/components/crown/booking-link";
 import { notFound } from "next/navigation";
 import { WorkbookCover } from "@/components/workbooks/workbook-cover";
 import { SectionLink } from "@/components/layout/section-link";
-import { CrownMark } from "@/components/crown/crown-mark";
 import { WaveDivider } from "@/components/crown/wave-divider";
 import { CourseOrder } from "@/components/workbooks/course-order";
 import { products, pounds, printPrices } from "@/lib/workbooks/pricing";
@@ -67,10 +66,10 @@ export default async function WorkbookCoursePage({ params }: Params) {
     <div className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(productJsonLd)} />
       <section aria-labelledby="course-title" className="relative bg-banner text-ink">
-        <div className="page-container relative z-10 grid items-end justify-between gap-y-7 pb-[72px] pt-7 lg:grid-cols-[49%_45%] lg:pt-14">
+        <div className="page-intro page-container relative z-10 grid items-end justify-between gap-y-7 pb-[72px] pt-7 lg:grid-cols-[49%_45%] lg:pt-14">
           <div className="w-full max-w-[620px] max-lg:mx-auto lg:pb-10">
             <SectionLink href="/workbooks#catalogue" className="text-link mb-3 font-semibold focus-visible:outline-ink sm:text-xl">
-              <CrownMark className="w-10 sm:w-12" /> All courses
+              All courses
             </SectionLink>
             <h1 id="course-title" className="text-[clamp(1.875rem,9.5vw,3.75rem)] leading-[1.12] tracking-[-.025em] lg:text-[clamp(3rem,4.6vw,4.125rem)]">{course.name}</h1>
             <p className="mb-7 mt-[22px] text-lg leading-normal sm:text-xl">

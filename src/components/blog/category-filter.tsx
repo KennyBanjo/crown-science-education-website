@@ -3,6 +3,8 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import type { BlogCategory } from "@/types";
 
+const filterClass = "choice-button px-1.5 py-2.5 text-[15px] leading-tight min-[370px]:px-3 min-[370px]:text-base min-[420px]:px-[18px] min-[420px]:text-[17px]";
+
 const categories: BlogCategory[] = [
   "Study Tips & Exam Prep",
   "Science Education",
@@ -21,14 +23,14 @@ export function CategoryFilter() {
     } else {
       params.delete("category");
     }
-    router.push(`/blog?${params.toString()}`, { scroll: false });
+    router.push(params.size ? `/blog?${params}` : "/blog", { scroll: false });
   }
 
   return (
-    <div className="flex flex-wrap gap-x-6 border-y border-ink py-3" role="group" aria-label="Filter posts">
-      <button onClick={() => handleClick(null)} aria-pressed={!active} className="filter-link">All</button>
+    <div className="flex flex-wrap gap-2.5" role="group" aria-label="Filter posts">
+      <button onClick={() => handleClick(null)} aria-pressed={!active} className={filterClass}>All</button>
       {categories.map((cat) => (
-        <button key={cat} onClick={() => handleClick(cat)} aria-pressed={active === cat} className="filter-link">
+        <button key={cat} onClick={() => handleClick(cat)} aria-pressed={active === cat} className={filterClass}>
           {cat}
         </button>
       ))}

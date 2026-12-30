@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CrownMark } from "@/components/crown/crown-mark";
 import { WaveDivider } from "@/components/crown/wave-divider";
 import { SectionLink } from "@/components/layout/section-link";
 import { WorkbookCatalogue } from "@/components/workbooks/workbook-catalogue";
@@ -20,10 +19,9 @@ export default function WorkbooksPage() {
   return (
     <div className="bg-white">
       <section aria-labelledby="workbooks-heading" className="relative bg-banner text-ink">
-        <div className="page-container relative z-10 grid items-end justify-between gap-y-7 pb-[72px] pt-7 lg:grid-cols-[47.5%_48%] lg:pt-16">
+        <div className="page-intro page-container relative z-10 grid items-end justify-between gap-y-7 pb-[72px] pt-7 lg:grid-cols-[47.5%_48%] lg:pt-16">
           <div className="max-w-[620px] max-lg:mx-auto lg:pb-10">
-            <p className="mb-4 flex items-center gap-3 text-base font-semibold sm:text-xl">
-              <CrownMark className="w-10 sm:w-12" />
+            <p className="mb-4 text-base font-semibold sm:text-xl">
               GCSE &amp; IGCSE Science and Maths
             </p>
             <h1 id="workbooks-heading" className="text-[clamp(2.25rem,10.25vw,4rem)] leading-[1.12] tracking-[-.025em] lg:text-[clamp(3rem,5vw,4.5rem)]">Crown topic workbooks</h1>

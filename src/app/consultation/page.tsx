@@ -4,7 +4,6 @@ import { editorialImages } from "@/lib/editorial-images";
 import { SectionLink } from "@/components/layout/section-link";
 import { pageMetadata } from "@/lib/seo";
 import { TogeverBookingWidget } from "@/components/forms/togever-booking-widget";
-import { CrownMark } from "@/components/crown/crown-mark";
 import { WaveDivider } from "@/components/crown/wave-divider";
 import { crown } from "@/lib/constants";
 
@@ -25,11 +24,9 @@ export default function ConsultationPage() {
   return (
     <div className="bg-white">
       <section aria-labelledby="consultation-title" className="relative bg-banner text-ink">
-        <div className="page-container relative z-10 grid items-start justify-between gap-y-7 pb-[76px] pt-7 max-lg:max-w-[650px] lg:grid-cols-[42%_52%] lg:grid-rows-[auto_1fr] lg:gap-y-8 lg:pt-16">
+        <div className="page-intro page-container relative z-10 grid items-start justify-between gap-y-7 pb-[76px] pt-7 max-lg:max-w-[650px] lg:grid-cols-[42%_52%] lg:grid-rows-[auto_1fr] lg:gap-y-8 lg:pt-16">
           <div>
-            <p className="flex items-center gap-3 font-semibold sm:text-xl">
-              <CrownMark className="w-10 sm:w-12" /> Consultation with Taiwo
-            </p>
+            <p className="font-semibold sm:text-xl">Consultation with Taiwo</p>
             <h1 id="consultation-title" className="mb-5 mt-4 text-[clamp(2.125rem,10.25vw,4rem)] leading-[1.12] tracking-[-.025em] lg:text-[clamp(2.75rem,4.55vw,4.125rem)]">
               Book a free 25‑minute call
             </h1>
@@ -88,7 +85,7 @@ export default function ConsultationPage() {
               Your child writes their answers by hand at home. A qualified teacher marks the papers by hand and returns them with full mark schemes and a written report on strengths and areas to work on.
             </p>
           </div>
-          <Image src={editorialImages.marking.src} alt={editorialImages.marking.alt}
+          <Image data-reveal="" src={editorialImages.marking.src} alt={editorialImages.marking.alt}
             sizes="(min-width: 1355px) 501px, (min-width: 1024px) 37vw, (min-width: 723px) 650px, 90vw"
             className="h-auto w-full" />
         </section>
@@ -102,8 +99,8 @@ export default function ConsultationPage() {
             <p>You and your child meet with Taiwo to go through the work. She’ll explain where your child lost marks, how that connects to their schoolwork and which Crown programme would suit them best.</p>
             <p>You’ll agree a timetable around school, a three-month plan and a review date.</p>
             <div className="flex flex-wrap items-center gap-x-7 gap-y-2 pt-2 text-lg">
-              <SectionLink href="#book" className="group inline-flex min-h-14 items-center gap-3 rounded-lg bg-black px-6 font-semibold text-white transition-colors hover:bg-ink-soft focus-visible:outline-ink">
-                Choose a time <CrownMark className="w-7" />
+              <SectionLink href="#book" className="pressable inline-flex min-h-14 items-center rounded-lg bg-black px-6 font-semibold text-white hover:bg-ink-soft focus-visible:outline-ink">
+                Choose a time
               </SectionLink>
               <SectionLink href="/one-to-one#prices" className="text-link font-semibold focus-visible:outline-ink">Tuition fees</SectionLink>
             </div>

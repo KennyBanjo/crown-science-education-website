@@ -1,4 +1,3 @@
-import { CrownMark } from "@/components/crown/crown-mark";
 import { cn } from "@/lib/utils";
 
 export type PanelTone = "teal" | "mist" | "butter" | "ink";
@@ -47,10 +46,7 @@ export function CoursePanel({ data, tone, className }: { data: CoursePanelData; 
       className={cn("relative flex min-h-[192px] flex-col justify-between overflow-hidden rounded-2xl p-5", t.box, className)}
       aria-hidden="true"
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className={cn("text-[13px] font-semibold leading-[18px]", t.eyebrow)}>{data.eyebrow}</span>
-        <CrownMark className="w-6" />
-      </div>
+      <span className={cn("text-[13px] font-semibold leading-[18px]", t.eyebrow)}>{data.eyebrow}</span>
       <div className="space-y-1">
         <p className={cn("text-[11px] font-medium uppercase tracking-wider", t.label)}>Crown Topic Workbooks</p>
         <p className={cn("font-display text-[20px] leading-6", t.title)}>{data.title}</p>

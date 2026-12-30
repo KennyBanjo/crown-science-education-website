@@ -1,0 +1,144 @@
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Keep the printed rules and selection cues when motion is disabled. */
+[data-reveal="rule"] {
+  position: relative;
+}
+
+[data-reveal="rule"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 3px solid currentColor;
+  transform-origin: left;
+}
+
+.format-option:has(:checked) {
+  background-color: theme("colors.mist");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arrive {
+    from { opacity: .25; translate: 0 var(--lift, 14px); }
+  }
+
+  @keyframes ink-line {
+    from { transform: scaleX(0); }
+  }
+
+  /* Route changes leave the header, waves and section anchors stationary. */
+  .page-intro > * {
+    animation: arrive 520ms var(--ease-out) backwards;
+  }
+
+  .page-intro > :nth-child(2) { animation-delay: 60ms; }
+  .page-intro > :nth-child(3) { animation-delay: 110ms; }
+  .page-intro > [id] { --lift: 0px; }
+
+  [data-reveal=""].in-view {
+    animation: arrive 600ms var(--ease-out) backwards;
+  }
+
+  [data-reveal="rule"].in-view::before {
+    animation: ink-line 540ms var(--ease-out) backwards;
+  }
+
+  @media (min-width: 941px) {
+    [data-reveal]:nth-child(2)::before { animation-delay: 60ms; }
+    [data-reveal]:nth-child(3)::before { animation-delay: 120ms; }
+    [data-reveal]:nth-child(4)::before { animation-delay: 180ms; }
+  }
+
+  /* The browser owns dismissal and focus, including during the fade out. */
+  .crown-dialog, .crown-dialog::backdrop {
+    opacity: 0;
+    transition: opacity 160ms ease-out, transform 240ms var(--ease-out),
+                display 160ms allow-discrete, overlay 160ms allow-discrete;
+  }
+
+  .crown-dialog:not([open]) { pointer-events: none; }
+  .crown-dialog[open], .crown-dialog[open]::backdrop { opacity: 1; }
+
+  @starting-style {
+    .crown-dialog[open], .crown-dialog[open]::backdrop { opacity: 0; }
+    .crown-dialog[open] { transform: scale(.975); }
+    #menu[open] { transform: translateY(-18px); }
+  }
+
+  #menu[open] nav {
+    --lift: -6px;
+    animation: arrive 280ms 45ms var(--ease-out) backwards;
+  }
+
+  .pressable, .choice-button, .quantity button {
+    transition: background-color 180ms ease, color 180ms ease, scale 220ms var(--ease-out);
+  }
+
+  :is(.pressable, .choice-button, .quantity button):active:not(:disabled) {
+    scale: .975;
+    transition-duration: 70ms;
+  }
+
+  .text-link {
+    transition: text-underline-offset 220ms var(--ease-out), opacity 150ms ease;
+  }
+
+  .text-link:is(:hover, :focus-visible) { text-underline-offset: 4px; }
+  :is(.text-link, #menu a):active { opacity: .65; }
+
+  .pressable > img, :is(.text-link, #menu a, button[type="submit"]) > svg {
+    transition: translate 280ms var(--ease-out), rotate 320ms var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .pressable:hover > img {
+      translate: 0 -2px;
+      rotate: -8deg;
+    }
+
+    :is(.text-link, #menu a, button[type="submit"]):hover > svg { translate: 4px 0; }
+    .text-link:hover > .rotate-90 { translate: 0 3px; }
+    #menu a:hover > .-rotate-45 { translate: 3px -3px; }
+    .pressable[aria-controls="menu"]:hover, #menu .pressable:hover {
+      background-color: theme("colors.mist");
+    }
+  }
+
+  .question summary span { transition: transform 260ms var(--ease-out); }
+  .question[open] p, .panel-enter {
+    --lift: 6px;
+    animation: arrive 250ms var(--ease-out);
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .question::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 300ms var(--ease-out), content-visibility 300ms allow-discrete;
+    }
+
+    .question[open]::details-content { block-size: auto; }
+  }
+
+  .format-option, .topic-row, .format-option input, .topic-row input {
+    transition: background-color 200ms ease;
+  }
+
+  .course-cover {
+    transition: translate 350ms var(--ease-out), rotate 350ms var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    a:is(:hover, :focus-visible) .course-cover {
+      translate: 0 -5px;
+      rotate: -1deg;
+    }
+  }
+
+  form :is(input, select, textarea) {
+    transition: box-shadow 180ms ease, background-color 180ms ease;
+  }
+}

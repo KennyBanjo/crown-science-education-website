@@ -10,7 +10,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .preview img { transition: transform 320ms ease-out; }
+  @keyframes settle {
+    from { rotate: -2.5deg; }
+  }
+
+  .preview img {
+    animation: settle 680ms 110ms var(--ease-out) backwards;
+    transition: transform 340ms var(--ease-out);
+  }
   .preview:is(:hover, :focus-visible) img { transform: rotate(0deg); }
 }
 

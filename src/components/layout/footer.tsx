@@ -3,6 +3,8 @@ import Link from "next/link";
 import { SectionLink } from "@/components/layout/section-link";
 import { crown } from "@/lib/constants";
 
+const footerLink = "inline-flex min-h-11 min-w-11 items-center underline decoration-transparent transition-colors hover:decoration-current focus-visible:decoration-current motion-reduce:transition-none";
+
 const footerNavigation = [
   {
     title: "Explore",
@@ -58,12 +60,12 @@ export function Footer() {
             <div className="text-base leading-6">
               <p>71-75 Shelton Street, Covent Garden, London, WC2H 9JQ</p>
               <p>
-                <a href={crown.phoneHref} className="inline-flex min-h-11 min-w-11 items-center hover:underline">
+                <a href={crown.phoneHref} className={footerLink}>
                   {crown.phone}
                 </a>
               </p>
               <p>
-                <a href={`mailto:${crown.email}`} className="inline-flex min-h-11 min-w-11 items-center hover:underline">
+                <a href={`mailto:${crown.email}`} className={footerLink}>
                   {crown.email}
                 </a>
               </p>
@@ -84,7 +86,7 @@ export function Footer() {
                     <li key={item.name}>
                       <SectionLink
                         href={item.href}
-                        className="inline-flex min-h-11 min-w-11 items-center hover:underline"
+                        className={footerLink}
                       >
                         {item.name}
                       </SectionLink>

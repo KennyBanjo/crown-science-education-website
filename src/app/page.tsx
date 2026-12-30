@@ -26,7 +26,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(organizationJsonLd)} />
       <section aria-labelledby="intro-title" className="relative bg-marigold">
-        <div className="page-container grid gap-y-5 pb-16 pt-7 max-md:max-w-[580px] md:grid-cols-[47%_49%] md:justify-between md:gap-y-5 md:pb-[88px] lg:gap-y-7 md:pt-12 lg:pt-14">
+        <div className="page-intro page-container grid gap-y-5 pb-16 pt-7 max-md:max-w-[580px] md:grid-cols-[47%_49%] md:justify-between md:gap-y-5 md:pb-[88px] lg:gap-y-7 md:pt-12 lg:pt-14">
           <div>
             <h1 id="intro-title" className="-ml-[.04em] mb-5 text-[clamp(2.25rem,11.7vw,4rem)] leading-[1.1] tracking-[-.03em] md:text-[clamp(2.5rem,5.65vw,4.875rem)]">
               <span className="block">GCSE Science and Maths.</span>{" "}
@@ -70,7 +70,7 @@ export default function Home() {
           {pen.slice(1, 4).map(text => <p key={text}>{text}</p>)}
         </div>
         <div className="space-y-5 text-lg lg:text-xl">
-          <Image src={editorialImages.teaching.src} alt={editorialImages.teaching.alt}
+          <Image data-reveal="" src={editorialImages.teaching.src} alt={editorialImages.teaching.alt}
             sizes="(min-width: 1360px) 550px, (min-width: 1024px) 41vw, 90vw" className="h-auto w-full" />
           <p>{pen[4]}</p>
           <p className="font-semibold">{pen[5]}</p>
@@ -84,14 +84,14 @@ export default function Home() {
           <h2 className="home-heading mb-6">Programmes by year</h2>
           <StageExplorer />
         </div>
-        <Image src={editorialImages.workspace.src} alt={editorialImages.workspace.alt}
+        <Image data-reveal="" src={editorialImages.workspace.src} alt={editorialImages.workspace.alt}
           sizes="(min-width: 1360px) 560px, (min-width: 768px) 42vw, 90vw"
           className="aspect-[8/5] h-auto w-full object-cover" />
       </section>
 
       <section id="about-taiwo" className="bg-mist">
         <div className="page-container grid items-center justify-between gap-y-8 py-12 md:grid-cols-[42%_51%] lg:py-16">
-          <Image src={editorialImages.about.src} alt={editorialImages.about.alt}
+          <Image data-reveal="" src={editorialImages.about.src} alt={editorialImages.about.alt}
             sizes="(min-width: 1360px) 502px, (min-width: 768px) 37vw, (min-width: 445px) 400px, 90vw"
             className="aspect-[5/6] h-auto w-full max-w-[400px] justify-self-center object-cover md:max-w-none" />
           <div className="space-y-5 text-lg lg:text-xl">
@@ -119,7 +119,7 @@ export default function Home() {
             <SectionLink href="/workbooks" aria-label="View Crown workbooks" className="block"><WorkbookDisplay /></SectionLink>
             <p>Order a single lesson for £1.99 or a full unit booklet for £5.99. We email you the PDF.</p>
             <p>Printed booklets are available on request.</p>
-            <SectionLink href="/workbooks#catalogue" className="inline-flex min-h-12 items-center rounded-lg border-2 border-ink px-4 text-base font-semibold transition-colors hover:bg-ink hover:text-white lg:text-lg">Browse courses and topics</SectionLink>
+            <SectionLink href="/workbooks#catalogue" className="pressable inline-flex min-h-12 items-center rounded-lg border-2 border-ink px-4 text-base font-semibold hover:bg-ink hover:text-white lg:text-lg">Browse courses and topics</SectionLink>
           </div>
           <WorkbookOrderForm />
         </div>

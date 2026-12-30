@@ -1,6 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect fill="#f0fdfa" width="1200" height="630"/>
-  <rect fill="#99f6e4" x="100" y="80" width="1000" height="470" rx="24"/>
-  <text x="600" y="290" font-family="Georgia, serif" font-size="42" fill="#0f766e" text-anchor="middle">Study Timetable Guide</text>
-  <text x="600" y="350" font-family="system-ui, sans-serif" font-size="20" fill="#115e59" text-anchor="middle">Crown Science Education</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" aria-hidden="true" style="display: block; width: 100%; height: auto; background: #E8F1F2">
+<rect x="72" y="44" width="336" height="212" rx="9" fill="#FFFFFF" stroke="#231F20" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 53a9 9 0 0 1 9-9H399a9 9 0 0 1 9 9V84H72Z" fill="#8CB9BD" stroke="#231F20" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="78" y="90" width="36" height="33" rx="4" fill="#ECB159"/>
+<rect x="126" y="133" width="36" height="76" rx="4" fill="#8CB9BD"/>
+<rect x="174" y="90" width="36" height="33" rx="4" fill="#8CB9BD"/>
+<rect x="222" y="176" width="36" height="33" rx="4" fill="#ECB159"/>
+<rect x="270" y="90" width="36" height="76" rx="4" fill="#8CB9BD"/>
+<rect x="318" y="133" width="36" height="33" rx="4" fill="#ECB159"/>
+<rect x="78" y="219" width="36" height="33" rx="4" fill="#8CB9BD"/>
+<rect x="174" y="176" width="36" height="33" rx="4" fill="#ECB159"/>
+<rect x="270" y="219" width="36" height="33" rx="4" fill="#ECB159"/>
+<path d="M120 84V256" stroke="#231F20" stroke-width="1.5"/>
+<path d="M168 84V256" stroke="#231F20" stroke-width="1.5"/>
+<path d="M216 84V256" stroke="#231F20" stroke-width="1.5"/>
+<path d="M264 84V256" stroke="#231F20" stroke-width="1.5"/>
+<path d="M312 84V256" stroke="#231F20" stroke-width="1.5"/>
+<path d="M360 84V256" stroke="#231F20" stroke-width="1.5"/>
+<path d="M82 107l7.2 8.8l17.6 -22.400000000000002" fill="none" stroke="#0F9A4C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M178 107l7.2 8.8l17.6 -22.400000000000002" fill="none" stroke="#0F9A4C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 168l7.2 8.8l17.6 -22.400000000000002" fill="none" stroke="#0F9A4C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

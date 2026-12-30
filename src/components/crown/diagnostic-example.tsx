@@ -24,7 +24,7 @@ export function DiagnosticExample() {
 
       <dialog ref={viewer} aria-label="Marked GCSE Physics worksheet" onClose={() => setZoomed(false)}
         onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
-        className="m-auto max-h-[96dvh] max-w-[96vw] bg-white p-0 text-ink backdrop:bg-black/75">
+        className="crown-dialog m-auto max-h-[96dvh] max-w-[96vw] bg-white p-0 text-ink backdrop:bg-black/75">
         <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-1">
           <button type="button" className="text-link" onClick={() => viewer.current?.close()}>Close</button>
           <button type="button" className="text-link" onClick={() => setZoomed(!zoomed)}>

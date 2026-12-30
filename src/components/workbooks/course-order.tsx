@@ -51,7 +51,7 @@ export function CourseOrder({ slug, groups }: { slug: string; groups: TopicGroup
         <fieldset disabled={locked} className="mt-7 min-w-0 border-y border-logo-teal">
           <legend className="sr-only">Format for new selections</legend>
           {products.map(({ key, name, price, detail }) => (
-            <label key={key} className="grid cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-1 border-b border-logo-teal/60 py-5 last:border-b-0 sm:gap-x-5">
+            <label key={key} className="format-option grid cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-1 border-b border-logo-teal/60 px-2 py-5 last:border-b-0 sm:px-4 sm:gap-x-5">
               <input type="radio" name="format" value={key} checked={format === key}
                 aria-labelledby={key + "-name"} aria-describedby={key + "-price " + key + "-detail"}
                 onChange={() => setFormat(key)} className="size-6 border-2 border-ink text-ink focus:ring-ink" />
@@ -62,7 +62,7 @@ export function CourseOrder({ slug, groups }: { slug: string; groups: TopicGroup
           ))}
         </fieldset>
         <div className="sticky top-0 z-10 -mx-[5vw] flex min-h-14 items-center justify-between gap-x-3 bg-banner px-[5vw] py-1 font-semibold text-ink lg:hidden">
-          <span aria-live="polite">{choices.length} selected · {total}</span>
+          <span aria-live="polite"><span key={total} className="panel-enter inline-block">{choices.length} selected · {total}</span></span>
           <SectionLink href="#order" className="text-link shrink-0 gap-1 font-semibold focus-visible:outline-ink">Review order <Arrow className="rotate-90" /></SectionLink>
         </div>
         <div className="mt-9 flex items-center justify-between gap-3 border-b border-logo-teal pb-2">
@@ -79,7 +79,7 @@ export function CourseOrder({ slug, groups }: { slug: string; groups: TopicGroup
             )}
             <ul className="divide-y divide-logo-teal/60 border-b border-logo-teal">
               {list.map((topic) => (
-                <li key={topic.id} className={selected[topic.id] ? "bg-mist" : "hover:bg-mist/50"}>
+                <li key={topic.id} className={`topic-row ${selected[topic.id] ? "bg-mist" : "hover:bg-mist/50"}`}>
                   <label className="flex cursor-pointer items-start gap-3 px-2 py-5 sm:gap-5 sm:px-4 sm:py-6">
                     <input type="checkbox" checked={!!selected[topic.id]} disabled={locked}
                       onChange={() => toggle([topic])} aria-labelledby={topic.id} aria-describedby={topic.id + "-covers"}
@@ -93,7 +93,7 @@ export function CourseOrder({ slug, groups }: { slug: string; groups: TopicGroup
                     </span>
                   </label>
                   {selected[topic.id] && (
-                    <div className="pb-6 pl-2 pr-3 min-[370px]:pl-11 sm:pl-[60px]">
+                    <div className="panel-enter pb-6 pl-2 pr-3 min-[370px]:pl-11 sm:pl-[60px]">
                       <select aria-label={`Format for ${topic.name}`} value={selected[topic.id]} disabled={locked}
                         className={inputClass + " max-w-xs scroll-mt-28 pr-9"}
                         onChange={(event) => setSelected({ ...selected, [topic.id]: event.target.value as Format })}>
@@ -112,7 +112,7 @@ export function CourseOrder({ slug, groups }: { slug: string; groups: TopicGroup
       <aside aria-labelledby="order-heading" className="min-w-0 space-y-5 bg-mist py-8 max-lg:-mx-[5vw] max-lg:px-[5vw] lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:px-6 xl:p-9">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
           <h2 id="order-heading" className="text-[2rem] tracking-[-.02em] xl:text-[2.5rem]">Your order</h2>
-          {choices.length > 0 && <span className="text-lg font-medium tabular-nums">{total}</span>}
+          {choices.length > 0 && <span key={total} className="panel-enter text-lg font-medium tabular-nums">{total}</span>}
         </div>
         <WorkbookOrderForm course={{ slug, choices, setLocked, clear: () => setSelected({}) }}>
           {choices.length > 0 ? (

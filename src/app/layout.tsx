@@ -8,6 +8,7 @@ import { CookieConsentBanner } from "@/components/consent/cookie-consent-banner"
 import { GoogleAnalytics } from "@/components/consent/google-analytics";
 import { WhatsAppWidget } from "@/components/whatsapp-widget";
 import "./globals.css";
+import "./motion.css";
 import { MotionProvider } from "@/components/motion/motion-kit";
 
 const libreBaskerville = Libre_Baskerville({
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
   },
   icons: {
-    icon: "/images/CSE_Crown_Icon_Gold.svg",
+    icon: "/images/favicon.png",
   },
   robots: {
     index: true,

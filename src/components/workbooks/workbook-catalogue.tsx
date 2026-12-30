@@ -76,12 +76,12 @@ export function WorkbookCatalogue({ courses }: { courses: CatalogueCourse[] }) {
               <h2 id={section.group + "-title"} className="home-heading">{section.title}</h2>
               <p className="max-w-[460px] text-lg leading-normal">{section.note}</p>
             </div>
-            <ul className="mt-8 grid gap-x-7 gap-y-6 md:grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:gap-y-11">
+            <ul key={active} className="panel-enter mt-8 grid gap-x-7 gap-y-6 md:grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:gap-y-11">
               {inSection.map((course) => (
                 <li key={course.slug}>
                   <Link href={"/workbooks/" + course.slug}
                     className="group grid grid-cols-[min(36%,124px)_1fr] items-start gap-4 md:block">
-                    <div aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-1">
+                    <div aria-hidden="true" className="course-cover">
                       {course.cover}
                     </div>
                     <div className="min-w-0 md:mt-4">

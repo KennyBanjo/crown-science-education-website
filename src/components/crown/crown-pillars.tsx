@@ -11,7 +11,7 @@ export function CrownPillars() {
         </h2>
         <ol className="mt-10 grid gap-7 min-[681px]:grid-cols-2 min-[941px]:grid-cols-4">
           {pillars.map(({ title, lines, href }, index) => (
-            <li key={title} className="border-t-[3px] border-ink pt-[18px]">
+            <li key={title} data-reveal="rule" className="pt-[21px]">
               <h3 className="text-[26px] leading-[1.25]">
                 <span aria-hidden="true">{index + 1}. </span>{title}
               </h3>

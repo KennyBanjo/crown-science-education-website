@@ -123,7 +123,7 @@ export function WorkbookOrderForm({ course, children }: { course?: CourseSelecti
           );
         })}
       </div>
-      <fieldset hidden={asking} disabled={asking || pending} className="min-w-0 space-y-4">
+      <fieldset hidden={asking} disabled={asking || pending} className="panel-enter min-w-0 space-y-4">
         <legend className="sr-only">{course ? "Chosen topics and formats" : "Quantities"}</legend>
         {course ? children : (
           <div className="divide-y divide-logo-teal/75 lg:text-lg">
@@ -133,7 +133,7 @@ export function WorkbookOrderForm({ course, children }: { course?: CourseSelecti
                   <label htmlFor={key} className="font-bold lg:text-xl">{name}</label>
                   <span className="block font-bold tabular-nums min-[370px]:ml-2 min-[370px]:inline lg:text-xl">{pounds(price)}</span>
                 </div>
-                <div className="flex items-center overflow-hidden rounded-lg border-2 border-ink bg-white sm:row-span-2">
+                <div className="quantity flex items-center overflow-hidden rounded-lg border-2 border-ink bg-white sm:row-span-2">
                   <button type="button" aria-label={`Remove ${name}`} disabled={counts[key] === 0}
                     className="min-h-11 min-w-11 text-xl hover:bg-mist focus-visible:-outline-offset-4 disabled:text-ink-muted"
                     onClick={() => adjust(key, -1)}>−</button>
@@ -166,7 +166,7 @@ export function WorkbookOrderForm({ course, children }: { course?: CourseSelecti
             minLength={10} maxLength={500} error={errors.address} />
         )}
       </fieldset>
-      <fieldset hidden={!asking} disabled={!asking || pending} className="min-w-0 space-y-4">
+      <fieldset hidden={!asking} disabled={!asking || pending} className="panel-enter min-w-0 space-y-4">
         <WorkbookRecommendation errors={errors} />
       </fieldset>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -176,7 +176,7 @@ export function WorkbookOrderForm({ course, children }: { course?: CourseSelecti
       <input type="text" name="company" hidden tabIndex={-1} autoComplete="off" />
       {!asking && (
         <p aria-live="polite" className="flex flex-wrap items-baseline justify-between gap-1 border-t border-line pt-4">
-          <strong className="text-xl font-bold tabular-nums lg:text-2xl">Total {pounds(total)}{counts.printed > 0 && " plus postage"}</strong>
+          <strong key={total} className="panel-enter text-xl font-bold tabular-nums lg:text-2xl">Total {pounds(total)}{counts.printed > 0 && " plus postage"}</strong>
           <span className="text-[15px] text-ink-muted">Pay after confirmation.</span>
         </p>
       )}
