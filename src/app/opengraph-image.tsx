@@ -26,13 +26,13 @@ export default async function OpengraphImage() {
           color: brand.ink,
         }}
       >
-        <img src={logoSrc} width={183} height={110} alt="" />
+        <img src={logoSrc} width={183} height={92} alt="" />
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 30, fontWeight: 600, letterSpacing: 1 }}>
             Years 7–11 · GCSE & IGCSE
           </div>
           <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.1, maxWidth: 980 }}>
-            Science and Maths tuition, taught live online.
+            GCSE Science and Maths. Building independent learners.
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 28, color: brand.muted }}>

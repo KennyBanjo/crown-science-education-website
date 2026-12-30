@@ -120,8 +120,8 @@
   }
 
   .choice-button {
-    @apply min-h-11 rounded-lg border-2 border-banner bg-white px-2 py-2 font-semibold text-ink transition-colors hover:bg-mist sm:px-4 sm:py-3;
-    @apply aria-selected:bg-banner aria-selected:text-white aria-pressed:bg-banner aria-pressed:text-white;
+    @apply min-h-11 rounded-lg border-2 border-ink bg-white px-2 py-2 font-semibold text-ink transition-colors hover:bg-mist sm:px-4 sm:py-3;
+    @apply aria-selected:bg-banner aria-selected:text-ink aria-pressed:bg-banner aria-pressed:text-ink;
   }
 
   .chapter {
@@ -156,7 +156,7 @@
     @apply flex items-center gap-2.5 font-semibold text-ink;
   }
 
-  .eyebrow:not(:has(svg))::before {
+  .eyebrow:not(:has(svg, img))::before {
     content: "";
     @apply w-7 border-t-[3px] border-marigold;
   }

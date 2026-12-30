@@ -133,7 +133,7 @@ export function WorkbookOrderForm({ course, children }: { course?: CourseSelecti
                   <label htmlFor={key} className="font-bold lg:text-xl">{name}</label>
                   <span className="block font-bold tabular-nums min-[370px]:ml-2 min-[370px]:inline lg:text-xl">{pounds(price)}</span>
                 </div>
-                <div className="flex items-center overflow-hidden rounded-lg border-2 border-banner bg-white sm:row-span-2">
+                <div className="flex items-center overflow-hidden rounded-lg border-2 border-ink bg-white sm:row-span-2">
                   <button type="button" aria-label={`Remove ${name}`} disabled={counts[key] === 0}
                     className="min-h-11 min-w-11 text-xl hover:bg-mist focus-visible:-outline-offset-4 disabled:text-ink-muted"
                     onClick={() => adjust(key, -1)}>−</button>

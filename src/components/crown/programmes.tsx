@@ -1,131 +1,179 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
-import { SectionLink } from "@/components/layout/section-link";
+import type { StaticImageData } from "next/image";
 import { crown } from "@/lib/constants";
+import { commonQuestions, familyReviews, overview } from "@/lib/programmes";
+import { SectionLink } from "@/components/layout/section-link";
+import { BookingLink, PrimaryLink } from "./booking-link";
+import { CrownMark } from "./crown-mark";
+import { WaveDivider } from "./wave-divider";
 import { Arrow } from "./arrow";
-import { SolidCrown } from "./crown-mark";
 
-function Programme({ id, title, years, children, fees, aside, describedBy }: {
-  id: string;
-  title: string;
-  years: string;
-  aside?: ReactNode;
-  describedBy?: string;
-  children: ReactNode;
-  fees: ReactNode;
+type Illustration = { src: StaticImageData; alt: string };
+
+export function ProgrammeHero({ label, title, image, children }: {
+  label: string; title: string; image: Illustration; children: ReactNode;
 }) {
   return (
-    <article id={id} tabIndex={-1} aria-labelledby={id + "-name"} aria-describedby={describedBy}
-      className="grid items-start justify-between gap-y-5 border-t-2 border-ink py-7 md:grid-cols-[52%_43%] lg:grid-cols-[27%_35%_28%] lg:grid-rows-[auto_1fr] lg:py-9">
-      <header className="space-y-2">
-        <h3 id={id + "-name"} className="text-[clamp(1.625rem,2.15vw,1.9375rem)] leading-tight">{title}</h3>
-        <p className="font-semibold text-banner">{years}</p>
-      </header>
-      <div className="md:col-start-2 md:row-span-3 md:row-start-1 lg:col-start-3 lg:row-span-2">
-        {fees}
+    <section className="relative bg-banner">
+      <div className="page-container relative z-10 grid items-end justify-between gap-y-7 pb-[72px] pt-7 max-lg:max-w-[640px] lg:grid-cols-[50%_45%] lg:pt-16">
+        <div className="lg:pb-10">
+          <p className="flex items-center gap-3 font-semibold sm:text-xl"><CrownMark className="w-12" />{label}</p>
+          <h1 className="my-5 text-[clamp(2rem,9vw,4rem)] leading-[1.12] tracking-[-.025em] lg:text-[clamp(2.75rem,4.4vw,4rem)]">{title}</h1>
+          <div className="space-y-4 text-lg sm:text-xl">{children}</div>
+        </div>
+        <Image src={image.src} alt={image.alt} priority sizes="(min-width: 1355px) 537px, (min-width: 1024px) 40vw, (min-width: 712px) 640px, 90vw"
+          className="-mb-32 aspect-[8/5] h-auto w-full rotate-[1.6deg] object-cover shadow-[10px_12px_0_rgba(17,17,17,0.18)]" />
       </div>
-      <div className="max-w-[60ch] space-y-3 text-[17px] lg:text-lg lg:col-start-2 lg:row-span-2 lg:row-start-1 [&>p]:leading-normal">
-        {children}
-      </div>
-      {aside && <div className="lg:col-start-1 lg:row-start-2">{aside}</div>}
-    </article>
+      <WaveDivider white />
+    </section>
   );
 }
 
-function Fee({ label, amount, note, recommended }: {
-  label: string; amount: number; note?: string; recommended?: boolean;
-}) {
+export function Plans({ plans, home = false }: { plans: typeof overview; home?: boolean }) {
   return (
-    <div className={recommended
-      ? "-mx-3 flex items-center justify-between gap-3 bg-marigold px-3 py-3"
-      : "flex items-baseline justify-between gap-3 py-3 first:pt-0 last:pb-0"}>
-      <dt>
-        {label}
-        {recommended && <strong className="block">Recommended</strong>}
-        {note && <span className="mt-0.5 block text-base">{note}</span>}
-      </dt>
-      <dd className="shrink-0 font-display text-2xl leading-tight tabular-nums xl:text-[26px]">£{amount}</dd>
+    <div className="border-b-2 border-ink">
+      {plans.map((plan, i) => (
+        <article key={plan.title} id={home ? ["structure", "accelerator", "masterclasses"][i] : undefined}
+          className="grid items-start justify-between gap-y-4 border-t-2 border-ink py-7 text-lg md:grid-cols-[50%_44%] lg:grid-cols-[28%_35%_29%] lg:py-9">
+          <header>
+            {plan.featured && <p className="mb-3 w-fit bg-marigold px-3 py-1 font-bold">{home ? "Start here" : "Recommended"}</p>}
+            <h3 className="text-[clamp(1.55rem,2.2vw,2rem)] leading-tight">{plan.title}</h3>
+            {home && <p className="mt-3 font-semibold">{plan.label}</p>}
+          </header>
+          <div className="space-y-2 md:col-start-1 lg:col-start-2 lg:row-start-1">
+            {!home && <p className="font-bold">{plan.label}</p>}
+            {plan.details.map(detail => <p key={detail} className="leading-normal">{detail}</p>)}
+            <p className="leading-normal">{plan.description}</p>
+          </div>
+          <div className="space-y-3 md:col-start-2 md:row-span-2 md:row-start-1 lg:col-start-3 lg:row-span-1">
+            <p className="font-display text-2xl leading-tight tabular-nums">{plan.price}</p>
+            {plan.note && <p className="leading-normal">{plan.note}</p>}
+            <SectionLink className="text-link font-semibold" href={plan.href}>{plan.link} <Arrow /></SectionLink>
+          </div>
+        </article>
+      ))}
     </div>
   );
 }
 
 export function Programmes() {
   return (
-    <section id="programmes" className="home-section bg-mist text-[17px] lg:text-lg" aria-labelledby="fees-heading">
-      <div className="page-container">
-        <div className="mb-7 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h2 id="fees-heading" className="home-heading">Tuition &amp; fees</h2>
-          <SectionLink className="text-link" href="#booklets">Booklets and lessons</SectionLink>
-        </div>
+    <section id="programmes" className="bg-mist">
+      <div className="page-container home-section">
+        <h2 className="home-heading">Choose the right programme.</h2>
+        <p className="mb-8 mt-4 max-w-[60ch] text-lg sm:text-xl">Begin with independent study. Choose one-to-one if your child needs a teacher every week.</p>
+        <Plans plans={overview} home />
+        <p id="foundations" className="mt-5 text-lg">Is your child in Year 7 or 8?{" "}
+          <SectionLink className="text-link font-semibold" href="/masterclasses#foundations">See Foundations <Arrow /></SectionLink>
+        </p>
+      </div>
+    </section>
+  );
+}
 
-        <Programme id="accelerator" title="Progress Accelerator" years="One-to-one · Years 9 to 11" describedBy="teaching-dates"
-          fees={
-            <>
-              <p className="mb-3 font-semibold">Monthly fees</p>
-              <dl>
-                <Fee label="1 session a week" amount={195} />
-                <Fee label="2 sessions a week" amount={350} recommended />
-                <Fee label="3 sessions a week" amount={495} />
-              </dl>
-              <p className="mt-4 text-base">45 minutes per session, weekly in term time.</p>
-            </>
-          }
-          aside={
-            <>
-              <p>Diagnostic assessment · £{crown.assessmentFee} per subject. Science counts as one subject.</p>
-              <SectionLink href="/consultation#diagnostic" className="text-link text-ink">How the assessment works <Arrow /></SectionLink>
-            </>
-          }>
-          <p>For pupils who need to catch up quickly or prepare for exams. I plan Science and Maths lessons around the gaps in your child’s assessment and the questions their exam board sets.</p>
-          <p>I set and mark homework and share videos that follow the curriculum. I check progress and send you a report every half term. We meet once a term.</p>
-        </Programme>
+export function Reviews({ reviews = familyReviews, home = false }: { reviews?: typeof familyReviews; home?: boolean }) {
+  const [featured, ...others] = reviews;
+  return (
+    <section id="reviews" className="page-container home-section">
+      <h2 className="eyebrow font-sans text-xl"><CrownMark className="w-12" />
+        {home ? "What families notice." : "What families say about our teaching."}
+      </h2>
+      {!home && <p className="mt-2 text-lg">From families Taiwo has taught.</p>}
+      <figure className="mt-6 max-w-[1120px]">
+        <blockquote className="text-balance font-display text-[clamp(1.625rem,3.3vw,2.875rem)] leading-[1.32] tracking-[-.02em]">“{featured.quote}”</blockquote>
+        <figcaption className="mt-5 font-semibold lg:text-lg">{featured.who}</figcaption>
+      </figure>
+      <div className="mt-8 grid gap-x-16 gap-y-7 md:grid-cols-2 lg:mt-12">
+        {others.map(({ quote, who }) => (
+          <figure key={who}>
+            <blockquote className="text-lg lg:text-xl">“{quote}”</blockquote>
+            <figcaption className="mt-3 font-semibold lg:text-lg">{who}</figcaption>
+          </figure>
+        ))}
+      </div>
+      {crown.facebookReviewsUrl !== "#" && <a className="text-link mt-6" href={crown.facebookReviewsUrl}>More reviews <Arrow /></a>}
+    </section>
+  );
+}
 
-        <div id="higher-tier" className="border-t-2 border-ink py-6">
-          <p className="eyebrow text-lg lg:text-xl"><SolidCrown className="w-9 text-marigold" />For pupils aiming for grades 7 to 9</p>
-          <p className="mt-1">Structure and Exam Masterclasses cover AQA Combined or Triple Science and Pearson Edexcel Maths at Higher tier only.</p>
-        </div>
+type Point = { title: string; body: string };
 
-        <Programme id="structure" title="Structure" years="Videos only · Years 9 to 11" describedBy="higher-tier teaching-dates"
-          fees={<dl><Fee label="Per month" amount={50} /></dl>}
-          aside={<p>Years 10 and 11 can add live masterclasses.</p>}>
-          <p>Your child follows a step-by-step GCSE plan, using recorded Science and Maths lessons to study independently. I check progress every half term and send you a report each term.</p>
-        </Programme>
+export function Steps({ title, items, intro }: { title: string; items: Point[]; intro?: string }) {
+  return (
+    <section className="bg-mist">
+      <div className="page-container home-section">
+        <h2 className="home-heading">{title}</h2>
+        {intro && <p className="mt-4 text-xl">{intro}</p>}
+        <ol className={`mt-8 grid gap-6 sm:grid-cols-2 lg:mt-12 lg:gap-8 ${items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+          {items.map((step, index) => (
+            <li key={step.title} className="grid grid-cols-[2rem_1fr] items-start gap-3 sm:block">
+              <span aria-hidden="true" className="font-display text-3xl leading-none sm:mb-5 sm:block sm:text-5xl">{index + 1}.</span>
+              <div>
+                <h3 className="font-sans text-xl font-bold lg:text-2xl">{step.title}</h3>
+                <p className="mt-2 text-[17px] lg:text-lg">{step.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
 
-        <Programme id="masterclasses" title="Exam Masterclasses" years="Live online · Years 10 and 11" describedBy="higher-tier"
-          fees={
-            <dl className="divide-y divide-ink/20">
-              <Fee label="Per holiday" amount={100} />
-              <Fee label="Year 11 exam revision" note="All nine night-before sessions" amount={180} />
-              <Fee label="Year 11, February to June" note="Three holidays and all nine revision sessions" amount={425} />
-            </dl>
-          }
-          aside={<p>October half term, February half term, Easter and May half term.</p>}>
-          <p>Each holiday includes four live exam masterclasses, one hour each for Biology, Chemistry, Physics and Maths.</p>
-          <p>Year 11 pupils can also join nine revision sessions, each on the night before an exam.</p>
-        </Programme>
+export function FeatureList({ title, items, children }: { title: string; items: (Point | string)[]; children?: ReactNode }) {
+  return (
+    <section className="page-container home-section grid items-start justify-between gap-y-6 lg:grid-cols-[38%_55%]">
+      <div className="space-y-5 text-lg">
+        <h2 className="home-heading">{title}</h2>
+        {children}
+      </div>
+      <ul className="divide-y divide-logo-teal border-y border-logo-teal text-lg sm:text-xl">
+        {items.map(item => typeof item === "string" ? (
+          <li key={item} className="py-4">{item}</li>
+        ) : (
+          <li key={item.title} className="space-y-2 py-5">
+            <h3 className="text-2xl">{item.title}</h3>
+            <p className="leading-normal">{item.body}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
-        <Programme id="foundations" title="Foundations" years="Years 7 and 8"
-          fees={
-            <>
-              <dl><Fee label="Year 8 bridging videos" note="Per month" amount={40} /></dl>
-              <p className="mt-3 text-[17px] leading-normal">Recorded lessons follow the curriculum from Year 8 into Year 9. I help pupils prepare for school exams, check progress every half term and send a report each term.</p>
-              <a href={`mailto:${crown.email}?subject=Year%208%20Foundations`} className="text-link text-base">Email us to join Year 8 <Arrow /></a>
-            </>
-          }
-          aside={
-            <>
-              <p>Email us first for advice on what suits your child.</p>
-              <a className="text-link max-w-full text-ink [overflow-wrap:anywhere]" href={`mailto:${crown.email}`}>{crown.email}</a>
-            </>
-          }>
-          <div>
-            <p className="leading-normal"><strong className="font-semibold">Year 7 pupils</strong> are set to be the first to take the new GCSEs. We’ll build the programme once the details are final.</p>
-            <a href={`mailto:${crown.email}?subject=Year%207%20waiting%20list`} className="text-link text-base">Join the Year 7 waiting list <Arrow /></a>
+export function Questions({ questions }: { questions: typeof commonQuestions }) {
+  return (
+    <section className="page-container home-section border-t-2 border-ink">
+      <h2 className="home-heading mb-7">Questions parents ask.</h2>
+      {[...questions, ...commonQuestions].map(({ question, answer }) => (
+        <details key={question} className="group border-b border-logo-teal">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg font-semibold hover:underline sm:text-xl [&::-webkit-details-marker]:hidden">
+            {question}<span className="text-3xl font-normal group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p className="max-w-[68ch] pb-6 text-lg">{answer}</p>
+        </details>
+      ))}
+    </section>
+  );
+}
+
+export function Closing({ page }: { page: "home" | "independent" | "individual" | "masterclasses" }) {
+  const individual = page === "individual";
+  return (
+    <section id="consultation" className="bg-banner">
+      <div className="page-container grid items-center justify-between gap-y-7 pb-14 pt-9 lg:grid-cols-[49%_44%] lg:pb-20 lg:pt-14">
+        <h2 className="text-[clamp(2.4rem,5.2vw,4.625rem)] leading-[1.1] tracking-[-.025em]">
+          {individual ? "Begin with a free consultation." : "Ready to start in February?"}
+        </h2>
+        <div className="space-y-5 text-lg sm:text-xl">
+          <p>{individual ? "We talk about your child, their subjects and what would suit them." : "Join by Sunday 17 January 2027 to start in February. Your child completes the Quick Diagnostic, then starts on Monday 1 February."}</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-lg">
+            {individual ? <BookingLink /> : <PrimaryLink href={page === "independent" ? "#prices" : "/independent-study"}>Join Independent Study</PrimaryLink>}
+            <SectionLink href={individual ? "/independent-study" : "/consultation"} className="text-link font-semibold">
+              {individual ? "See Independent Study" : "Ask about one-to-one"}
+            </SectionLink>
           </div>
-        </Programme>
-
-        <div id="teaching-dates" className="grid gap-y-2 border-t border-ink pt-5 lg:grid-cols-[30%_1fr]">
-          <h3 className="font-sans text-[17px] font-semibold">Teaching dates</h3>
-          <p>Progress Accelerator and Structure run from September to January (five months) and February to July (six months). Year 11 finishes in June.</p>
         </div>
       </div>
     </section>

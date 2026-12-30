@@ -26,7 +26,7 @@ const outfit = Outfit({
 
 const SITE_TITLE = "GCSE & IGCSE Science and Maths Tuition Online | Crown Science Education";
 const SITE_DESCRIPTION =
-  "Online Science and Maths for Years 7–11. Compare one-to-one tuition, recorded lessons and live exam masterclasses, or order a lesson or booklet.";
+  "Online Science and Maths for Years 7–11. Compare independent study, one-to-one tuition and live exam masterclasses, or order a lesson or booklet.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.crowneducation.co.uk"),
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
   },
   icons: {
-    icon: "/images/favicon.png",
+    icon: "/images/CSE_Crown_Icon_Gold.svg",
   },
   robots: {
     index: true,

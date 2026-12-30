@@ -32,6 +32,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${BASE_URL}/independent-study`,
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/one-to-one`,
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/masterclasses`,
+      priority: 0.9,
+    },
+    {
       url: `${BASE_URL}/blog`,
       lastModified: new Date(),
       changeFrequency: "weekly",

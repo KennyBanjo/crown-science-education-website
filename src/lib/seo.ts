@@ -50,7 +50,7 @@ export const organizationJsonLd = {
   logo: `${crown.siteUrl}/images/crown-logo.png`,
   image: `${crown.siteUrl}/opengraph-image`,
   description:
-    "Online Science and Maths for Years 7 to 11, including one-to-one tuition, recorded lessons and live exam masterclasses.",
+    "Online Science and Maths for Years 7 to 11, including independent study, one-to-one tuition and live exam masterclasses.",
   email: crown.email,
   telephone: crown.phone,
   address: {

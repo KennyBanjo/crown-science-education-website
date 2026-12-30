@@ -1,4 +1,5 @@
-> **Editorial redesign, 20 December 2026.** Use the logo colours defined in [brand.ts](../../src/lib/brand.ts). Use charcoal `#1E1E1F` for type and dark surfaces, dusty teal `#8DBBC0` for fills and gold `#EEB45B` for accents. Reserve `#316365` with cream text for the availability banner. Keep Libre Baskerville and Outfit. The petrol and deep teal colours below belong to the archived design.
+> **Editorial design, 30 December 2026.** Crown approved Gold `#ECB159`, Teal `#8CB9BD`, Black `#000000` and Ink `#111111`. Use [brand.ts](../../src/lib/brand.ts) for colours, ink text on teal and gold, and white text on black buttons. Keep Libre Baskerville and Outfit. Use [Crown’s supplied SVG](../../public/images/CSE_Crown_Icon_Gold.svg) for standalone crowns and [the supplied wordmark](../../public/images/crown-logo.png) in navigation. The earlier design notes below are archived.
+
 
 > **Superseded (12 Dec 2026).** The live site is now built from the Stitch screen "Crown Science Education — Homepage Redesign" in project 10838789197206933301. Its tokens are `cream`, `mist`, `butter`, `marigold`, `ink`, `petrol` and `line` in `tailwind.config.ts`, with Libre Baskerville for headings and Outfit for body text. This document is kept for reference only.
 

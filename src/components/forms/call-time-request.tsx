@@ -29,7 +29,7 @@ export function CallTimeRequest({ retry, onEdit }: { retry: () => void; onEdit: 
   }
 
   return (
-    <div ref={panel} tabIndex={-1} className="bg-mist px-4 py-7 focus-visible:outline-banner sm:p-10 lg:p-8 xl:p-10">
+    <div ref={panel} tabIndex={-1} className="bg-mist px-4 py-7 focus-visible:outline-ink sm:p-10 lg:p-8 xl:p-10">
       {sent ? (
         <div role="status" className="space-y-4">
           <h2 className="text-3xl">We’ve received your request</h2>

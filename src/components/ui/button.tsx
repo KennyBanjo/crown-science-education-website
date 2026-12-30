@@ -10,7 +10,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "gap-4 bg-ink text-white hover:bg-ink-soft [&_svg]:text-marigold",
+        default: "gap-4 bg-black text-white hover:bg-ink-soft [&_svg]:text-marigold",
         secondary: "bg-ink text-cream hover:bg-ink-soft",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",

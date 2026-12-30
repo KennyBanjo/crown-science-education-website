@@ -1,28 +1,24 @@
-.paper {
+.preview {
   display: block;
   width: 100%;
+  cursor: zoom-in;
 }
 
-.pen {
-  stroke: #aa341f;
-  fill: none;
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.preview img {
+  transform: rotate(1.6deg);
+  box-shadow: 8px 10px 0 rgb(17 17 17 / 18%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .paper { transition: transform 420ms ease-out; }
-  figure:focus-within .paper { transform: translateY(-4px) rotate(-1deg); }
+  .preview img { transition: transform 320ms ease-out; }
+  .preview:is(:hover, :focus-visible) img { transform: rotate(0deg); }
+}
 
-  @media (hover: hover) {
-    figure:hover > .paper { transform: translateY(-4px) rotate(-1deg); }
-  }
-
-  .pen path, path.pen {
-    stroke-dasharray: 1;
-    animation: draw 450ms ease-out both;
-  }
-
-  @keyframes draw { from { stroke-dashoffset: 1; } }
+/* Fit the entire sheet below the controls. Allow panning at original size. */
+.sheet {
+  width: min(96vw, (96dvh - 54px) * 1599 / 1234, 1599px);
+  max-height: calc(96dvh - 54px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline-offset: -3px;
 }

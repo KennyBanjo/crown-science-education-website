@@ -85,10 +85,10 @@ export function WorkbookCatalogue({ courses }: { courses: CatalogueCourse[] }) {
                       {course.cover}
                     </div>
                     <div className="min-w-0 md:mt-4">
-                      <p className="font-semibold leading-normal text-banner">{course.boardLine}</p>
+                      <p className="font-semibold leading-normal text-ink">{course.boardLine}</p>
                       <h3 className="mb-1 mt-0.5 font-sans text-[19px] font-semibold leading-[1.3] md:text-[21px]">{course.name}</h3>
                       <p className="leading-normal">{course.summary}</p>
-                      <span className="mt-2 inline-block text-lg font-semibold underline underline-offset-[5px] group-hover:text-banner group-hover:decoration-2">
+                      <span className="mt-2 inline-block text-lg font-semibold underline underline-offset-[5px] group-hover:text-ink group-hover:decoration-2">
                         Choose topics
                       </span>
                     </div>

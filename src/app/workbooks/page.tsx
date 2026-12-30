@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SolidCrown } from "@/components/crown/crown-mark";
+import { CrownMark } from "@/components/crown/crown-mark";
 import { WaveDivider } from "@/components/crown/wave-divider";
 import { SectionLink } from "@/components/layout/section-link";
 import { WorkbookCatalogue } from "@/components/workbooks/workbook-catalogue";
@@ -19,16 +19,16 @@ export const metadata: Metadata = pageMetadata({
 export default function WorkbooksPage() {
   return (
     <div className="bg-white">
-      <section aria-labelledby="workbooks-heading" className="relative bg-banner text-white">
+      <section aria-labelledby="workbooks-heading" className="relative bg-banner text-ink">
         <div className="page-container relative z-10 grid items-end justify-between gap-y-7 pb-[72px] pt-7 lg:grid-cols-[47.5%_48%] lg:pt-16">
           <div className="max-w-[620px] max-lg:mx-auto lg:pb-10">
             <p className="mb-4 flex items-center gap-3 text-base font-semibold sm:text-xl">
-              <SolidCrown className="w-8 text-marigold sm:w-[38px]" />
+              <CrownMark className="w-10 sm:w-12" />
               GCSE &amp; IGCSE Science and Maths
             </p>
             <h1 id="workbooks-heading" className="text-[clamp(2.25rem,10.25vw,4rem)] leading-[1.12] tracking-[-.025em] lg:text-[clamp(3rem,5vw,4.5rem)]">Crown topic workbooks</h1>
             <p className="mb-7 mt-[22px] max-w-[560px] text-lg leading-normal sm:text-xl">Choose your child’s course to see each topic and what it covers. Taiwo writes the questions to match the exam board and includes full answers. You can order without joining tuition.</p>
-            <dl className="divide-y divide-white/40 border-y border-white/40">
+            <dl className="divide-y divide-ink/40 border-y border-ink/40">
               {products.map(({ key, name, price, detail }) => (
                 <div key={key} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 py-3.5">
                   <dt className="text-lg font-semibold">{name}</dt>
@@ -37,13 +37,13 @@ export default function WorkbooksPage() {
                 </div>
               ))}
             </dl>
-            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-lg [&_a]:font-semibold [&_a]:focus-visible:outline-white">
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-lg [&_a]:font-semibold [&_a]:focus-visible:outline-ink">
               <SectionLink href="#catalogue" className="text-link">Choose a course</SectionLink>
               <SectionLink href="#not-sure" className="text-link">Ask for advice</SectionLink>
               <SectionLink href="#order" className="text-link">Quick order</SectionLink>
             </div>
           </div>
-          <div className="mx-auto -mb-32 w-full max-w-[580px] rotate-[1.6deg] shadow-[10px_12px_0_rgba(30,30,31,0.18)]">
+          <div className="mx-auto -mb-32 w-full max-w-[580px] rotate-[1.6deg] shadow-[10px_12px_0_rgba(17,17,17,0.18)]">
             <WorkbookDisplay priority />
           </div>
         </div>

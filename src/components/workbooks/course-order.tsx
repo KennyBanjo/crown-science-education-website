@@ -37,7 +37,7 @@ export function CourseOrder({ slug, groups }: { slug: string; groups: TopicGroup
     const all = list.every((topic) => selected[topic.id]);
     return (
       <button type="button" disabled={locked} onClick={() => toggle(list)}
-        className="text-link font-semibold text-banner">
+        className="text-link font-semibold text-ink">
         {all ? `Clear ${name}` : `Select all ${name === "all" ? list.length : name}`}
       </button>
     );
@@ -54,16 +54,16 @@ export function CourseOrder({ slug, groups }: { slug: string; groups: TopicGroup
             <label key={key} className="grid cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-1 border-b border-logo-teal/60 py-5 last:border-b-0 sm:gap-x-5">
               <input type="radio" name="format" value={key} checked={format === key}
                 aria-labelledby={key + "-name"} aria-describedby={key + "-price " + key + "-detail"}
-                onChange={() => setFormat(key)} className="size-6 border-2 border-banner text-banner focus:ring-banner" />
+                onChange={() => setFormat(key)} className="size-6 border-2 border-ink text-ink focus:ring-ink" />
               <span id={key + "-name"} className="text-lg font-semibold sm:text-xl">{name}</span>
               <span id={key + "-price"} className="font-display text-xl tabular-nums sm:text-2xl">{pounds(price)}</span>
               <span id={key + "-detail"} className="col-span-2 col-start-2 leading-normal sm:text-lg">{detail}</span>
             </label>
           ))}
         </fieldset>
-        <div className="sticky top-0 z-10 -mx-[5vw] flex min-h-14 items-center justify-between gap-x-3 bg-banner px-[5vw] py-1 font-semibold text-white lg:hidden">
+        <div className="sticky top-0 z-10 -mx-[5vw] flex min-h-14 items-center justify-between gap-x-3 bg-banner px-[5vw] py-1 font-semibold text-ink lg:hidden">
           <span aria-live="polite">{choices.length} selected · {total}</span>
-          <SectionLink href="#order" className="text-link shrink-0 gap-1 font-semibold focus-visible:outline-white">Review order <Arrow className="rotate-90" /></SectionLink>
+          <SectionLink href="#order" className="text-link shrink-0 gap-1 font-semibold focus-visible:outline-ink">Review order <Arrow className="rotate-90" /></SectionLink>
         </div>
         <div className="mt-9 flex items-center justify-between gap-3 border-b border-logo-teal pb-2">
           <h3 className="sm:text-3xl">{topics.length} topics</h3>
@@ -83,10 +83,10 @@ export function CourseOrder({ slug, groups }: { slug: string; groups: TopicGroup
                   <label className="flex cursor-pointer items-start gap-3 px-2 py-5 sm:gap-5 sm:px-4 sm:py-6">
                     <input type="checkbox" checked={!!selected[topic.id]} disabled={locked}
                       onChange={() => toggle([topic])} aria-labelledby={topic.id} aria-describedby={topic.id + "-covers"}
-                      className="mt-0.5 size-6 shrink-0 scroll-mt-28 rounded border-2 border-banner text-banner focus:ring-banner" />
+                      className="mt-0.5 size-6 shrink-0 scroll-mt-28 rounded border-2 border-ink text-ink focus:ring-ink" />
                     <span>
                       <span id={topic.id} className="block text-lg font-semibold sm:text-xl">
-                        <span className="mr-3 tabular-nums text-banner">{topic.number}</span>{topic.name}
+                        <span className="mr-3 tabular-nums text-ink">{topic.number}</span>{topic.name}
                         {topic.separateOnly && <span className="block text-[15px] font-medium">Separate science only</span>}
                       </span>
                       <span id={topic.id + "-covers"} className="mt-1.5 block leading-normal sm:text-lg">{topic.covers}</span>
@@ -117,7 +117,7 @@ export function CourseOrder({ slug, groups }: { slug: string; groups: TopicGroup
         <WorkbookOrderForm course={{ slug, choices, setLocked, clear: () => setSelected({}) }}>
           {choices.length > 0 ? (
             <div>
-              <p className="text-base font-semibold text-banner">{choices.length} selected{saving > 0 && ` · You save ${pounds(saving)} on print`}</p>
+              <p className="text-base font-semibold text-ink">{choices.length} selected{saving > 0 && ` · You save ${pounds(saving)} on print`}</p>
               <ul aria-label="Chosen topics" className="mt-2 divide-y divide-logo-teal/60 border-b border-logo-teal">
                 {chosen.map((topic) => (
                   <li key={topic.id} className="flex items-center justify-between gap-3 py-2">
@@ -126,7 +126,7 @@ export function CourseOrder({ slug, groups }: { slug: string; groups: TopicGroup
                       <p className="text-[15px] text-ink-muted">{products.find((product) => product.key === selected[topic.id])?.name}</p>
                     </div>
                     <button type="button" disabled={locked} aria-label={`Remove ${topic.name}`}
-                      onClick={() => toggle([topic])} className="text-link text-banner">Remove</button>
+                      onClick={() => toggle([topic])} className="text-link text-ink">Remove</button>
                   </li>
                 ))}
               </ul>

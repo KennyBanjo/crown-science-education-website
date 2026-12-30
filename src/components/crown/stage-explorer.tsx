@@ -5,25 +5,25 @@ import { AnimatePresence, motion } from "framer-motion";
 import { panelMotion } from "@/components/motion/motion-kit";
 import { SectionLink } from "@/components/layout/section-link";
 
-const accelerator = { name: "Progress Accelerator", href: "#accelerator", detail: "One-to-one Science and Maths taught to your child’s exam board." };
-const structure = { name: "Structure", href: "#structure", detail: "Recorded Science and Maths videos for independent study." };
+const accelerator = { name: "Progress Accelerator", href: "/one-to-one", detail: "One teacher who knows your child, in Science, Maths or both." };
+const independent = { name: "Independent Study Programme", href: "/independent-study", detail: "Your child works independently. We keep them on track." };
 
 const stages = [
   {
     label: "Years 7–8",
     programmes: [
-      { name: "Foundations", href: "#foundations", detail: "Join the Year 7 waiting list or ask about Year 8 bridging videos and help preparing for school exams." },
+      { name: "Foundations", href: "/masterclasses#foundations", detail: "We will advise you on what suits your child." },
     ],
   },
   {
     label: "Year 9",
-    programmes: [accelerator, structure],
+    programmes: [independent, accelerator],
   },
   {
     label: "Years 10–11",
     programmes: [
-      accelerator, structure,
-      { name: "Exam Masterclasses", href: "#masterclasses", detail: "Live holiday revision for both years, with night-before exam sessions for Year 11." },
+      independent, accelerator,
+      { name: "Exam Masterclasses", href: "/masterclasses", detail: "Live exam preparation in the holidays." },
     ],
   },
 ];

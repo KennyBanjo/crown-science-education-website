@@ -7,10 +7,10 @@ const footerNavigation = [
   {
     title: "Explore",
     links: [
-      { name: "How it works", href: "/#how-it-works" },
-      { name: "Programmes", href: "/#programmes" },
-      { name: "Year groups", href: "/#courses" },
-      { name: "About Taiwo", href: "/#about-taiwo" },
+      { name: "Independent study", href: "/independent-study" },
+      { name: "One-to-one", href: "/one-to-one" },
+      { name: "Masterclasses", href: "/masterclasses" },
+      { name: "Years 7 and 8", href: "/masterclasses#foundations" },
       { name: "Reviews", href: "/#reviews" },
     ],
   },
@@ -18,8 +18,9 @@ const footerNavigation = [
     title: "Resources",
     links: [
       { name: "Book a consultation", href: "/consultation" },
-      { name: "Workbooks", href: "/workbooks" },
+      { name: "Booklets", href: "/workbooks" },
       { name: "Portal login", href: crown.portalUrl },
+      { name: "YouTube", href: crown.youtubeUrl },
       { name: "Blog", href: "/blog" },
       { name: "Contact", href: "/contact" },
     ],
@@ -45,14 +46,14 @@ export function Footer() {
               <Image
                 src="/images/crown-logo.png"
                 alt="Crown Science Education"
-                width={1660}
-                height={1000}
+                width={800}
+                height={400}
                 className="h-20 w-auto"
               />
             </Link>
             <p className="max-w-sm text-base leading-relaxed">
               Online Science and Maths for Years 7 to 11 across the UK, with
-              one-to-one tuition, recorded lessons and live exam masterclasses.
+              independent study, one-to-one tuition and live exam masterclasses.
             </p>
             <div className="text-base leading-6">
               <p>71-75 Shelton Street, Covent Garden, London, WC2H 9JQ</p>
