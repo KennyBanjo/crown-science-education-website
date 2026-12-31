@@ -61,7 +61,7 @@ export function CourseOrder({ slug, groups }: { slug: string; groups: TopicGroup
             </label>
           ))}
         </fieldset>
-        <div className="sticky top-0 z-10 -mx-[5vw] flex min-h-14 items-center justify-between gap-x-3 bg-banner px-[5vw] py-1 font-semibold text-ink lg:hidden">
+        <div className="sticky top-[var(--nav-height)] z-10 -mx-[5vw] flex min-h-14 items-center justify-between gap-x-3 bg-banner px-[5vw] py-1 font-semibold text-ink lg:hidden">
           <span aria-live="polite"><span key={total} className="panel-enter inline-block">{choices.length} selected · {total}</span></span>
           <SectionLink href="#order" className="text-link shrink-0 gap-1 font-semibold focus-visible:outline-ink">Review order <Arrow className="rotate-90" /></SectionLink>
         </div>
@@ -109,7 +109,7 @@ export function CourseOrder({ slug, groups }: { slug: string; groups: TopicGroup
           </div>
         ))}
       </div>
-      <aside aria-labelledby="order-heading" className="min-w-0 space-y-5 bg-mist py-8 max-lg:-mx-[5vw] max-lg:px-[5vw] lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:px-6 xl:p-9">
+      <aside aria-labelledby="order-heading" className="min-w-0 space-y-5 bg-mist py-8 max-lg:-mx-[5vw] max-lg:px-[5vw] lg:sticky lg:top-[calc(var(--nav-height)+1.5rem)] lg:max-h-[calc(100dvh-var(--nav-height)-3rem)] lg:overflow-y-auto lg:px-6 xl:p-9">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
           <h2 id="order-heading" className="text-[2rem] tracking-[-.02em] xl:text-[2.5rem]">Your order</h2>
           {choices.length > 0 && <span key={total} className="panel-enter text-lg font-medium tabular-nums">{total}</span>}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Libre_Baskerville, Outfit } from "next/font/google";
 import { SectionNavigation } from "@/components/layout/section-link";
 import { Header } from "@/components/layout/header";
+import { Availability } from "@/components/crown/booking-link";
 import { Footer } from "@/components/layout/footer";
 import { CookieConsentProvider } from "@/lib/consent/use-cookie-consent";
 import { CookieConsentBanner } from "@/components/consent/cookie-consent-banner";
@@ -86,6 +87,7 @@ export default function RootLayout({
           <CookieConsentProvider>
             <GoogleAnalytics />
             <SectionNavigation>
+              <Availability />
               <Header />
               <main id="main-content">{children}</main>
               <Footer />

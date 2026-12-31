@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
 import { crown } from "@/lib/constants";
 import { Arrow } from "@/components/crown/arrow";
 import { CrownMark } from "@/components/crown/crown-mark";
-import { Availability, PrimaryLink } from "@/components/crown/booking-link";
+import { PrimaryLink } from "@/components/crown/booking-link";
 
 const consultation = { label: "Book a consultation", href: "/consultation" };
 
@@ -83,9 +83,8 @@ export function Header() {
   }, []);
 
   return (
-    <header className="relative z-40 bg-white">
-      <Availability />
-      <nav aria-label="Main" className="page-container flex h-[84px] items-center justify-between gap-2 min-[1140px]:h-[102px]">
+    <header className="sticky top-0 z-40 bg-white shadow-[0_1px_0_rgb(17_17_17/0.1)]">
+      <nav aria-label="Main" className="page-container flex h-[var(--nav-height)] items-center justify-between gap-2">
         <Logo />
         <button type="button" aria-controls="menu" aria-haspopup="dialog"
           onClick={openMenu} className={`${menuButton} min-[1140px]:hidden`}>
@@ -111,7 +110,7 @@ export function Header() {
           }
         }}>
         <div className="shrink-0 border-b border-line">
-          <div className="page-container flex h-[84px] items-center justify-between">
+          <div className="page-container flex h-[var(--nav-height)] items-center justify-between">
             <button type="button" className={`${menuButton} order-last`} onClick={() => menu.current?.close()}>
               Close
             </button>

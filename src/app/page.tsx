@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Play } from "lucide-react";
 import { SectionLink } from "@/components/layout/section-link";
 import { PrimaryLink } from "@/components/crown/booking-link";
 import { CrownMark } from "@/components/crown/crown-mark";
 import { CrownPillars } from "@/components/crown/crown-pillars";
 import { DiagnosticExample } from "@/components/crown/diagnostic-example";
+import { TaiwoIntroduction } from "@/components/crown/taiwo-introduction";
 import { StageExplorer } from "@/components/crown/stage-explorer";
 import { WaveDivider } from "@/components/crown/wave-divider";
 import { WorkbookDisplay } from "@/components/workbooks/workbook-display";
@@ -20,6 +22,8 @@ export const metadata: Metadata = pageMetadata({
     "GCSE Science and Maths. Building independent learners. Structured teaching from a current secondary school teacher, planned around your child.",
   path: "/",
 });
+
+const introductionDuration = "2:24";
 
 export default function Home() {
   return (
@@ -40,9 +44,16 @@ export default function Home() {
               <strong className="block">£180 for 3 months of Science and Maths.</strong>
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 lg:gap-x-7">
-            <PrimaryLink href="/independent-study">Join Independent Study</PrimaryLink>
-            <SectionLink className="text-link text-lg font-semibold" href="/one-to-one">See one-to-one</SectionLink>
+          <div>
+            <div className="grid w-fit max-w-full gap-3 min-[1150px]:flex min-[1150px]:flex-wrap">
+              <PrimaryLink href="/independent-study">Join Independent Study</PrimaryLink>
+              <SectionLink href="#meet-taiwo"
+                className="pressable inline-flex min-h-14 items-center justify-center gap-2.5 rounded-lg border-2 border-ink px-4 text-lg font-semibold hover:bg-ink hover:text-white lg:min-h-[62px]">
+                <Play size={17} fill="currentColor" aria-hidden="true" />
+                Watch Taiwo <span className="text-base font-normal tabular-nums">· {introductionDuration}</span>
+              </SectionLink>
+            </div>
+            <SectionLink className="text-link mt-1 text-lg font-semibold" href="/one-to-one">See one-to-one</SectionLink>
           </div>
           <div className="relative z-10 mx-auto -mb-[148px] flex w-full min-w-0 max-w-[580px] flex-col gap-8 self-end md:col-start-2 md:row-span-2 md:row-start-1 md:-mb-[164px] md:max-w-none lg:-mb-[180px] lg:gap-10">
             <SectionLink href="#about-taiwo" className="group flex w-fit items-center gap-4">
@@ -62,6 +73,7 @@ export default function Home() {
       </section>
 
       <CrownPillars />
+      <TaiwoIntroduction duration={introductionDuration} />
 
       <section id="pen" className="page-container home-section grid items-center justify-between gap-y-7 lg:grid-cols-[48%_46%]">
         <div className="space-y-4 text-lg lg:text-xl">
@@ -106,6 +118,10 @@ export default function Home() {
             <blockquote className="text-balance font-display text-[clamp(1.3125rem,1.9vw,1.6875rem)] leading-normal">
               “If this were my own child, what would I build?”
             </blockquote>
+            <SectionLink href="#meet-taiwo" className="text-link text-left font-semibold">
+              <Play size={16} fill="currentColor" aria-hidden="true" />
+              Watch Taiwo’s introduction
+            </SectionLink>
           </div>
         </div>
       </section>

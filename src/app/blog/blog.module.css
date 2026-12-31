@@ -20,11 +20,11 @@
 
 .contents {
   position: sticky;
-  top: 32px;
+  top: calc(var(--nav-height) + 32px);
   display: flex;
   flex-direction: column;
   flex: 0 0 272px;
-  max-height: calc(100dvh - 64px);
+  max-height: calc(100dvh - var(--nav-height) - 64px);
   overflow-y: auto;
   line-height: 1.4;
 }
