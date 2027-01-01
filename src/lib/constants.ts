@@ -1,7 +1,25 @@
+/**
+ * Crown contact details and links used across the site.
+ * Values marked PLACEHOLDER are waiting on Taiwo (see the Dec 2026 website update brief).
+ */
+export const crown = {
+  siteUrl: "https://www.crowneducation.co.uk",
+  email: "support@crowneducation.co.uk",
+  phone: "+44 7737 571541",
+  phoneHref: "tel:+447737571541",
+  youtubeUrl: "https://www.youtube.com/@crownscienceeducation",
+  portalUrl: "https://app.togeverapp.com/login?t=family",
+  // PLACEHOLDER: Instagram profile link
+  instagramUrl: "#",
+  // PLACEHOLDER: Crown Education Hub Facebook reviews page
+  facebookReviewsUrl: "#",
+  assessmentFee: 150,
+};
+
 export const siteConfig = {
   name: "Crown Science Education",
   description: "Transform science education with our comprehensive LMS and student management platform",
-  url: "https://crownscience.edu",
+  url: "https://www.crowneducation.co.uk",
   ogImage: "/og-image.png",
   links: {
     twitter: "https://twitter.com/crownscience",
@@ -50,5 +68,5 @@ export const socialLinks = [
   { name: "Twitter", href: "https://twitter.com/crownscience", icon: "5O" },
   { name: "LinkedIn", href: "https://linkedin.com/company/crownscience", icon: "in" },
   { name: "Facebook", href: "https://facebook.com/crownscience", icon: "f" },
-  { name: "YouTube", href: "https://youtube.com/crownscience", icon: "¶" },
+  { name: "YouTube", href: "https://youtube.com/crownscience", icon: "yt" },
 ];

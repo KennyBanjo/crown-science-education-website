@@ -1,6 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect fill="#f0fdfa" width="1200" height="630"/>
-  <rect fill="#99f6e4" x="100" y="80" width="1000" height="470" rx="24"/>
-  <text x="600" y="290" font-family="Georgia, serif" font-size="42" fill="#0f766e" text-anchor="middle">Common Physics Mistakes</text>
-  <text x="600" y="350" font-family="system-ui, sans-serif" font-size="20" fill="#115e59" text-anchor="middle">Crown Science Education</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" aria-hidden="true" style="display: block; width: 100%; height: auto; background: #E8F1F2">
+<path d="M150 26H330" stroke="#231F20" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M240 26V44" stroke="#231F20" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="218" y="44" width="44" height="104" rx="7" fill="#FFFFFF" stroke="#231F20" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M226 60H238" stroke="#231F20" stroke-width="2.5"/>
+<path d="M226 72H244" stroke="#231F20" stroke-width="2.5"/>
+<path d="M226 84H238" stroke="#231F20" stroke-width="2.5"/>
+<path d="M226 96H244" stroke="#231F20" stroke-width="2.5"/>
+<path d="M226 108H238" stroke="#231F20" stroke-width="2.5"/>
+<path d="M226 120H244" stroke="#231F20" stroke-width="2.5"/>
+<path d="M226 132H238" stroke="#231F20" stroke-width="2.5"/>
+<path d="M224 120H256" stroke="#0F9A4C" stroke-width="5" stroke-linecap="round"/>
+<path d="M240 148V166" stroke="#231F20" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M206 176Q206 166 216 166H264Q274 166 274 176L286 232Q287 240 279 240H201Q193 240 194 232Z" fill="#8CB9BD" stroke="#231F20" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="240" y="213" text-anchor="middle" font-family="Outfit, sans-serif" font-size="24" font-weight="600" fill="#231F20">5 kg</text>
+<path d="M330 172V244M330 244L319 229M330 244L341 229" fill="none" stroke="#0F9A4C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="350" y="216" text-anchor="start" font-family="Outfit, sans-serif" font-size="24" font-weight="600" fill="#0F9A4C">50 N</text>
 </svg>

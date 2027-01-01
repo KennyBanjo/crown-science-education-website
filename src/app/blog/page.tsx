@@ -1,25 +1,20 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import Image from "next/image";
 import { Suspense } from "react";
-import { Reveal } from "@/components/motion/reveal";
-import { getAllPosts } from "@/lib/blog";
 import { BlogCard } from "@/components/blog/blog-card";
 import { CategoryFilter } from "@/components/blog/category-filter";
-import type { BlogCategory } from "@/types";
+import { WaveDivider } from "@/components/crown/wave-divider";
+import worksheet from "@/images/marked-gcse-physics.jpeg";
+import { getAllPosts } from "@/lib/blog";
+import { pageMetadata } from "@/lib/seo";
+import styles from "./blog.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blog | Crown Science Education",
   description:
     "Study tips, exam strategies, and science education insights from Crown Science Education. Helping GCSE and secondary students excel in science.",
-  openGraph: {
-    title: "Blog | Crown Science Education",
-    description:
-      "Study tips, exam strategies, and science education insights from Crown Science Education.",
-    url: "https://crownscience.edu/blog",
-    siteName: "Crown Science Education",
-    locale: "en_GB",
-    type: "website",
-  },
-};
+  path: "/blog",
+});
 
 export default async function BlogPage({
   searchParams,
@@ -28,55 +23,38 @@ export default async function BlogPage({
 }) {
   const { category } = await searchParams;
   const allPosts = getAllPosts();
-
-  const posts = category
-    ? allPosts.filter((p) => p.category === (category as BlogCategory))
-    : allPosts;
+  const posts = category ? allPosts.filter(post => post.category === category) : allPosts;
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Hero */}
-      <section className="border-b border-border bg-gradient-to-b from-crown-gold-50/50 to-background">
-        <div className="page-container py-16 text-center sm:py-20">
-          <Reveal>
-            <p className="eyebrow">Insights &amp; Resources</p>
-          </Reveal>
-          <Reveal>
-            <h1 className="mt-4">The Crown Science Blog</h1>
-          </Reveal>
-          <Reveal>
-            <p className="lead mx-auto mt-4 max-w-2xl">
-              Study tips, exam strategies, and science education insights to
-              help your child succeed.
+    <>
+      <section aria-labelledby="blog-title" className="relative bg-banner">
+        <div className={`${styles.wrap} page-intro relative z-10 items-center gap-x-8 pb-16 min-[761px]:flex lg:gap-x-16`}>
+          <div className="min-w-0 flex-[1.1_1_340px] pb-3 pt-8 min-[761px]:pb-16 min-[761px]:pt-[72px]">
+            <h1 id="blog-title" className="text-[clamp(38px,5vw,72px)] leading-[1.12] tracking-[-.025em]">
+              The Crown Science Blog
+            </h1>
+            <p className="mt-[22px] max-w-[460px] text-[21px] leading-normal">
+              Revision advice, worked examples and ways to study at home.
             </p>
-          </Reveal>
+          </div>
+          <div className="-mb-[120px] mt-3 min-w-0 flex-[1_1_320px] self-end min-[761px]:mt-14">
+            <Image src={worksheet} alt="A GCSE Physics question marked in green pen, with a reminder to divide the distance by two."
+              className={styles.paper} sizes="(min-width: 1240px) 543px, (min-width: 761px) 46vw, 94vw" priority />
+          </div>
         </div>
+        <WaveDivider white />
       </section>
 
-      {/* Posts */}
-      <section className="section">
-        <div className="page-container">
-          <Reveal>
-            <Suspense fallback={null}>
-              <CategoryFilter />
-            </Suspense>
-          </Reveal>
-
-          {posts.length === 0 ? (
-            <p className="mt-12 text-center text-muted-foreground">
-              No posts found in this category.
-            </p>
-          ) : (
-            <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {posts.map((post) => (
-                <Reveal key={post.slug}>
-                  <BlogCard post={post} />
-                </Reveal>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-    </div>
+      <div className={`${styles.wrap} pb-[72px] pt-[108px] min-[761px]:pt-[120px]`}>
+        <Suspense fallback={null}><CategoryFilter /></Suspense>
+        {posts.length === 0 ? (
+          <p className="mt-12">No posts found in this category.</p>
+        ) : (
+          <div key={category} className="panel-enter mt-12 grid gap-12 min-[761px]:grid-cols-2 min-[761px]:gap-y-[72px]">
+            {posts.map(post => <BlogCard key={post.slug} post={post} />)}
+          </div>
+        )}
+      </div>
+    </>
   );
 }

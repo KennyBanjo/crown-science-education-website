@@ -3,6 +3,8 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import type { BlogCategory } from "@/types";
 
+const filterClass = "choice-button px-1.5 py-2.5 text-[15px] leading-tight min-[370px]:px-3 min-[370px]:text-base min-[420px]:px-[18px] min-[420px]:text-[17px]";
+
 const categories: BlogCategory[] = [
   "Study Tips & Exam Prep",
   "Science Education",
@@ -21,31 +23,14 @@ export function CategoryFilter() {
     } else {
       params.delete("category");
     }
-    router.push(`/blog?${params.toString()}`, { scroll: false });
+    router.push(params.size ? `/blog?${params}` : "/blog", { scroll: false });
   }
 
   return (
-    <div className="flex flex-wrap gap-2">
-      <button
-        onClick={() => handleClick(null)}
-        className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-          !active
-            ? "bg-crown-gold-400 text-slate-900"
-            : "bg-muted text-muted-foreground hover:bg-muted/80"
-        }`}
-      >
-        All
-      </button>
+    <div className="flex flex-wrap gap-2.5" role="group" aria-label="Filter posts">
+      <button onClick={() => handleClick(null)} aria-pressed={!active} className={filterClass}>All</button>
       {categories.map((cat) => (
-        <button
-          key={cat}
-          onClick={() => handleClick(cat)}
-          className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-            active === cat
-              ? "bg-crown-gold-400 text-slate-900"
-              : "bg-muted text-muted-foreground hover:bg-muted/80"
-          }`}
-        >
+        <button key={cat} onClick={() => handleClick(cat)} aria-pressed={active === cat} className={filterClass}>
           {cat}
         </button>
       ))}

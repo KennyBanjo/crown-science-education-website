@@ -1,15 +1,18 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions | Crown Science Education",
-  description: "Terms and Conditions for Crown Science Education - The terms governing our tutoring services, fees, policies, and your responsibilities.",
-};
+  description:
+    "Terms and Conditions for Crown Science Education - The terms governing our tutoring services, fees, policies, and your responsibilities.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <div className="policy min-h-screen bg-background">
       {/* Hero section */}
       <section className="border-b border-border bg-gradient-to-b from-muted/30 to-background">
         <div className="page-container py-16 sm:py-20">
@@ -433,7 +436,7 @@ export default function TermsPage() {
                 <div className="rounded-md border-2 border-primary/20 bg-primary/5 p-6 space-y-3 text-sm">
                   <div>
                     <p className="font-medium text-foreground">Email:</p>
-                    <a href="mailto:taiwoteaching@gmail.com" className="link-underline text-foreground">taiwoteaching@gmail.com</a>
+                    <a href="mailto:support@crowneducation.co.uk" className="link-underline text-foreground">support@crowneducation.co.uk</a>
                   </div>
                   <div>
                     <p className="font-medium text-foreground">Phone:</p>
@@ -469,6 +472,6 @@ export default function TermsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

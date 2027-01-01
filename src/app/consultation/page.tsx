@@ -1,78 +1,112 @@
-'use client';
+import type { Metadata } from "next";
+import Image from "next/image";
+import { editorialImages } from "@/lib/editorial-images";
+import { SectionLink } from "@/components/layout/section-link";
+import { pageMetadata } from "@/lib/seo";
+import { TogeverBookingWidget } from "@/components/forms/togever-booking-widget";
+import { WaveDivider } from "@/components/crown/wave-divider";
+import { crown } from "@/lib/constants";
 
-import { useEffect } from 'react';
-import { Reveal } from '@/components/motion/reveal';
+export const metadata: Metadata = pageMetadata({
+  title: "Book a consultation | Crown Science Education",
+  description:
+    "Start with a free 25-minute call about your child’s progress and goals, followed by a diagnostic assessment in Science, Maths or both.",
+  path: "/consultation",
+});
 
-const WIDGET_URL = process.env.NEXT_PUBLIC_TOGEVER_WIDGET_URL || 'http://localhost:3000';
+const assessments = [
+  ["Science", "Biology, Chemistry and Physics count as one subject", crown.assessmentFee],
+  ["Maths", "Two Maths papers", crown.assessmentFee],
+  ["Science and Maths", "All three sciences and Maths", 2 * crown.assessmentFee],
+];
 
 export default function ConsultationPage() {
-  useEffect(() => {
-    // Auto-resize iframe based on content
-    const handleMessage = (e: MessageEvent) => {
-      if (e.data && e.data.type === 'togever-booking-resize') {
-        const iframe = document.getElementById('togever-booking-iframe') as HTMLIFrameElement;
-        if (iframe) {
-          iframe.style.height = e.data.height + 'px';
-        }
-      }
-    };
-
-    // Update iframe src with parent domain
-    const iframe = document.getElementById('togever-booking-iframe') as HTMLIFrameElement;
-    if (iframe && typeof window !== 'undefined') {
-      const parentDomain = window.location.hostname;
-      const url = new URL(iframe.src);
-      url.searchParams.set('parentDomain', parentDomain);
-      iframe.src = url.toString();
-    }
-
-    window.addEventListener('message', handleMessage);
-    return () => window.removeEventListener('message', handleMessage);
-  }, []);
-
   return (
-    <main className="min-h-screen bg-background">
-      {/* Hero section */}
-      <section className="border-b border-foreground/10 bg-gradient-to-b from-crown-gold-50/50 to-background">
-        <div className="mx-auto max-w-2xl px-6 py-16 text-center sm:py-20">
-          <Reveal>
-            <p className="text-sm font-medium tracking-wide text-crown-gold-600">
-              Free consultation
-            </p>
-          </Reveal>
-          <Reveal>
-            <h1 className="mt-4 font-serif text-3xl font-light tracking-tight text-foreground sm:text-4xl">
-              Book Your Discovery Call
+    <div className="bg-white">
+      <section aria-labelledby="consultation-title" className="relative bg-banner text-ink">
+        <div className="page-intro page-container relative z-10 grid items-start justify-between gap-y-7 pb-[76px] pt-7 max-lg:max-w-[650px] lg:grid-cols-[42%_52%] lg:grid-rows-[auto_1fr] lg:gap-y-8 lg:pt-16">
+          <div>
+            <p className="font-semibold sm:text-xl">Consultation with Taiwo</p>
+            <h1 id="consultation-title" className="mb-5 mt-4 text-[clamp(2.125rem,10.25vw,4rem)] leading-[1.12] tracking-[-.025em] lg:text-[clamp(2.75rem,4.55vw,4.125rem)]">
+              Book a free 25‑minute call
             </h1>
-          </Reveal>
-          <Reveal>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Share a few details about your child, and we&apos;ll match you with the perfect time for a 25-minute conversation.
+            <p className="text-lg leading-normal sm:text-xl">
+              We’ll talk about your child’s progress, the subjects they’re taking and where they need help. There’s no obligation to enrol.
             </p>
-          </Reveal>
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 font-semibold sm:text-lg">
+              <SectionLink href="#book" className="text-link font-semibold focus-visible:outline-ink">Choose a time</SectionLink>
+              <SectionLink href="#diagnostic" className="text-link font-semibold focus-visible:outline-ink">Assessment fees</SectionLink>
+            </div>
+          </div>
+
+          <div id="book" tabIndex={-1} className="min-w-0 bg-white text-ink shadow-[10px_12px_0_rgba(17,17,17,0.18)] focus-visible:outline-ink lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:-mb-32">
+            <TogeverBookingWidget />
+          </div>
+
+          <div className="border-t border-ink/40 pb-5 pt-6 lg:pb-10">
+            <SectionLink href="/#about-taiwo" className="group flex w-fit items-center gap-4 focus-visible:outline-ink">
+              <Image src={editorialImages.portrait} alt="" width={76} priority
+                className="size-16 rounded-full object-cover object-[50%_30%] lg:size-[76px]" />
+              <span>
+                <strong className="text-lg group-hover:underline lg:text-xl">Taiwo Adeyemi</strong>
+                <span className="block leading-snug lg:text-lg">Director of Learning</span>
+              </span>
+            </SectionLink>
+            <p className="mb-1 mt-6 text-lg">Prefer to get in touch directly?</p>
+            <div className="flex flex-wrap gap-x-6 sm:text-lg [&_a]:focus-visible:outline-ink">
+              <a href={crown.phoneHref} className="text-link">{crown.phone}</a>
+              <a href={`mailto:${crown.email}`} className="text-link">{crown.email}</a>
+            </div>
+          </div>
         </div>
+        <WaveDivider white />
       </section>
 
-      {/* Widget section */}
-      <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-2xl px-6">
-          <Reveal>
-            <iframe
-              id="togever-booking-iframe"
-              src={`${WIDGET_URL}/book?embed=true`}
-              width="100%"
-              frameBorder="0"
-              scrolling="no"
-              referrerPolicy="strict-origin-when-cross-origin"
-              style={{
-                border: 'none',
-                minHeight: '600px',
-                overflow: 'hidden',
-              }}
-            />
-          </Reveal>
+      <div className="relative pb-28 pt-10 lg:pb-40 lg:pt-32">
+        <section id="diagnostic" aria-labelledby="assessment-title" className="page-container grid items-start justify-between gap-y-7 max-lg:max-w-[650px] lg:grid-cols-[42%_52%] lg:grid-rows-[auto_1fr]">
+          <div>
+            <h2 id="assessment-title" className="home-heading">Full Diagnostic assessment</h2>
+            <p className="mt-5 text-lg leading-normal sm:text-xl">
+              One-to-one tuition starts with a hand-marked assessment at £{crown.assessmentFee} per subject. We’ll agree which papers your child will sit on the call. Payment is due after the consultation.
+            </p>
+          </div>
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <dl className="divide-y divide-logo-teal border-y border-logo-teal">
+              {assessments.map(([name, detail, price]) => (
+                <div key={name} className="flex items-baseline justify-between gap-4 py-5 lg:py-6">
+                  <dt className="text-xl font-semibold sm:text-2xl">{name}
+                    <span className="mt-1 block text-base font-normal sm:text-lg">{detail}</span>
+                  </dt>
+                  <dd className="font-display text-2xl tabular-nums sm:text-3xl">£{price}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-7 text-lg sm:text-xl">
+              Your child writes their answers by hand at home. A qualified teacher marks the papers by hand and returns them with full mark schemes and a written report on strengths and areas to work on.
+            </p>
+          </div>
+          <Image data-reveal="" src={editorialImages.marking.src} alt={editorialImages.marking.alt}
+            sizes="(min-width: 1355px) 501px, (min-width: 1024px) 37vw, (min-width: 723px) 650px, 90vw"
+            className="h-auto w-full" />
+        </section>
+        <WaveDivider mirrored />
+      </div>
+
+      <section className="bg-banner text-ink" aria-labelledby="results-title">
+        <div className="page-container grid items-start justify-between gap-y-5 pb-14 pt-6 max-lg:max-w-[650px] lg:grid-cols-[42%_52%] lg:pb-24 lg:pt-10">
+          <h2 className="home-heading" id="results-title">Discussing the results</h2>
+          <div className="space-y-5 text-lg sm:text-xl">
+            <p>You and your child meet with Taiwo to go through the work. She’ll explain where your child lost marks, how that connects to their schoolwork and which Crown programme would suit them best.</p>
+            <p>You’ll agree a timetable around school, a three-month plan and a review date.</p>
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-2 pt-2 text-lg">
+              <SectionLink href="#book" className="pressable inline-flex min-h-14 items-center rounded-lg bg-black px-6 font-semibold text-white hover:bg-ink-soft focus-visible:outline-ink">
+                Choose a time
+              </SectionLink>
+              <SectionLink href="/one-to-one#prices" className="text-link font-semibold focus-visible:outline-ink">Tuition fees</SectionLink>
+            </div>
+          </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

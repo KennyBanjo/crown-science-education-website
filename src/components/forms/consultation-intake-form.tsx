@@ -13,6 +13,7 @@ import { createConsultationRequest } from '@/app/consultation/actions';
 import type { ConsultationRequest, YearGroup, Subject, PrimaryGoal } from '@/types';
 import { cn } from '@/lib/utils';
 import { Loader2 } from 'lucide-react';
+import { FormMessage } from '@/components/motion/motion-kit';
 
 const YEAR_GROUPS: YearGroup[] = ['Year 7', 'Year 8', 'Year 9', 'Year 10', 'Year 11'];
 const SUBJECTS: Subject[] = ['Biology', 'Chemistry', 'Physics', 'Combined Science'];
@@ -113,7 +114,7 @@ export function ConsultationIntakeForm({ onSubmit }: ConsultationIntakeFormProps
               className={cn(
                 'rounded-md border px-4 py-2 text-sm font-medium transition-all',
                 selectedYearGroup === year
-                  ? 'border-crown-gold-500 bg-crown-gold-50 text-crown-gold-700'
+                  ? 'border-ink bg-mist text-ink'
                   : 'border-foreground/20 text-foreground hover:border-foreground/40'
               )}
             >
@@ -121,9 +122,7 @@ export function ConsultationIntakeForm({ onSubmit }: ConsultationIntakeFormProps
             </button>
           ))}
         </div>
-        {errors.childYearGroup && (
-          <p className="mt-2 text-sm text-destructive">{errors.childYearGroup.message}</p>
-        )}
+        <FormMessage className="mt-2 text-sm text-destructive">{errors.childYearGroup?.message}</FormMessage>
       </div>
 
       {/* Subjects */}
@@ -141,7 +140,7 @@ export function ConsultationIntakeForm({ onSubmit }: ConsultationIntakeFormProps
               className={cn(
                 'rounded-md border px-4 py-3 text-sm font-medium transition-all',
                 selectedSubjects.includes(subject)
-                  ? 'border-crown-gold-500 bg-crown-gold-50 text-crown-gold-700'
+                  ? 'border-ink bg-mist text-ink'
                   : 'border-foreground/20 text-foreground hover:border-foreground/40'
               )}
             >
@@ -149,9 +148,7 @@ export function ConsultationIntakeForm({ onSubmit }: ConsultationIntakeFormProps
             </button>
           ))}
         </div>
-        {errors.subjects && (
-          <p className="mt-2 text-sm text-destructive">{errors.subjects.message}</p>
-        )}
+        <FormMessage className="mt-2 text-sm text-destructive">{errors.subjects?.message}</FormMessage>
       </div>
 
       {/* Primary Goal */}
@@ -168,16 +165,11 @@ export function ConsultationIntakeForm({ onSubmit }: ConsultationIntakeFormProps
               className={cn(
                 'w-full rounded-md border px-4 py-3 text-left transition-all',
                 selectedGoal === goal.value
-                  ? 'border-crown-gold-500 bg-crown-gold-50'
+                  ? 'border-ink bg-mist'
                   : 'border-foreground/20 hover:border-foreground/40'
               )}
             >
-              <span
-                className={cn(
-                  'block text-sm font-medium',
-                  selectedGoal === goal.value ? 'text-crown-gold-700' : 'text-foreground'
-                )}
-              >
+              <span className="block text-sm font-medium text-foreground">
                 {goal.label}
               </span>
               <span className="mt-0.5 block text-xs text-muted-foreground">
@@ -186,9 +178,7 @@ export function ConsultationIntakeForm({ onSubmit }: ConsultationIntakeFormProps
             </button>
           ))}
         </div>
-        {errors.primaryGoal && (
-          <p className="mt-2 text-sm text-destructive">{errors.primaryGoal.message}</p>
-        )}
+        <FormMessage className="mt-2 text-sm text-destructive">{errors.primaryGoal?.message}</FormMessage>
       </div>
 
       {/* Notes */}
@@ -204,15 +194,13 @@ export function ConsultationIntakeForm({ onSubmit }: ConsultationIntakeFormProps
           className={cn(
             'flex w-full rounded-md border border-foreground/20 bg-background px-3 py-2 text-sm',
             'placeholder:text-muted-foreground',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crown-gold-400 focus-visible:ring-offset-2',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2',
             'disabled:cursor-not-allowed disabled:opacity-50',
             errors.notes && 'border-destructive focus-visible:ring-destructive'
           )}
           placeholder="Any specific topics, concerns, or questions..."
         />
-        {errors.notes && (
-          <p className="mt-2 text-sm text-destructive">{errors.notes.message}</p>
-        )}
+        <FormMessage className="mt-2 text-sm text-destructive">{errors.notes?.message}</FormMessage>
       </div>
 
       {/* Email */}
@@ -227,9 +215,7 @@ export function ConsultationIntakeForm({ onSubmit }: ConsultationIntakeFormProps
           placeholder="you@example.com"
           error={!!errors.parentEmail}
         />
-        {errors.parentEmail && (
-          <p className="mt-2 text-sm text-destructive">{errors.parentEmail.message}</p>
-        )}
+        <FormMessage className="mt-2 text-sm text-destructive">{errors.parentEmail?.message}</FormMessage>
         <p className="mt-2 text-xs text-muted-foreground">
           We&apos;ll send your confirmation here.
         </p>
@@ -247,20 +233,16 @@ export function ConsultationIntakeForm({ onSubmit }: ConsultationIntakeFormProps
           placeholder="+44 7700 900000"
           error={!!errors.parentPhone}
         />
-        {errors.parentPhone && (
-          <p className="mt-2 text-sm text-destructive">{errors.parentPhone.message}</p>
-        )}
+        <FormMessage className="mt-2 text-sm text-destructive">{errors.parentPhone?.message}</FormMessage>
         <p className="mt-2 text-xs text-muted-foreground">
           In case we need to reach you about your consultation.
         </p>
       </div>
 
       {/* Server Error */}
-      {serverError && (
-        <div className="rounded-md border border-destructive/50 bg-destructive/10 p-4">
-          <p className="text-sm text-destructive">{serverError}</p>
-        </div>
-      )}
+      <FormMessage role="alert" className="rounded-md border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive">
+        {serverError}
+      </FormMessage>
 
       {/* Submit */}
       <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>

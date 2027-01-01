@@ -98,7 +98,7 @@ export function SlotPicker({ requestId, onBook, onBack }: SlotPickerProps) {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-12">
-        <Loader2 className="h-8 w-8 animate-spin text-crown-gold-500" />
+        <Loader2 className="h-8 w-8 animate-spin text-ink" />
         <p className="mt-4 text-sm text-muted-foreground">Loading available times...</p>
       </div>
     );
@@ -201,8 +201,8 @@ export function SlotPicker({ requestId, onBook, onBack }: SlotPickerProps) {
                 className={cn(
                   'rounded-md border px-3 py-2 text-sm font-medium transition-all',
                   selectedSlot?.startTimeUtc === slot.startTimeUtc
-                    ? 'border-crown-gold-500 bg-crown-gold-500 text-white'
-                    : 'border-foreground/20 text-foreground hover:border-crown-gold-400 hover:bg-crown-gold-50'
+                    ? 'border-ink bg-ink text-cream'
+                    : 'border-foreground/20 text-foreground hover:border-ink hover:bg-mist'
                 )}
               >
                 {slot.displayTime}

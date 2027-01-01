@@ -1,0 +1,31 @@
+.preview {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+.preview img {
+  transform: rotate(1.6deg);
+  box-shadow: 8px 10px 0 rgb(17 17 17 / 18%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes settle {
+    from { rotate: -2.5deg; }
+  }
+
+  .preview img {
+    animation: settle 680ms 110ms var(--ease-out) backwards;
+    transition: transform 340ms var(--ease-out);
+  }
+  .preview:is(:hover, :focus-visible) img { transform: rotate(0deg); }
+}
+
+/* Fit the entire sheet below the controls. Allow panning at original size. */
+.sheet {
+  width: min(96vw, (96dvh - 54px) * 1599 / 1234, 1599px);
+  max-height: calc(96dvh - 54px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline-offset: -3px;
+}

@@ -1,5 +1,7 @@
 'use server';
 
+import { z } from 'zod';
+import { sendCrownRequest } from '@/lib/send-crown-request';
 import type {
   ConsultationRequest,
   AvailableSlotsResponse,
@@ -164,4 +166,31 @@ export async function getConsultationRequest(
       error: 'Unable to connect to the server. Please try again later.',
     };
   }
+}
+
+const callRequest = z.object({
+  fullName: z.string().trim().min(1).max(120),
+  email: z.string().trim().email().max(254),
+  times: z.string().trim().min(1).max(500),
+  company: z.string().max(200).optional(),
+});
+
+// Request a time by email when the embedded calendar is unavailable. This never reserves a slot.
+export async function requestCallTime(data: FormData) {
+  const parsed = callRequest.safeParse(Object.fromEntries(data));
+  if (!parsed.success) {
+    return { success: false, error: 'Please check your name, email address and preferred times.' } as const;
+  }
+  const { fullName, email, times, company } = parsed.data;
+  if (company) return { success: true } as const;
+  return sendCrownRequest(email, {
+    request: {
+      subject: 'Free consultation – preferred times',
+      text: `Parent or carer: ${fullName}\nEmail: ${email}\n\nPreferred times:\n${times}\n\nReply to arrange a free 25-minute call. No slot has been booked.`,
+    },
+    confirmation: {
+      subject: 'Your consultation request with Crown',
+      text: 'Thank you for suggesting a time for your free 25-minute call with Taiwo. We’ll reply by email to agree a time. Your call isn’t booked yet.\n\nCrown Science Education',
+    },
+  });
 }

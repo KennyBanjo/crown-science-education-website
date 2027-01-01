@@ -1,14 +1,17 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Reveal } from "@/components/motion/reveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy | Crown Science Education",
-  description: "Privacy Policy for Crown Science Education - How we collect, use, and protect your personal data in compliance with UK GDPR.",
-};
+  description:
+    "Privacy Policy for Crown Science Education - How we collect, use, and protect your personal data in compliance with UK GDPR.",
+  path: "/privacy",
+});
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <div className="policy min-h-screen bg-background">
       {/* Hero section */}
       <section className="border-b border-border bg-gradient-to-b from-muted/30 to-background">
         <div className="page-container py-16 sm:py-20">
@@ -58,7 +61,7 @@ export default function PrivacyPolicyPage() {
                   <p className="text-muted-foreground">Crown Science Education</p>
                   <p className="text-muted-foreground">71-75 Shelton Street, Covent Garden</p>
                   <p className="text-muted-foreground">London, WC2H 9JQ</p>
-                  <p className="text-muted-foreground">Email: taiwoteaching@gmail.com</p>
+                  <p className="text-muted-foreground">Email: support@crowneducation.co.uk</p>
                   <p className="text-muted-foreground">Phone: +44 7737 571541</p>
                 </div>
               </div>
@@ -400,7 +403,7 @@ export default function PrivacyPolicyPage() {
 
                 <div className="mt-6 rounded-md border border-border bg-muted/30 p-4">
                   <p className="text-sm text-muted-foreground">
-                    To exercise any of these rights, please contact us at <a href="mailto:taiwoteaching@gmail.com" className="link-underline text-foreground">taiwoteaching@gmail.com</a>. We will respond to your request within one month.
+                    To exercise any of these rights, please contact us at <a href="mailto:support@crowneducation.co.uk" className="link-underline text-foreground">support@crowneducation.co.uk</a>. We will respond to your request within one month.
                   </p>
                 </div>
               </div>
@@ -514,7 +517,7 @@ export default function PrivacyPolicyPage() {
                 <div className="rounded-md border-2 border-primary/20 bg-primary/5 p-6 space-y-3 text-sm">
                   <div>
                     <p className="font-medium text-foreground">Email:</p>
-                    <a href="mailto:taiwoteaching@gmail.com" className="link-underline text-foreground">taiwoteaching@gmail.com</a>
+                    <a href="mailto:support@crowneducation.co.uk" className="link-underline text-foreground">support@crowneducation.co.uk</a>
                   </div>
                   <div>
                     <p className="font-medium text-foreground">Phone:</p>
@@ -557,6 +560,6 @@ export default function PrivacyPolicyPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

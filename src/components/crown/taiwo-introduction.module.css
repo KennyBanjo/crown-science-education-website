@@ -1,0 +1,51 @@
+.layout {
+  max-width: 69rem;
+  padding-block: 3rem;
+}
+
+/* The right-hand panel contains Taiwo's captions. Keep controls below narrow films. */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+
+@container (min-width: 29rem) {
+  .controls {
+    margin-top: -4rem;
+    padding: 0 0 1.25rem 1rem;
+  }
+}
+
+@container (min-width: 29rem) and (max-width: 35rem) {
+  .controls { gap: .5rem; padding-left: .5rem; }
+  .duration { display: none; }
+}
+
+/* Leave room for the heading and playback controls after a hero link jump. */
+@media (min-width: 48rem) and (min-height: 45rem) {
+  .layout {
+    max-width: min(69rem, (100svh - var(--nav-height) - 14rem) * 16 / 9);
+  }
+
+  .layout h2 {
+    font-size: clamp(2rem, min(3.4vw, 5svh), 3rem);
+  }
+}
+
+@media (min-width: 48rem) and (min-height: 45rem) and (max-height: 52rem) {
+  .layout {
+    padding-top: 2rem;
+    gap: 1.5rem;
+  }
+}
+
+/* On short landscape screens, bring the whole player into view first. */
+@media (orientation: landscape) and (max-height: 45rem) {
+  .layout {
+    flex-direction: column-reverse;
+    max-width: min(69rem, (100svh - var(--nav-height) - 2rem) * 16 / 9);
+    padding-top: 1rem;
+  }
+}
