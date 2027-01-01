@@ -254,7 +254,7 @@ export default function PrivacyPolicyPage() {
                     </p>
                     <ul className="mt-2 space-y-2 text-sm text-muted-foreground list-disc list-inside ml-4">
                       <li><strong>Togever:</strong> Learning management system and booking platform</li>
-                      <li><strong>Payment processors:</strong> For secure payment processing (we do not store full payment card details)</li>
+                      <li><strong>Stripe:</strong> Takes and stores card payments securely. We send Stripe your name, email address, and your child&apos;s name and year group. We do not see or store full card details</li>
                       <li><strong>Communication tools:</strong> Email and messaging services for parent communications</li>
                       <li><strong>Hosting providers:</strong> For secure data storage and website hosting</li>
                     </ul>

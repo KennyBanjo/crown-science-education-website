@@ -128,7 +128,7 @@ export const independentPlans = [
       "Foundation and Higher tier"
     ],
     link: "Choose Science",
-    href: "mailto:support@crowneducation.co.uk?subject=Independent%20Study%20Programme%3A%20Science",
+    href: "/independent-study/join?plan=science",
     featured: false
   },
   {
@@ -143,7 +143,7 @@ export const independentPlans = [
       "Foundation and Higher tier"
     ],
     link: "Choose both",
-    href: "mailto:support@crowneducation.co.uk?subject=Independent%20Study%20Programme%3A%20Science%20and%20Maths",
+    href: "/independent-study/join?plan=both",
     featured: true
   },
   {
@@ -157,7 +157,7 @@ export const independentPlans = [
       "Foundation and Higher tier"
     ],
     link: "Choose Maths",
-    href: "mailto:support@crowneducation.co.uk?subject=Independent%20Study%20Programme%3A%20Maths",
+    href: "/independent-study/join?plan=maths",
     featured: false
   }
 ];
@@ -277,7 +277,7 @@ export const independentQuestions = [
   },
   {
     question: "What do we pay, and when?",
-    answer: "You pay for 3 months when you join: £180 for both subjects, or £120 for one. You then pay every 3 months. We remind you two weeks before each payment. If fewer than 3 months are left, you only pay for those months. The Quick Diagnostic is included."
+    answer: "You pay for 3 months when you join: £180 for both subjects, or £120 for one. We then charge your card automatically every 3 months until the programme ends. We email you two weeks before each payment. If fewer than 3 months are left, you only pay for those months. The Quick Diagnostic is included."
   },
   {
     question: "How long does the programme run?",
@@ -289,7 +289,7 @@ export const independentQuestions = [
   },
   {
     question: "What if we change our minds?",
-    answer: "For the Independent Study Programme, you can cancel within 14 days of joining and we will refund you in full. After that, we do not refund the months you have paid for if you change your mind. If you pay every 3 months, you can choose not to renew."
+    answer: "For the Independent Study Programme, you can cancel within 14 days of joining and we will refund you in full. After that, we do not refund the months you have paid for if you change your mind. If you pay every 3 months, you can stop future payments at any time before they are taken."
   }
 ];
 
