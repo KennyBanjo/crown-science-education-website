@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Libre_Baskerville, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import { SectionNavigation } from "@/components/layout/section-link";
 import { Header } from "@/components/layout/header";
 import { Availability } from "@/components/crown/booking-link";
@@ -12,17 +12,19 @@ import "./globals.css";
 import "./motion.css";
 import { MotionProvider } from "@/components/motion/motion-kit";
 
-const libreBaskerville = Libre_Baskerville({
-  subsets: ["latin"],
+// Kept in the project, because builds failed at random when they fetched these from Google.
+const libreBaskerville = localFont({
+  src: "./fonts/libre-baskerville.woff2",
   variable: "--font-display",
-  weight: ["400", "700"],
+  weight: "400 700",
+  adjustFontFallback: "Times New Roman",
   display: "swap",
 });
 
-const outfit = Outfit({
-  subsets: ["latin"],
+const outfit = localFont({
+  src: "./fonts/outfit.woff2",
   variable: "--font-sans",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "300 700",
   display: "swap",
 });
 
