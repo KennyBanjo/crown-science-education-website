@@ -110,6 +110,54 @@ export default function TermsPage() {
               </div>
             </Reveal>
 
+            {/* Independent Study */}
+            <Reveal>
+              <div id="independent-study" className="scroll-mt-6 space-y-4">
+                <h2>Independent Study Programme: Payments &amp; Cancellation</h2>
+                <p className="text-muted-foreground">
+                  This section applies to places on the Independent Study Programme bought on this website. Where it differs from the rest of these Terms, this section applies.
+                </p>
+                <div className="space-y-3">
+                  <div className="border-l-2 border-primary/30 pl-4">
+                    <h3 className="text-lg font-medium">Paying every 3 months</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      You pay for your first 3 months when you join. We save your card and charge it automatically every 3 months until the programme ends. If fewer than 3 months are left, you pay only for those months. We show you every payment date and amount before you join. Payments stop when the programme ends.
+                    </p>
+                  </div>
+                  <div className="border-l-2 border-primary/30 pl-4">
+                    <h3 className="text-lg font-medium">Paying in full</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Where we offer payment in full, you make one payment for the whole programme and nothing else is charged.
+                    </p>
+                  </div>
+                  <div className="border-l-2 border-primary/30 pl-4">
+                    <h3 className="text-lg font-medium">Reminders</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      We email you two weeks before each automatic payment with the date and amount.
+                    </p>
+                  </div>
+                  <div className="border-l-2 border-primary/30 pl-4">
+                    <h3 className="text-lg font-medium">Stopping future payments</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      You can stop future payments at any time before they are taken, using the link in our emails or by emailing us. Your child keeps their place until the end of the months you have paid for.
+                    </p>
+                  </div>
+                  <div className="border-l-2 border-primary/30 pl-4">
+                    <h3 className="text-lg font-medium">Your right to cancel</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      You can cancel within 14 days of joining and we will refund you in full. To cancel, email support@crowneducation.co.uk. After 14 days, we do not refund months you have already paid for if you change your mind. This does not affect your legal rights if something is wrong with the service.
+                    </p>
+                  </div>
+                  <div className="border-l-2 border-primary/30 pl-4">
+                    <h3 className="text-lg font-medium">If a payment fails</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      We will let you know and try the card again. We may pause your child&apos;s access until the payment is made.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+
             {/* 3. Missed Lessons */}
             <Reveal>
               <div className="space-y-4">
